@@ -4449,11 +4449,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\MyProjectBack\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
+      "projectUniqueName": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
       "projectName": "MyProjectAPI",
-      "projectPath": "D:\\MyProjectBack\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
+      "projectPath": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
       "packagesPath": "C:\\Users\\psantos\\.nuget\\packages\\",
-      "outputPath": "D:\\MyProjectBack\\MyProjectBackoffice\\MyProjectApi\\obj\\",
+      "outputPath": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

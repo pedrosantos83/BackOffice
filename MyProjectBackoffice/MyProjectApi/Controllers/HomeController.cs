@@ -19,6 +19,5 @@ namespace MyProjectAPI.Controllers
             var test = _context.Companies.ToList();
             return Ok(test);
         }
-
     }
 }
