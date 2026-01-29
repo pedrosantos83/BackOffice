@@ -1,0 +1,22 @@
+﻿
+
+@model List<MyProjectMVC.Views.Companies.CompanyViewModel>
+
+    <h2>
+        Companies
+    </h2>
+    <table>
+        <thead>
+            <tr>
+               <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var company in Model)
+            {
+            <tr>
+                <td>@company.Name</td>
+            </tr>
+        }
+        </tbody>
+    </table>
