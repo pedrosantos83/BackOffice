@@ -1,0 +1,15 @@
+﻿@model MyProjectMVC.Models.Dtos.CompaniesDto
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for ="Name"/>
+    </div>
+    <div class="d-grid mt-4">
+        <input type="submit" value="Create" class="btn btn-primary btn-lg " />
+    </div>
+</form>

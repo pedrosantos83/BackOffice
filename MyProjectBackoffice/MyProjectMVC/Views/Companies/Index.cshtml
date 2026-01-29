@@ -5,7 +5,7 @@
     <h2>
         Companies
     </h2>
-    <table>
+    <table class="table">
         <thead>
             <tr>
                <th>Name</th>
@@ -15,8 +15,16 @@
             @foreach (var company in Model)
             {
             <tr>
-                <td>@company.Name</td>
+                <td>@company.Name
+                </td>
+                <td>
+                    <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-sm">Edit</a>
+                </td>
             </tr>
         }
         </tbody>
     </table>
+<div class="d-flex justify-content-center gap-4">
+    <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Create New Company</a>
+    <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>
+</div>
