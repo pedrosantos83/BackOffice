@@ -21,7 +21,7 @@ namespace MyProjectAPI.Controllers
             return Ok(test);
         }
         [HttpPost]
-        public async Task<ActionResult<CompaniesDto>> CreateCompany([FromBody]CompaniesDto company)
+        public async Task<ActionResult<CompaniesDto>> CreateCompany([FromBody] CompaniesDto company)
         {
             var comp = new Company
             {
@@ -33,22 +33,32 @@ namespace MyProjectAPI.Controllers
             await _context.SaveChangesAsync();
 
             return Ok();
-            
+
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<CompaniesDto>> EditCompany([FromBody] CompaniesDto company)
+        public async Task<ActionResult<CompaniesDto>> EditCompany(Guid id, [FromBody] CompaniesDto editcompany)
         {
-            var comp = new Company
-            {
-                Id = company.Id,
-                Name = company.Name
-            };
+            var company = await _context.Companies.FindAsync(id);
 
-            _context.Companies.Add(comp);
-            await _context.SaveChangesAsync();
+            company.Id = editcompany.Id;
+            company.Name = editcompany.Name;
+
+            _context.SaveChangesAsync();
 
             return Ok();
 
+        }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<CompaniesDto>> GetCompanyId (Guid id)
+        {
+            var company = await _context.Companies.FindAsync(id);
+            if (company == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(company); 
         }
     }
 }
+

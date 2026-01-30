@@ -6,6 +6,7 @@ using System.Text.Json;
 using MyProjectMVC.Views.Companies;
 using MyProjectMVC.Models.Dtos;
 using System.Reflection.Metadata.Ecma335;
+using System.Threading.Tasks;
 
 namespace MyProjectMVC.Controllers
 {
@@ -63,6 +64,42 @@ namespace MyProjectMVC.Controllers
         public ActionResult Success()
         {
             return View();
+        }
+
+        //GET: Complaints/EditCompanies{id}
+        public async Task<IActionResult> EditCompanies(Guid id)
+        {
+            var response = await _http.GetAsync($"https://localhost:7025/api/Home/{id}");
+            var json = await response.Content.ReadAsStringAsync();
+
+            var company = JsonSerializer.Deserialize<CompaniesDto>(
+                json, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+            return View(company);
+        }
+
+        //POST: Complaints/EditCompanies{id}
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditCompanies (CompaniesDto dto)
+        {
+            var comp = new CompaniesDto
+            {
+                Id = dto.Id,
+                Name = dto.Name
+            };
+
+            var json = JsonSerializer.Serialize(comp);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _http.PutAsync("https://localhost:7025/api/Home", content);
+            if (response.IsSuccessStatusCode)
+            {
+                return View("Success");
+            }
+            return View("Erro");
         }
     };
 

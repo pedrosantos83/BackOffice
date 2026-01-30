@@ -17,9 +17,10 @@
             <tr>
                 <td>@company.Name
                 </td>
-                <td>
-                    <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-sm">Edit</a>
-                </td>
+                @* <td>
+                    <a asp-controller="Companies" asp-action="EditCompanies" value="" class="btn btn-primary btn-sm">Edit</a>
+                </td> *@
+                <td>@Html.ActionLink("Edit", "EditCompanies", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
         </tbody>

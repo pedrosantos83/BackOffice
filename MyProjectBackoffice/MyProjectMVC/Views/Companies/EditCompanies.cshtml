@@ -1,0 +1,16 @@
+﻿@model MyProjectMVC.Models.Dtos.CompaniesDto
+
+@{
+    ViewData["Title"] = "EditCompanies";
+}
+
+<form asp-action="CreateCompanies" method="post">
+    <div class="mb-3">
+        @* <label typeof="hiden" asp-for="Id"></label> *@
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />@Model.Name
+    </div>
+    <div class="d-grid mt-4">
+        <input type="submit" value="Edit" class="btn btn-primary btn-lg "/>
+    </div>
+</form>
