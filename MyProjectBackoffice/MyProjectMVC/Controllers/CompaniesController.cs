@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using MyProjectMVC.Views.Companies;
 using MyProjectMVC.Models.Dtos;
@@ -33,17 +34,36 @@ namespace MyProjectMVC.Controllers
                     
             return View(companies);
         }
-       
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CompaniesDto dto)
+        //GET: Complaints/CreateCompanies()
+        public IActionResult CreateCompanies()
         {
-            var response = await _http.PostAsync("https://localhost:7025/api/Home", dto);
-            var json = await response.Content.ReadAsStringAsync();
-
-            return View(json);
+            return View(new CompaniesDto());
         }
-        
+        //POST: Companies/Create  
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCompanies(CompaniesDto dto)
+        {
+           var comp = new CompaniesDto
+            {
+                Id = Guid.NewGuid(),
+                Name = dto.Name
+            };
+
+           var json = JsonSerializer.Serialize(comp);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _http.PostAsync("https://localhost:7025/api/Home", content);
+            if (response.IsSuccessStatusCode)
+            {
+            return View("Success");
+            }
+            return View("Erro");
+        }
+        public ActionResult Success()
+        {
+            return View();
+        }
     };
 
 

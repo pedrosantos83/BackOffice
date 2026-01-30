@@ -35,5 +35,20 @@ namespace MyProjectAPI.Controllers
             return Ok();
             
         }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<CompaniesDto>> EditCompany([FromBody] CompaniesDto company)
+        {
+            var comp = new Company
+            {
+                Id = company.Id,
+                Name = company.Name
+            };
+
+            _context.Companies.Add(comp);
+            await _context.SaveChangesAsync();
+
+            return Ok();
+
+        }
     }
 }
