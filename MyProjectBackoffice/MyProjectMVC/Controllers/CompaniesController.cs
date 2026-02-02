@@ -3,10 +3,11 @@ using Microsoft.IdentityModel.Tokens;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using MyProjectMVC.Views.Companies;
 using MyProjectMVC.Models.Dtos;
 using System.Reflection.Metadata.Ecma335;
 using System.Threading.Tasks;
+using MyProjectMVC.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MyProjectMVC.Controllers
 {
@@ -32,13 +33,31 @@ namespace MyProjectMVC.Controllers
                 {
                     PropertyNameCaseInsensitive = true
                 });
-                    
+        
             return View(companies);
         }
         //GET: Complaints/CreateCompanies()
-        public IActionResult CreateCompanies()
+        public async Task<IActionResult> CreateCompanies()
         {
-            return View(new CompaniesDto());
+            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
+
+            if (cat.IsSuccessStatusCode)
+            {
+                var data = await cat.Content.ReadAsStringAsync();
+
+                var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
+                   data, new JsonSerializerOptions
+                   {
+                       PropertyNameCaseInsensitive = true
+                   });
+                categories.Insert(0, new CategoryDto
+                {
+                    Id = Guid.Empty,
+                    Name = "--None--"
+                });
+                ViewBag.Categories = new SelectList(categories, "Id", "Name");
+            }
+            return View(new CreateCompaniesDto());
         }
         //POST: Companies/Create  
         [HttpPost]
@@ -59,7 +78,7 @@ namespace MyProjectMVC.Controllers
             {
             return View("Success");
             }
-            return View("Erro");
+            return View("Error");
         }
         public ActionResult Success()
         {
@@ -83,9 +102,9 @@ namespace MyProjectMVC.Controllers
         //POST: Complaints/EditCompanies{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditCompanies (CompaniesDto dto)
+        public async Task<IActionResult> EditCompanies (EditCompaniesDto dto)
         {
-            var comp = new CompaniesDto
+            var comp = new EditCompaniesDto
             {
                 Id = dto.Id,
                 Name = dto.Name
@@ -94,13 +113,13 @@ namespace MyProjectMVC.Controllers
             var json = JsonSerializer.Serialize(comp);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _http.PutAsync("https://localhost:7025/api/Home", content);
-            if (response.IsSuccessStatusCode)
+            var response = await _http.PutAsync($"https://localhost:7025/api/Home/{dto.Id}", content);
             {
                 return View("Success");
             }
-            return View("Erro");
         }
+
+
     };
 
 

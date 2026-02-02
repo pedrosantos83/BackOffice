@@ -1,4 +1,4 @@
-﻿namespace MyProjectMVC.Views.Companies
+﻿namespace MyProjectMVC.Models
 {
     public class CompanyViewModel
     {

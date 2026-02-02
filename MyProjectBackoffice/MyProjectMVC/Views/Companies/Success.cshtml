@@ -5,8 +5,13 @@
     ViewBag.Title = "Success";
 
     <div class="alert-success">
-    <h2>Success</h2>
-    </div>
+        <h2>Success</h2>
 
+    </div>
+    <div class="container w-100 p-5 bg-primary text-white">Company Created</div>
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>
+        <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Show Company List</a>
+    </div>
 
 }
