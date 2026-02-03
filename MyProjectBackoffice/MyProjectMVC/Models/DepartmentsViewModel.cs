@@ -1,0 +1,10 @@
+﻿namespace MyProjectAPI.Models;
+
+public partial class DepartmentsViewModel
+{
+    public Guid Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public Guid? CompanyId { get; set; }
+}

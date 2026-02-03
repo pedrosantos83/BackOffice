@@ -1,8 +1,8 @@
 [
   {
-    "ContainingType": "MyProjectAPI.Controllers.HomeController",
+    "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
     "Method": "Index",
-    "RelativePath": "api/Home",
+    "RelativePath": "api/Companies",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -10,9 +10,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "MyProjectAPI.Controllers.HomeController",
+    "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
     "Method": "CreateCompany",
-    "RelativePath": "api/Home",
+    "RelativePath": "api/Companies",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -36,9 +36,9 @@
     ]
   },
   {
-    "ContainingType": "MyProjectAPI.Controllers.HomeController",
+    "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
     "Method": "GetCompanyId",
-    "RelativePath": "api/Home/{id}",
+    "RelativePath": "api/Companies/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -62,9 +62,9 @@
     ]
   },
   {
-    "ContainingType": "MyProjectAPI.Controllers.HomeController",
+    "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
     "Method": "EditCompanies",
-    "RelativePath": "api/Home/{id}",
+    "RelativePath": "api/Companies/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -83,6 +83,42 @@
     "ReturnTypes": [
       {
         "Type": "MyProjectAPI.Models.Dtos.CompaniesDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.DepartmentsController",
+    "Method": "Index",
+    "RelativePath": "api/Departments",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.DepartmentsController",
+    "Method": "CreateDepartment",
+    "RelativePath": "api/Departments",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "department",
+        "Type": "MyProjectMVC.Models.Dtos.CreateDepartmentsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectMVC.Models.Dtos.CreateDepartmentsDto",
         "MediaTypes": [
           "text/plain",
           "application/json",

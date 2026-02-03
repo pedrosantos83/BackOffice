@@ -10,10 +10,10 @@ namespace MyProjectAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class HomeController : Controller
+    public class CompaniesController : Controller
     {
         private readonly ComplaintsContext _context;
-        public HomeController(ComplaintsContext context)
+        public CompaniesController(ComplaintsContext context)
         {
             _context = context;
         }

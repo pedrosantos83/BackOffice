@@ -1,0 +1,69 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MyProjectMVC.Models;
+using MyProjectMVC.Models.Dtos;
+using System.Text;
+using System.Text.Json;
+
+namespace MyProjectMVC.Controllers
+{
+    public class DepartmentsController : Controller
+    {
+
+    private readonly HttpClient _http;
+
+    private readonly string _apiBaseUrl = "https://localhost:7025";
+
+    public DepartmentsController()
+    {
+        _http = new HttpClient();
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var response = await _http.GetAsync("https://localhost:7025/api/Departments");
+        var json = await response.Content.ReadAsStringAsync();
+
+        var departments = JsonSerializer.Deserialize<List<DepartmentDto>>(
+            json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+        return View(departments);
+    }
+    //GET: Complaints/CreateDepartment()
+    public IActionResult CreateDepartments()
+        {
+            return View(new CreateDepartmentsDto());
+        }
+    //POST: Companies/Create  
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateDepartments(DepartmentDto dto)
+    {
+        var dep = new DepartmentDto
+        {
+            Id = Guid.NewGuid(),
+            Name = dto.Name
+        };
+
+        var json = JsonSerializer.Serialize(dep);
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+        var response = await _http.PostAsync("https://localhost:7025/api/Departments", content);
+        if (response.IsSuccessStatusCode)
+        {
+            return View("Success");
+        }
+        return View("Error");
+    }
+    public ActionResult Success()
+    {
+        return View();
+    }
+
+    }
+    
+    
+}

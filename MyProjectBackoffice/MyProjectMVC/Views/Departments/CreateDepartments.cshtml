@@ -1,0 +1,27 @@
+﻿@model MyProjectMVC.Models.Dtos.CreateDepartmentsDto
+
+@{
+    ViewData["Title"] = "CreateDepartments";
+}
+<div class="container w-100 p-5 bg-primary text-white">
+    <h1>Create Department</h1>
+    <form asp-action="CreateDepartments" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+        @* <div class="mb-3">
+        <label>Categories</label>
+        <select id="CategoryId" name="CategoryId" class="form-control">
+            <option value="">-- Choose Category --</option>
+            @foreach (var item in ViewBag.Categories)
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div> *@
+        <div class="d-grid mt-4">
+            <input type="submit" value="Create" class="btn btn-dark btn-lg" />
+        </div>
+    </form>
+</div>

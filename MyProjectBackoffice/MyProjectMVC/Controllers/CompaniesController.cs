@@ -20,14 +20,12 @@ namespace MyProjectMVC.Controllers
         public CompaniesController()
         {
             _http = new HttpClient();
-            //_http.BaseAddress = new Uri(_apiBaseUrl);
         }
         public async Task <IActionResult> Index()
         {
-            var response = await _http.GetAsync("https://localhost:7025/api/Home");
+            var response = await _http.GetAsync("https://localhost:7025/api/Companies");
             var json = await response.Content.ReadAsStringAsync();
-            Console.WriteLine(json);
-
+           
             var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
                 json, new JsonSerializerOptions
                 {
@@ -37,9 +35,9 @@ namespace MyProjectMVC.Controllers
             return View(companies);
         }
         //GET: Complaints/CreateCompanies()
-        public async Task<IActionResult> CreateCompanies()
+        public IActionResult CreateCompanies()
         {
-            //var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
+            //var cat = await _http.GetAsync("https://localhost:7025/api/Companies/Categories");
 
             //if (cat.IsSuccessStatusCode)
             //{
@@ -73,7 +71,7 @@ namespace MyProjectMVC.Controllers
            var json = JsonSerializer.Serialize(comp);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _http.PostAsync("https://localhost:7025/api/Home", content);
+            var response = await _http.PostAsync("https://localhost:7025/api/Companies", content);
             if (response.IsSuccessStatusCode)
             {
             return View("Success");
@@ -88,7 +86,7 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/EditCompanies{id}
         public async Task<IActionResult> EditCompanies(Guid id)
         {
-            var response = await _http.GetAsync($"https://localhost:7025/api/Home/{id}");
+            var response = await _http.GetAsync($"https://localhost:7025/api/Companies/{id}");
             var json = await response.Content.ReadAsStringAsync();
 
             var company = JsonSerializer.Deserialize<CompaniesDto>(
@@ -96,7 +94,7 @@ namespace MyProjectMVC.Controllers
                 {
                     PropertyNameCaseInsensitive = true
                 });
-            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
+            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Companies");
 
             if (cat.IsSuccessStatusCode)
             {

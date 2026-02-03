@@ -1,0 +1,32 @@
+﻿@using MyProjectMVC.Models.Dtos
+
+
+@model List<DepartmentDto>
+
+    <h2>
+        Departments
+    </h2>
+    <table class="table">
+        <thead>
+            <tr>
+               <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var departments in Model)
+            {
+            <tr>
+                <td>@departments.Name
+                </td>
+                @* <td>
+                    <a asp-controller="Companies" asp-action="EditCompanies" value="" class="btn btn-primary btn-sm">Edit</a>
+                </td> *@
+                <td>@Html.ActionLink("Edit", "EditDepartments", new { id = departments.Id }, new { @class = "btn btn-primary" })</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+<div class="d-flex justify-content-center gap-4">
+    <a asp-controller="Departments" asp-action="CreateDepartments" class="btn btn-primary btn-lg">Create New Department</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>
+</div>

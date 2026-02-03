@@ -5,10 +5,10 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Home": {
+    "/api/Companies": {
       "get": {
         "tags": [
-          "Home"
+          "Companies"
         ],
         "responses": {
           "200": {
@@ -18,7 +18,7 @@
       },
       "post": {
         "tags": [
-          "Home"
+          "Companies"
         ],
         "requestBody": {
           "content": {
@@ -63,10 +63,10 @@
         }
       }
     },
-    "/api/Home/{id}": {
+    "/api/Companies/{id}": {
       "get": {
         "tags": [
-          "Home"
+          "Companies"
         ],
         "parameters": [
           {
@@ -104,7 +104,7 @@
       },
       "put": {
         "tags": [
-          "Home"
+          "Companies"
         ],
         "parameters": [
           {
@@ -159,6 +159,64 @@
           }
         }
       }
+    },
+    "/api/Departments": {
+      "get": {
+        "tags": [
+          "Departments"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Departments"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDepartmentsDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDepartmentsDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDepartmentsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDepartmentsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDepartmentsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDepartmentsDto"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -194,6 +252,25 @@
               "type": "string",
               "format": "uuid"
             },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateDepartmentsDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid",
             "nullable": true
           }
         },

@@ -24,9 +24,9 @@
                 <td>@Html.ActionLink("Edit", "EditCompanies", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
-        </tbody>a
+        </tbody>
     </table>
 <div class="d-flex justify-content-center gap-4">
     <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>
-    <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>
 </div>
