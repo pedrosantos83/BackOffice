@@ -39,24 +39,24 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/CreateCompanies()
         public async Task<IActionResult> CreateCompanies()
         {
-            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
+            //var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
 
-            if (cat.IsSuccessStatusCode)
-            {
-                var data = await cat.Content.ReadAsStringAsync();
+            //if (cat.IsSuccessStatusCode)
+            //{
+            //    var data = await cat.Content.ReadAsStringAsync();
 
-                var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
-                   data, new JsonSerializerOptions
-                   {
-                       PropertyNameCaseInsensitive = true
-                   });
-                categories.Insert(0, new CategoryDto
-                {
-                    Id = Guid.Empty,
-                    Name = "--None--"
-                });
-                ViewBag.Categories = new SelectList(categories, "Id", "Name");
-            }
+            //    var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
+            //       data, new JsonSerializerOptions
+            //       {
+            //           PropertyNameCaseInsensitive = true
+            //       });
+            //    categories.Insert(0, new CategoryDto
+            //    {
+            //        Id = Guid.Empty,
+            //        Name = "--None--"
+            //    });
+            //    ViewBag.Categories = new SelectList(categories, "Id", "Name");
+            //}
             return View(new CreateCompaniesDto());
         }
         //POST: Companies/Create  
@@ -96,6 +96,24 @@ namespace MyProjectMVC.Controllers
                 {
                     PropertyNameCaseInsensitive = true
                 });
+            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Categories");
+
+            if (cat.IsSuccessStatusCode)
+            {
+                var data = await cat.Content.ReadAsStringAsync();
+
+                var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
+                   data, new JsonSerializerOptions
+                   {
+                       PropertyNameCaseInsensitive = true
+                   });
+                categories.Insert(0, new CategoryDto
+            {
+                Id = Guid.Empty,
+                Name = "--None--"
+            });
+            ViewBag.Categories = new SelectList(categories, "Id", "Name");
+        }
             return View(company);
         }
 
