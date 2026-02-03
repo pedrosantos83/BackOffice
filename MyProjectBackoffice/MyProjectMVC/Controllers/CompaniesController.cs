@@ -94,24 +94,7 @@ namespace MyProjectMVC.Controllers
                 {
                     PropertyNameCaseInsensitive = true
                 });
-            var cat = await _http.GetAsync("https://localhost:7025/api/Home/Companies");
-
-            if (cat.IsSuccessStatusCode)
-            {
-                var data = await cat.Content.ReadAsStringAsync();
-
-                var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
-                   data, new JsonSerializerOptions
-                   {
-                       PropertyNameCaseInsensitive = true
-                   });
-                categories.Insert(0, new CategoryDto
-            {
-                Id = Guid.Empty,
-                Name = "--None--"
-            });
-            ViewBag.Categories = new SelectList(categories, "Id", "Name");
-        }
+          
             return View(company);
         }
 

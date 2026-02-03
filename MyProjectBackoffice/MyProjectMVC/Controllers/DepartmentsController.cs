@@ -33,8 +33,22 @@ namespace MyProjectMVC.Controllers
         return View(departments);
     }
     //GET: Complaints/CreateDepartment()
-    public IActionResult CreateDepartments()
+    public async Task <IActionResult> CreateDepartments()
         {
+            var comp = await _http.GetAsync("https://localhost:7025/api/Departments/Companies");
+
+            if (comp.IsSuccessStatusCode)
+            {
+                var data = await comp.Content.ReadAsStringAsync();
+
+                var companies = JsonSerializer.Deserialize<List<CompaniesDto>>(
+                   data, new JsonSerializerOptions
+                   {
+                       PropertyNameCaseInsensitive = true
+                   });
+
+                ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
+            }
             return View(new CreateDepartmentsDto());
         }
     //POST: Companies/Create  

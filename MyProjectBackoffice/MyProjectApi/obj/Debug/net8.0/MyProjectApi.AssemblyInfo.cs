@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyProjectAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+30d8b70f6374528f0d06f054dedb7f29f3428cf2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9238f3e29aa9633babdd03aa088ddab3e4aa416c")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyProjectAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyProjectAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

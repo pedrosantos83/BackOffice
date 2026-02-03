@@ -10,16 +10,17 @@
             <label asp-for="Name" class="control-label"></label>
             <input asp-for="Name" class="form-control" />
         </div>
-        @* <div class="mb-3">
-        <label>Categories</label>
-        <select id="CategoryId" name="CategoryId" class="form-control">
-            <option value="">-- Choose Category --</option>
-            @foreach (var item in ViewBag.Categories)
+        <div class="mb-3">
+        <label>Add Companies</label>
+        <select id="CompanyId" name="CompanyId" class="form-control">
+            <option value="">-- Choose Companies --</option>
+            @foreach (var item in ViewBag.Companies)
             {
                 <option value="@item.Value">@item.Text</option>
             }
         </select>
-    </div> *@
+            @Html.ListBoxFor(m => m.CompanyId, (MultiSelectList)ViewBag.Companies, new { @class = "form-control" })
+    </div>
         <div class="d-grid mt-4">
             <input type="submit" value="Create" class="btn btn-dark btn-lg" />
         </div>

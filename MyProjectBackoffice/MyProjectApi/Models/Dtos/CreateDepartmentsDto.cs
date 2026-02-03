@@ -6,6 +6,6 @@
 
             public string Name { get; set; } = null!;
 
-            public Guid? CompanyId { get; set; }
-        }
+             public List<Guid> CompanyId { get; set; }
+    }
     }

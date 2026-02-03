@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos;
 using MyProjectMVC.Models.Dtos;
@@ -31,28 +32,27 @@ namespace MyProjectAPI.Controllers
             };
             _context.Departments.Add(dep);
 
-            //if (company.CategoryId != null)
-            //{
-            //    var compcat = company.CategoryId
-            //        .Where(id =>id !=Guid.Empty)
-            //        .Select(id =>new CompanyCategory
+            
+            //var depComp = _context.Departments
+            //    .Where(c =>c.CompanyId
+            //    //.Select(c =>new Department
 
-            //        {
-            //            Id = Guid.NewGuid(),
-            //            CompanyId = company.Id,
-            //            CategoryId = id
-            //        })
-            //    .ToList();              
-            //    _context.CompanyCategories.Add(new CompanyCategory());
-            //};
+            //    {
+            //        Id = Guid.NewGuid(),
+            //        CompanyId = company.Id,
+                    
+            //    })
+            //.ToList();              
+            //_context.Departments.Add(new Department());
+           
             await _context.SaveChangesAsync();
 
             return Ok();
         }
-        //[HttpGet("Companies")]
-        //public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
-        //{
-        //    return await _context.Companies.ToListAsync();
-        //}
+        [HttpGet("Companies")]
+        public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
+        {
+            return await _context.Companies.ToListAsync();
+        }
     }
     }
