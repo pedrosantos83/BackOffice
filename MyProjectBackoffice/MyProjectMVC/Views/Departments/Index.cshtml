@@ -1,7 +1,7 @@
-﻿@using MyProjectMVC.Models.Dtos
+﻿@using MyProjectAPI.Models
 
 
-@model List<DepartmentDto>
+@model List<DepartmentsViewModel>
 
     <h2>
         Departments
@@ -17,6 +17,10 @@
             {
             <tr>
                 <td>@departments.Name
+                </td>
+
+                <td>
+                    @departments.CompanyName
                 </td>
                 @* <td>
                     <a asp-controller="Companies" asp-action="EditCompanies" value="" class="btn btn-primary btn-sm">Edit</a>

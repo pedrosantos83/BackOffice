@@ -21,8 +21,17 @@ namespace MyProjectAPI.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            var test = _context.Departments.ToList();
-            return Ok(test);
+            var data = _context.Departments
+               .Include(c => c.Company)
+               .Select(c => new DepartmentsViewModel
+               {
+                Id = c.Id,
+                Name = c.Name,
+                CompanyName=c.Company.Name
+               })
+               .ToList();
+                        
+            return Ok(data);
         }
         [HttpPost]
         public async Task<ActionResult> CreateDepartment(CreateDepartmentsDto department)

@@ -33,20 +33,6 @@ namespace MyProjectAPI.Controllers
             };
             _context.Companies.Add(comp);
 
-            //if (company.CategoryId != null)
-            //{
-            //    var compcat = company.CategoryId
-            //        .Where(id =>id !=Guid.Empty)
-            //        .Select(id =>new CompanyCategory
-               
-            //        {
-            //            Id = Guid.NewGuid(),
-            //            CompanyId = company.Id,
-            //            CategoryId = id
-            //        })
-            //    .ToList();              
-            //    _context.CompanyCategories.Add(new CompanyCategory());
-            //};
             await _context.SaveChangesAsync();
 
             return Ok();
@@ -64,7 +50,7 @@ namespace MyProjectAPI.Controllers
             return Ok(company); 
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<CompaniesDto>> EditCompanies(Guid id, [FromBody] EditCompaniesDto editcompany)
+        public async Task<ActionResult<CompaniesDto>> EditCompanies (Guid id, [FromBody] EditCompaniesDto editcompany)
         {
             var company = await _context.Companies.FindAsync(id);
 
@@ -76,11 +62,6 @@ namespace MyProjectAPI.Controllers
             return Ok();
 
         }
-        //[HttpGet("Categories")]
-        //public async Task<ActionResult<IEnumerable<Category>>> GetCategories()
-        //{
-        //    return await _context.Categories.ToListAsync();
-        //}
     }
 }
 
