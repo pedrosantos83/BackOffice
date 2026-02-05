@@ -1,5 +1,15 @@
 [
   {
+    "ContainingType": "MyProjectAPI.Controllers.CategoriesController",
+    "Method": "Index",
+    "RelativePath": "api/Categories",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
     "Method": "Index",
     "RelativePath": "api/Companies",
