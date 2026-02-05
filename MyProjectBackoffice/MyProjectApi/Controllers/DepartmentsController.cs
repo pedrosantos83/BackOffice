@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Http;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos;
 using MyProjectMVC.Models.Dtos;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace MyProjectAPI.Controllers
 {
@@ -23,28 +25,21 @@ namespace MyProjectAPI.Controllers
             return Ok(test);
         }
         [HttpPost]
-        public async Task<ActionResult<CreateDepartmentsDto>> CreateDepartment(CreateDepartmentsDto department)
+        public async Task<ActionResult> CreateDepartment(CreateDepartmentsDto department)
         {
-            var dep = new Department
+            foreach (var comp in department.CompaniesId)
             {
-                Id = department.Id,
-                Name = department.Name
+                var detest = new Department
+                {
+                    Id = Guid.NewGuid(),
+                    Name = department.Name,
+                    CompanyId = comp
+                };
+
+            _context.Departments.Add(detest);
+                
             };
-            _context.Departments.Add(dep);
 
-            
-            //var depComp = _context.Departments
-            //    .Where(c =>c.CompanyId
-            //    //.Select(c =>new Department
-
-            //    {
-            //        Id = Guid.NewGuid(),
-            //        CompanyId = company.Id,
-                    
-            //    })
-            //.ToList();              
-            //_context.Departments.Add(new Department());
-           
             await _context.SaveChangesAsync();
 
             return Ok();
@@ -52,7 +47,31 @@ namespace MyProjectAPI.Controllers
         [HttpGet("Companies")]
         public async Task<ActionResult<IEnumerable<Company>>> GetCompanies()
         {
+
             return await _context.Companies.ToListAsync();
         }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Department>> GetDepartmentId (Guid id)
+        {
+            var department = await _context.Departments.FindAsync(id);
+            if(department == null)
+            {
+                return NotFound();
+            }
+            return Ok(department);
+        }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Department>> EditDepartments (Guid id, [FromBody] Department editDepartment)
+        {
+            var depart = await _context.Departments.FindAsync(id);
+
+            //depart.Id = editDepartment.Id;
+            depart.Name = editDepartment.Name;
+
+            await _context.SaveChangesAsync();
+
+            return Ok();
+
+        }
     }
-    }
+ }

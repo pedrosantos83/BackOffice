@@ -12,13 +12,13 @@
         </div>
         <div class="mb-3">
         <label>Add Companies</label>
-        <select id="CompanyId" name="CompanyId" class="form-control">
+        @* <select id="CompanyId" name="CompanyId" class="form-control">
             <option value="">-- Choose Companies --</option>
             @foreach (var item in ViewBag.Companies)
             {
                 <option value="@item.Value">@item.Text</option>
             }
-        </select>
+        </select> *@
             @Html.ListBoxFor(m => m.CompanyId, (MultiSelectList)ViewBag.Companies, new { @class = "form-control" })
     </div>
         <div class="d-grid mt-4">

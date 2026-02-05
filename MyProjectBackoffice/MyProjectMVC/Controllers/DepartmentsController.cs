@@ -54,13 +54,14 @@ namespace MyProjectMVC.Controllers
     //POST: Companies/Create  
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> CreateDepartments(DepartmentDto dto)
+    public async Task<IActionResult> CreateDepartments(CreateDepartmentsDto dto)
     {
-        var dep = new DepartmentDto
-        {
-            Id = Guid.NewGuid(),
-            Name = dto.Name
-        };
+            var dep = new DepartmentDto
+            {
+                Id = Guid.NewGuid(),
+                Name = dto.Name,
+                CompaniesId = dto.CompanyId 
+            };
 
         var json = JsonSerializer.Serialize(dep);
         var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -76,6 +77,39 @@ namespace MyProjectMVC.Controllers
     {
         return View();
     }
+    //GET: Complaints/EditDepartments{id}
+    public async Task<IActionResult> EditDepartments(Guid id)
+     {
+            var response = await _http.GetAsync($"https://localhost:7025/api/Departments/{id}");
+            var json = await response.Content.ReadAsStringAsync();
+
+            var company = JsonSerializer.Deserialize<DepartmentDto>(
+                json, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+            return View(company);
+     }
+        //POST: Complaints/EditDepartments{id}
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditDepartments (EditDepartmentsDto dto)
+        {
+            var dep = new EditCompaniesDto
+            {
+                Id = dto.Id,
+                Name = dto.Name
+            };
+
+            var json = JsonSerializer.Serialize(dep);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _http.PutAsync($"https://localhost:7025/api/Departments/{dto.Id}", content);
+            {
+                return View("Success");
+            }
+        }
 
     }
     

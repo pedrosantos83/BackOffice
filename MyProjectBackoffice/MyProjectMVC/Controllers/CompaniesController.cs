@@ -112,7 +112,7 @@ namespace MyProjectMVC.Controllers
             var json = JsonSerializer.Serialize(comp);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _http.PutAsync($"https://localhost:7025/api/Home/{dto.Id}", content);
+            var response = await _http.PutAsync($"https://localhost:7025/api/Companies/{dto.Id}", content);
             {
                 return View("Success");
             }
