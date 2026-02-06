@@ -8,31 +8,43 @@ using System.Reflection.Metadata.Ecma335;
 using System.Threading.Tasks;
 using MyProjectMVC.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Net.Http;
 
 namespace MyProjectMVC.Controllers
 {
     public class CompaniesController : Controller
     {
-        private readonly HttpClient _http;
+        private readonly IHttpClientFactory _httpClientFactory;
 
-        private readonly string _apiBaseUrl = "https://localhost:7025";
+        //private readonly string _apiBaseUrl = "https://localhost:7025";
 
-        public CompaniesController()
+        public CompaniesController(IHttpClientFactory httpClientFactory)
         {
-            _http = new HttpClient();
+            _httpClientFactory = httpClientFactory;
         }
         public async Task<IActionResult> Index()
         {
-            var response = await _http.GetAsync("https://localhost:7025/api/Companies");
-            var json = await response.Content.ReadAsStringAsync();
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
 
-            var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
-                json, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                var response = await client.GetAsync("/api/Companies");
+                var json = await response.Content.ReadAsStringAsync();
 
-            return View(companies);
+                var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                return View(companies);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
         //GET: Complaints/CreateCompanies()
         public IActionResult CreateCompanies()
@@ -62,21 +74,31 @@ namespace MyProjectMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateCompanies(CompaniesDto dto)
         {
-            var comp = new CompaniesDto
+            try
             {
-                Id = Guid.NewGuid(),
-                Name = dto.Name
-            };
+                var client = _httpClientFactory.CreateClient("API");
+                var comp = new CompaniesDto
+                {
+                    Id = Guid.NewGuid(),
+                    Name = dto.Name
+                };
 
-            var json = JsonSerializer.Serialize(comp);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var json = JsonSerializer.Serialize(comp);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _http.PostAsync("https://localhost:7025/api/Companies", content);
-            if (response.IsSuccessStatusCode)
-            {
-                return View("Success");
+                var response = await client.PostAsync("/api/Companies", content);
+                if (response.IsSuccessStatusCode)
+                {
+                    return View("Success");
+                }
+                return View("Error");
             }
-            return View("Error");
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
         }
         public ActionResult Success()
         {
@@ -86,16 +108,27 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/EditCompanies{id}
         public async Task<IActionResult> EditCompanies(Guid id)
         {
-            var response = await _http.GetAsync($"https://localhost:7025/api/Companies/{id}");
-            var json = await response.Content.ReadAsStringAsync();
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
 
-            var company = JsonSerializer.Deserialize<CompaniesDto>(
-                json, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                var response = await client.GetAsync($"/api/Companies/{id}");
+                var json = await response.Content.ReadAsStringAsync();
 
-            return View(company);
+                var company = JsonSerializer.Deserialize<CompaniesDto>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                return View(company);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
 
         //POST: Complaints/EditCompanies{id}
@@ -103,23 +136,31 @@ namespace MyProjectMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditCompanies(EditCompaniesDto dto)
         {
-            var comp = new EditCompaniesDto
+            try
             {
-                Id = dto.Id,
-                Name = dto.Name
-            };
+                var client = _httpClientFactory.CreateClient("API");
+                var comp = new EditCompaniesDto
+                {
+                    Id = dto.Id,
+                    Name = dto.Name
+                };
 
-            var json = JsonSerializer.Serialize(comp);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var json = JsonSerializer.Serialize(comp);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var response = await _http.PutAsync($"https://localhost:7025/api/Companies/{dto.Id}", content);
+                var response = await client.PutAsync($"/api/Companies/{dto.Id}", content);
+                {
+                    return View("Success");
+                }
+            }
+            catch (Exception ex)
             {
-                return View("Success");
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
             }
         }
+    }
+};
 
 
-    };
-
-
-}

@@ -1,31 +1,43 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyProjectMVC.Models;
+using System.Net.Http;
 using System.Text.Json;
 
 namespace MyProjectMVC.Controllers
 {
     public class CategoriesController : Controller
     {
-        private readonly HttpClient _http;
+        private readonly IHttpClientFactory _httpClientFactory;
 
-        private readonly string _apiBaseUrl = "https://localhost:7025";
+        //private readonly string _apiBaseUrl = "https://localhost:7025";
 
-        public CategoriesController()
+        public CategoriesController(IHttpClientFactory httpClientFactory)
         {
-            _http = new HttpClient();
+            _httpClientFactory = httpClientFactory;
         }
-        public async Task <IActionResult> Index()
+        public async Task<IActionResult> Index()
         {
-            var response = await _http.GetAsync("https://localhost:7025/api/Categories");
-            var json = await response.Content.ReadAsStringAsync();
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
 
-            var categories = JsonSerializer.Deserialize<List<CategoryViewModel>>(
-                json, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                var response = await client.GetAsync("/api/Categories");
+                var json = await response.Content.ReadAsStringAsync();
 
-            return View(categories);
+                var categories = JsonSerializer.Deserialize<List<CategoryViewModel>>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                return View(categories);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
     }
 }

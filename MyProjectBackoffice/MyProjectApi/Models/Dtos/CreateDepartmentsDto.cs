@@ -1,11 +1,11 @@
-﻿    namespace MyProjectMVC.Models.Dtos
+﻿namespace MyProjectMVC.Models.Dtos
+{
+    public partial class CreateDepartmentsDto
     {
-        public partial class CreateDepartmentsDto
-        {
-            public Guid Id { get; set; }
+        public Guid Id { get; set; }
 
-            public string Name { get; set; } = null!;
+        public string Name { get; set; } = null!;
 
-             public List<Guid>? CompaniesId { get; set; }
+        public List<Guid>? CompaniesId { get; set; }
     }
-    }
+}

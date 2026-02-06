@@ -284,10 +284,10 @@ D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\static
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\staticwebassets.build.json.cache
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\staticwebassets.development.json
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\MyProjec.6A954B4B.Up2Date
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\MyProjectAPI.dll
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\refint\MyProjectAPI.dll
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\MyProjectAPI.pdb
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\MyProjectAPI.genruntimeconfig.cache
 D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\ref\MyProjectAPI.dll
+D:\Projects\ComplaintPS\MyProjectBackoffice\MyProjectApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

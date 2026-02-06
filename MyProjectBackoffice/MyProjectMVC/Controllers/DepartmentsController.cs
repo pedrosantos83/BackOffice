@@ -12,72 +12,105 @@ namespace MyProjectMVC.Controllers
     public class DepartmentsController : Controller
     {
 
-        private readonly HttpClient _http;
+        private readonly IHttpClientFactory _httpClientFactory;
 
-        private readonly string _apiBaseUrl = "https://localhost:7025";
+        //private readonly string _apiBaseUrl = "https://localhost:7025";
 
-        public DepartmentsController()
+        public DepartmentsController(IHttpClientFactory httpClientFactory)
         {
-            _http = new HttpClient();
+            _httpClientFactory = httpClientFactory;
         }
 
         public async Task<IActionResult> Index()
         {
-            var response = await _http.GetAsync("https://localhost:7025/api/Departments");
-            if (response.IsSuccessStatusCode)
+            try
             {
-                var json = await response.Content.ReadAsStringAsync();
+                var client = _httpClientFactory.CreateClient("API");
 
-                var departments = JsonSerializer.Deserialize<List<DepartmentsViewModel>>(
-                    json, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+                var response = await client.GetAsync("/api/Departments");
+                if (response.IsSuccessStatusCode)
+                {
+                    var json = await response.Content.ReadAsStringAsync();
 
-                return View(departments);
+                    var departments = JsonSerializer.Deserialize<List<DepartmentsViewModel>>(
+                        json, new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
+
+                    return View(departments);
+                }
+                return View("Error");
             }
-            return View("Error");
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
         //GET: Complaints/CreateDepartment()
         public async Task<IActionResult> CreateDepartments()
         {
-            var comp = await _http.GetAsync("https://localhost:7025/api/Departments/Companies");
-
-            if (comp.IsSuccessStatusCode)
+            try
             {
-                var data = await comp.Content.ReadAsStringAsync();
+                var client = _httpClientFactory.CreateClient("API");
 
-                var companies = JsonSerializer.Deserialize<List<CompaniesDto>>(
-                   data, new JsonSerializerOptions
-                   {
-                       PropertyNameCaseInsensitive = true
-                   });
+                var comp = await client.GetAsync("/api/Departments/Companies");
 
-                ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
+                if (comp.IsSuccessStatusCode)
+                {
+                    var data = await comp.Content.ReadAsStringAsync();
+
+                    var companies = JsonSerializer.Deserialize<List<CompaniesDto>>(
+                       data, new JsonSerializerOptions
+                       {
+                           PropertyNameCaseInsensitive = true
+                       });
+
+                    ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
+                }
+                return View(new CreateDepartmentsDto());
             }
-            return View(new CreateDepartmentsDto());
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
         //POST: Companies/Create  
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateDepartments(CreateDepartmentsDto dto)
         {
-            var dep = new DepartmentDto
+            try
             {
-                Id = Guid.NewGuid(),
-                Name = dto.Name,
-                CompaniesId = dto.CompanyId
-            };
+                var client = _httpClientFactory.CreateClient("API");
 
-            var json = JsonSerializer.Serialize(dep);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var dep = new DepartmentDto
+                {
+                    Id = Guid.NewGuid(),
+                    Name = dto.Name,
+                    CompaniesId = dto.CompanyId
+                };
 
-            var response = await _http.PostAsync("https://localhost:7025/api/Departments", content);
-            if (response.IsSuccessStatusCode)
-            {
-                return View("Success");
+                var json = JsonSerializer.Serialize(dep);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await client.PostAsync("/api/Departments", content);
+                if (response.IsSuccessStatusCode)
+                {
+                    return View("Success");
+                }
+                return View("Error");
             }
-            return View("Error");
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
         }
         public ActionResult Success()
         {
@@ -86,38 +119,56 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/EditDepartments{id}
         public async Task<IActionResult> EditDepartments(Guid id)
         {
-            var response = await _http.GetAsync($"https://localhost:7025/api/Departments/{id}");
-            var json = await response.Content.ReadAsStringAsync();
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
 
-            var department = JsonSerializer.Deserialize<DepartmentDto>(
-                json, new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true
-                });
+                var response = await client.GetAsync($"/api/Departments/{id}");
+                var json = await response.Content.ReadAsStringAsync();
 
-            return View(department);
+                var department = JsonSerializer.Deserialize<DepartmentDto>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                return View(department);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+            }
         }
         //POST: Complaints/EditDepartments{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditDepartments(EditDepartmentsDto dto)
         {
-            var dep = new EditCompaniesDto
+            try
             {
-                Id = dto.Id,
-                Name = dto.Name
-            };
+                var client = _httpClientFactory.CreateClient("API");
 
-            var json = JsonSerializer.Serialize(dep);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var dep = new EditCompaniesDto
+                {
+                    Id = dto.Id,
+                    Name = dto.Name
+                };
 
-            var response = await _http.PutAsync($"https://localhost:7025/api/Departments/{dto.Id}", content);
+                var json = JsonSerializer.Serialize(dep);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await client.PutAsync($"/api/Departments/{dto.Id}", content);
+                {
+                    return View("Success");
+                }
+            }
+            catch (Exception ex)
             {
-                return View("Success");
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
             }
         }
-
     }
-
-
 }

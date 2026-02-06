@@ -1,10 +1,15 @@
-﻿namespace MyProjectMVC.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MyProjectMVC.Models
 {
     public class CategoryViewModel
     {
 
             public Guid? Id { get; set; }
 
-            public string Name { get; set; } = null!;
+        [Required(ErrorMessage = "Please Enter the Subject")]
+        [StringLength(50, ErrorMessage = "The subject cannot exceed 50 characters")]
+        [RegularExpression("^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$", ErrorMessage = "Invalid Format")]
+        public string Name { get; set; } = null!;
         }
     }

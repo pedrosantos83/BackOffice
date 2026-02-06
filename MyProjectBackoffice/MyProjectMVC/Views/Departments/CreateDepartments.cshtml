@@ -11,16 +11,9 @@
             <input asp-for="Name" class="form-control" />
         </div>
         <div class="mb-3">
-        <label>Add Companies</label>
-        @* <select id="CompanyId" name="CompanyId" class="form-control">
-            <option value="">-- Choose Companies --</option>
-            @foreach (var item in ViewBag.Companies)
-            {
-                <option value="@item.Value">@item.Text</option>
-            }
-        </select> *@
+            <label>Add Companies</label>
             @Html.ListBoxFor(m => m.CompanyId, (MultiSelectList)ViewBag.Companies, new { @class = "form-control" })
-    </div>
+        </div>
         <div class="d-grid mt-4">
             <input type="submit" value="Create" class="btn btn-dark btn-lg" />
         </div>

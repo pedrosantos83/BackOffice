@@ -1,6 +1,4 @@
-﻿using Microsoft.OpenApi.MicrosoftExtensions;
-
-namespace MyProjectAPI.Models.Dtos
+﻿namespace MyProjectAPI.Models.Dtos
 {
     public class CreateCompaniesDto
     {

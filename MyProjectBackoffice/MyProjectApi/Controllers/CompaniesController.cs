@@ -20,48 +20,84 @@ namespace MyProjectAPI.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            var test = _context.Companies.ToList();
-            return Ok(test);
+            try
+            {
+                var test = _context.Companies.ToList();
+                return Ok(test);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+            }
         }
         [HttpPost]
         public async Task<ActionResult<CreateCompaniesDto>> CreateCompany([FromBody] CreateCompaniesDto company)
         {
-            var comp = new Company
+            try
             {
-                Id = company.Id,
-                Name = company.Name
-            };
-            _context.Companies.Add(comp);
+                var comp = new Company
+                {
+                    Id = company.Id,
+                    Name = company.Name
+                };
+                _context.Companies.Add(comp);
 
-            await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
 
-            return Ok();
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
 
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult<CompaniesDto>> GetCompanyId (Guid id)
+        public async Task<ActionResult<CompaniesDto>> GetCompanyId(Guid id)
         {
-            var company = await _context.Companies.FindAsync(id);
-            if (company == null)
+            try
             {
-                return NotFound();
-            }
+                var company = await _context.Companies.FindAsync(id);
+                if (company == null)
+                {
+                    return NotFound();
+                }
 
-            return Ok(company); 
+                return Ok(company);
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+
+            }
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<CompaniesDto>> EditCompanies (Guid id, [FromBody] EditCompaniesDto editcompany)
+        public async Task<ActionResult<CompaniesDto>> EditCompanies(Guid id, [FromBody] EditCompaniesDto editcompany)
         {
-            var company = await _context.Companies.FindAsync(id);
+            try
+            {
+                var company = await _context.Companies.FindAsync(id);
 
-            company.Id = editcompany.Id;
-            company.Name = editcompany.Name;
+                company.Id = editcompany.Id;
+                company.Name = editcompany.Name;
 
-             await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
 
-            return Ok();
+                return Ok();
 
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
         }
+
     }
 }
-

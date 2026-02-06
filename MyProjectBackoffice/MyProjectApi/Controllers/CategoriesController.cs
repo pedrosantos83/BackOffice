@@ -8,6 +8,7 @@ namespace MyProjectAPI.Controllers
     [ApiController]
     public class CategoriesController : ControllerBase
     {
+
         private readonly ComplaintsContext _context;
         public CategoriesController(ComplaintsContext context)
         {
@@ -16,8 +17,16 @@ namespace MyProjectAPI.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            var test = _context.Categories.ToList();
-            return Ok(test);
+            try
+            {
+                var test = _context.Categories.ToList();
+                return Ok(test);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+            }
         }
     }
 }

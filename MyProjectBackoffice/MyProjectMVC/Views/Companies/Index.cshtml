@@ -3,29 +3,27 @@
 
 @model List<CompanyViewModel>
 
-    <h2>
-        Companies
-    </h2>
-    <table class="table">
-        <thead>
+<h2>
+    Companies
+</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var company in Model)
+        {
             <tr>
-               <th>Name</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var company in Model)
-            {
-            <tr>
-                <td>@company.Name
+                <td>
+                    @company.Name
                 </td>
-                @* <td>
-                    <a asp-controller="Companies" asp-action="EditCompanies" value="" class="btn btn-primary btn-sm">Edit</a>
-                </td> *@
                 <td>@Html.ActionLink("Edit", "EditCompanies", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
-        </tbody>
-    </table>
+    </tbody>
+</table>
 <div class="d-flex justify-content-center gap-4">
     <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>
     <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>
