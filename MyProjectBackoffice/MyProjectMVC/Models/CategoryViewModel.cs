@@ -5,11 +5,12 @@ namespace MyProjectMVC.Models
     public class CategoryViewModel
     {
 
-            public Guid? Id { get; set; }
+        public Guid? Id { get; set; }
 
         [Required(ErrorMessage = "Please Enter the Subject")]
         [StringLength(50, ErrorMessage = "The subject cannot exceed 50 characters")]
         [RegularExpression("^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$", ErrorMessage = "Invalid Format")]
         public string Name { get; set; } = null!;
-        }
+        public List<string> CompanyName { get; set; } = null!;
     }
+}

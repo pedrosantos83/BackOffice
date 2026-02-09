@@ -79,7 +79,7 @@ namespace MyProjectMVC.Controllers
 
             }
         }
-        //POST: Companies/Create  
+        //POST: Departments/Create  
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateDepartments(CreateDepartmentsDto dto)
