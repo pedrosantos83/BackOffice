@@ -89,5 +89,46 @@ namespace MyProjectAPI.Controllers
 
             }
         }
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Category>> GetCategoryId(Guid id)
+        {
+            try
+            {
+                var category = await _context.Categories.FindAsync(id);
+                if (category == null)
+                {
+                    return NotFound();
+                }
+                return Ok(category);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loadind data, try again later please..." });
+
+            }
+        }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Category>> EditCategories(Guid id, [FromBody] Category editCategory)
+        {
+            try
+            {
+                var cat = await _context.Categories.FindAsync(id);
+
+                //depart.Id = editDepartment.Id;
+                cat.Name = editCategory.Name;
+
+                await _context.SaveChangesAsync();
+
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
+        }
+
     }
 }

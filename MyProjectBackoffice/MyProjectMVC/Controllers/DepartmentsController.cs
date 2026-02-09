@@ -149,7 +149,7 @@ namespace MyProjectMVC.Controllers
             {
                 var client = _httpClientFactory.CreateClient("API");
 
-                var dep = new EditCompaniesDto
+                var dep = new EditDepartmentsDto
                 {
                     Id = dto.Id,
                     Name = dto.Name

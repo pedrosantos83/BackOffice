@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
+using System.Collections.Immutable;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -113,5 +114,60 @@ namespace MyProjectMVC.Controllers
         {
             return View();
         }
+        //GET: Complaints/EditCategories{id}
+        public async Task<IActionResult> EditCategories(Guid id)
+        {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
+
+                var response = await client.GetAsync($"/api/Categories/{id}");
+                var json = await response.Content.ReadAsStringAsync();
+
+                var cat = JsonSerializer.Deserialize<CategoryDto>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                return View(cat);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+            }
+        }
+        //POST: Complaints/EditDepartments{id}
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditCategories(CategoryDto dto)
+        {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
+
+                var cat = new CategoryDto
+                {
+                    Id = dto.Id,
+                    Name = dto.Name
+                };
+
+                var json = JsonSerializer.Serialize(cat);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await client.PutAsync($"/api/Categories/{dto.Id}", content);
+                {
+                    return View("Success");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
+        }
+
     }
 }

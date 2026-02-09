@@ -17,25 +17,20 @@
         {
             <tr>
                 <td>
-                    @category.Name
+                    <b> @category.Name</b>
                 </td>
-                <th>Company</th>
                 <td>
 
-
-                    <ul>
-                        @foreach (var company in category.CompanyName)
-                        {
-                            <li>@company</li>
-                        }
-                    </ul>
-
+                    @foreach (var company in category.CompanyName)
+                    {
+                    <td>@company</td>
+              
+                    <td>@Html.ActionLink("Edit", "EditCategories", new { id = category.Id }, new { @class = "btn btn-primary" })</td>
+               
+                    }
                 </td>
-                @* <td>
-                    <a asp-controller="Companies" asp-action="EditCompanies" value="" class="btn btn-primary btn-sm">Edit</a>
-                </td> *@
-                <td>@Html.ActionLink("Edit", "EditCategories", new { id = category.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
+
         }
     </tbody>
 </table>

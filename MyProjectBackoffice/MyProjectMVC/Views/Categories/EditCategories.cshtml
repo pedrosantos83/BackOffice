@@ -1,5 +1,17 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model MyProjectMVC.Models.Dtos.CategoryDto
+
 @{
+    ViewData["Title"] = "EditDepartments";
 }
+<div class="container w-100 p-5 bg-primary text-white">
+    <h1>Edit Categories</h1>
+    <form asp-action="EditCategories" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+        <div class="d-grid mt-4">
+            <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
+        </div>
+    </form>
+</div>
