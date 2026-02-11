@@ -15,22 +15,16 @@
     <tbody>
         @foreach (var category in Model)
         {
-            <tr>
-                <td>
-                    <b> @category.Name</b>
-                </td>
-                <td>
-
-                    @foreach (var company in category.CompanyName)
-                    {
+            @foreach (var company in category.CompanyName)
+            {
+                <tr>
+                    <td>
+                        <b> @category.Name</b>
+                    </td>
                     <td>@company</td>
-              
                     <td>@Html.ActionLink("Edit", "EditCategories", new { id = category.Id }, new { @class = "btn btn-primary" })</td>
-               
-                    }
-                </td>
-            </tr>
-
+                </tr>
+            }
         }
     </tbody>
 </table>

@@ -46,8 +46,7 @@ namespace MyProjectMVC.Controllers
             {
                 Console.WriteLine(ex);
                 return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
-
-            }
+                        }
         }
         //GET: Complaints/CreateDepartment()
         public async Task<IActionResult> CreateDepartments()
@@ -103,7 +102,7 @@ namespace MyProjectMVC.Controllers
                 {
                     return View("Success");
                 }
-                return View("Error");
+               return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
             }
             catch (Exception ex)
             {

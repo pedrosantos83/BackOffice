@@ -644,6 +644,9 @@
         "additionalProperties": false
       },
       "CompaniesDto": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -651,8 +654,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -800,6 +805,9 @@
         "additionalProperties": false
       },
       "CreateCategoriesDto": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -807,8 +815,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "type": "string"
           },
           "companiesId": {
             "type": "array",
@@ -822,6 +832,9 @@
         "additionalProperties": false
       },
       "CreateCompaniesDto": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -829,8 +842,9 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string"
           },
           "categoryId": {
             "type": "array",
@@ -844,6 +858,9 @@
         "additionalProperties": false
       },
       "CreateDepartmentsDto": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -851,8 +868,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "type": "string"
           },
           "companiesId": {
             "type": "array",

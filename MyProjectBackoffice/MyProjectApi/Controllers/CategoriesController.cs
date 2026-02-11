@@ -55,12 +55,19 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+                
+                var exists = await _context.Categories
+                     .AnyAsync(d => d.Name.ToLower() == category.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed category");
                 //criar category
                 var catego = new Category
                 {
                         Id = category.Id,
                         Name = category.Name
                 };
+                
 
                 _context.Categories.Add(catego);
 
@@ -93,6 +100,7 @@ namespace MyProjectAPI.Controllers
         public async Task<ActionResult<Category>> GetCategoryId(Guid id)
         {
             try
+
             {
                 var category = await _context.Categories.FindAsync(id);
                 if (category == null)

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Net.Http;
 using System.Text;
@@ -30,13 +31,13 @@ namespace MyProjectMVC.Controllers
                 {
                     var json = await response.Content.ReadAsStringAsync();
 
-                var categories = JsonSerializer.Deserialize<List<CategoryViewModel>>(
-                    json, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+                    var categories = JsonSerializer.Deserialize<List<CategoryViewModel>>(
+                        json, new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
 
-                return View(categories);
+                    return View(categories);
                 }
                 return View("Error");
             }
@@ -48,7 +49,7 @@ namespace MyProjectMVC.Controllers
             }
         }
         //GET: Complaints/CreateCategory()
-        public async Task<IActionResult> CreateCategories()
+        public async Task<IActionResult> CreateCategories(string? ErrorMessage)
         {
             try
             {
@@ -67,7 +68,9 @@ namespace MyProjectMVC.Controllers
                        });
 
                     ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
+
                 }
+                    TempData["Error"] = ErrorMessage ;
                 return View(new CreateCategoriesDto());
             }
             catch (Exception ex)
@@ -100,6 +103,13 @@ namespace MyProjectMVC.Controllers
                 if (response.IsSuccessStatusCode)
                 {
                     return View("Success");
+                }
+                if (!response.IsSuccessStatusCode)
+                {
+                    //var error = response.Content.ToString();
+                    //ViewData["Error"] = "duplicated categories";
+                    return RedirectToAction("CreateCategories", "Categories", new { ErrorMessage = "Duplicated Categories..." });
+
                 }
                 return View("Error");
             }
@@ -171,3 +181,4 @@ namespace MyProjectMVC.Controllers
 
     }
 }
+

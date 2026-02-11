@@ -49,24 +49,7 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/CreateCompanies()
         public IActionResult CreateCompanies()
         {
-            //var cat = await _http.GetAsync("https://localhost:7025/api/Companies/Categories");
-
-            //if (cat.IsSuccessStatusCode)
-            //{
-            //    var data = await cat.Content.ReadAsStringAsync();
-
-            //    var categories = JsonSerializer.Deserialize<List<CategoryDto>>(
-            //       data, new JsonSerializerOptions
-            //       {
-            //           PropertyNameCaseInsensitive = true
-            //       });
-            //    categories.Insert(0, new CategoryDto
-            //    {
-            //        Id = Guid.Empty,
-            //        Name = "--None--"
-            //    });
-            //    ViewBag.Categories = new SelectList(categories, "Id", "Name");
-            //}
+         
             return View(new CreateCompaniesDto());
         }
         //POST: Companies/Create  
@@ -91,7 +74,7 @@ namespace MyProjectMVC.Controllers
                 {
                     return View("Success");
                 }
-                return View("Error");
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
             }
             catch (Exception ex)
             {
@@ -141,6 +124,7 @@ namespace MyProjectMVC.Controllers
                 var client = _httpClientFactory.CreateClient("API");
                 var comp = new EditCompaniesDto
                 {
+
                     Id = dto.Id,
                     Name = dto.Name
                 };

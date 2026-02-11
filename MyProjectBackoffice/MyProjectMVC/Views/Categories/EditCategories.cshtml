@@ -8,7 +8,11 @@
     <form asp-action="EditCategories" method="post">
         <div class="mb-3">
             <label asp-for="Name" class="control-label"></label>
-            <input asp-for="Name" class="form-control" />
+            <input asp-for="Name" class="form-control" maxlength="50"
+                   placeholder="Category Name"
+                   required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+
         </div>
         <div class="d-grid mt-4">
             <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
