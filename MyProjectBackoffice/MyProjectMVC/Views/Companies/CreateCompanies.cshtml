@@ -5,6 +5,13 @@
 }
 <div class="container w-100 p-5 bg-primary text-white">
     <h1>Create Company</h1>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 <form asp-action="CreateCompanies" method="post">
     <div class="mb-3">
         <label asp-for="Name" class="control-label"></label>

@@ -36,6 +36,11 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+                var exists = await _context.Companies
+                 .AnyAsync(d => d.Name.ToLower() == company.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed category");
                 var comp = new Company
                 {
                     Id = company.Id,
@@ -81,6 +86,11 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+                var exists = await _context.Companies
+                   .AnyAsync(d => d.Name.ToLower() == editcompany.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed category");
                 var company = await _context.Companies.FindAsync(id);
 
                 company.Id = editcompany.Id;

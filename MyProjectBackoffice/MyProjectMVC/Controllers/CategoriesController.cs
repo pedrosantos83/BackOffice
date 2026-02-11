@@ -83,6 +83,7 @@ namespace MyProjectMVC.Controllers
         //POST: Categories/Create  
         [HttpPost]
         [ValidateAntiForgeryToken]
+
         public async Task<IActionResult> CreateCategories(CreateCategoriesDto dto)
         {
             try
@@ -106,8 +107,6 @@ namespace MyProjectMVC.Controllers
                 }
                 if (!response.IsSuccessStatusCode)
                 {
-                    //var error = response.Content.ToString();
-                    //ViewData["Error"] = "duplicated categories";
                     return RedirectToAction("CreateCategories", "Categories", new { ErrorMessage = "Duplicated Categories..." });
 
                 }
@@ -125,7 +124,7 @@ namespace MyProjectMVC.Controllers
             return View();
         }
         //GET: Complaints/EditCategories{id}
-        public async Task<IActionResult> EditCategories(Guid id)
+        public async Task<IActionResult> EditCategories(Guid id,string? ErrorMessage)
         {
             try
             {
@@ -139,7 +138,7 @@ namespace MyProjectMVC.Controllers
                     {
                         PropertyNameCaseInsensitive = true
                     });
-
+                TempData["Error"] = ErrorMessage;
                 return View(cat);
             }
             catch (Exception ex)

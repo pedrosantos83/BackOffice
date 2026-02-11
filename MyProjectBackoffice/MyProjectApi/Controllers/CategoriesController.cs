@@ -121,6 +121,12 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+                var exists = await _context.Categories
+                   .AnyAsync(d => d.Name.ToLower() == editCategory.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed category");
+
                 var cat = await _context.Categories.FindAsync(id);
 
                 //depart.Id = editDepartment.Id;
