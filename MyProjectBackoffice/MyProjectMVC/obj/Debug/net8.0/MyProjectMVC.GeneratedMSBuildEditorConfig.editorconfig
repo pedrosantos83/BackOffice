@@ -44,6 +44,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFuaWVzXEVkaXRDb21wYW5pZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Projects/ComplaintPS/MyProjectBackOffice/MyProjectMVC/Views/Companies/GetCompanyDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFuaWVzXEdldENvbXBhbnlEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Projects/ComplaintPS/MyProjectBackOffice/MyProjectMVC/Views/Companies/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFuaWVzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 

@@ -154,6 +154,31 @@ namespace MyProjectMVC.Controllers
 
             }
         }
+        //GET:Companies/Details
+        public async Task<IActionResult> GetCompanyDetails(Guid id)
+        {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
+
+                var response = await client.GetAsync($"/api/Companies/{id}/details");
+                var json = await response.Content.ReadAsStringAsync();
+
+                var company = JsonSerializer.Deserialize<CompaniesDetailsViewModel>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+                //TempData["Error"] = ErrorMessage;
+                return View(company);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
+        }
     }
 };
 

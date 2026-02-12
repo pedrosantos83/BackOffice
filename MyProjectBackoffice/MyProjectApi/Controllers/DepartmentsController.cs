@@ -46,13 +46,7 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
-             //   var exists = await _context.Departments
-             //.AnyAsync(d => d.Name.ToLower() == department.Name.ToLower());
-
-             //   if (exists)
-             //       return BadRequest("Existed category");
-            
-
+        
 
                 foreach (var comp in department.CompaniesId)
                 {

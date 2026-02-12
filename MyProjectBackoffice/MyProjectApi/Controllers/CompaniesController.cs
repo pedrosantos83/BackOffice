@@ -108,5 +108,41 @@ namespace MyProjectAPI.Controllers
 
             }
         }
+        [HttpGet("{id}/details")]
+        public async Task<ActionResult<CompaniesDetailsViewModel>> GetCompanyDetails(Guid id)
+        {
+            try
+            {
+                var company = await _context.Companies
+                    .Include(c => c.CompanyCategories)
+                        .ThenInclude(cc => cc.Category)
+                    .Include(c => c.Departments)
+                   .Where(c => c.Id == id)
+                   .Select(c => new CompaniesDetailsViewModel
+                   {
+                       CompanyID = c.Id,
+                       CompanyName = c.Name,
+                       DepartmentName = c.Departments.Select(c => c.Name).ToList(),
+                       CategoryName = c.CompanyCategories.Select(cc => cc.Category.Name).ToList()
+
+                   })
+                    .FirstOrDefaultAsync();
+
+
+                if (company == null)
+                {
+                    return NotFound();
+                }
+
+                return Ok(company);
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+
+            }
+        }
     }
 }
