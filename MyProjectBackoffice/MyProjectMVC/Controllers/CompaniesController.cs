@@ -47,9 +47,9 @@ namespace MyProjectMVC.Controllers
             }
         }
         //GET: Complaints/CreateCompanies()
-        public IActionResult CreateCompanies()
+        public IActionResult CreateCompanies(string? ErrorMessage)
         {
-         
+            TempData["Error"] = ErrorMessage;
             return View(new CreateCompaniesDto());
         }
         //POST: Companies/Create  
@@ -63,7 +63,7 @@ namespace MyProjectMVC.Controllers
                 var comp = new CompaniesDto
                 {
                     Id = Guid.NewGuid(),
-                    Name = dto.Name
+                    Name = dto.Name.Trim()
                 };
 
                 var json = JsonSerializer.Serialize(comp);
@@ -74,7 +74,12 @@ namespace MyProjectMVC.Controllers
                 {
                     return View("Success");
                 }
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("CreateCompanies", "Companies", new { ErrorMessage = "Duplicated Companies..." });
+
+                }
+                return View("Error");
             }
             catch (Exception ex)
             {
@@ -89,7 +94,7 @@ namespace MyProjectMVC.Controllers
         }
 
         //GET: Complaints/EditCompanies{id}
-        public async Task<IActionResult> EditCompanies(Guid id)
+        public async Task<IActionResult> EditCompanies(Guid id, string? ErrorMessage)
         {
             try
             {
@@ -103,7 +108,7 @@ namespace MyProjectMVC.Controllers
                     {
                         PropertyNameCaseInsensitive = true
                     });
-
+                TempData["Error"] = ErrorMessage;
                 return View(company);
             }
             catch (Exception ex)
@@ -126,13 +131,18 @@ namespace MyProjectMVC.Controllers
                 {
 
                     Id = dto.Id,
-                    Name = dto.Name
+                    Name = dto.Name.Trim()
                 };
 
                 var json = JsonSerializer.Serialize(comp);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"/api/Companies/{dto.Id}", content);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("EditCompanies", "Companies", new { ErrorMessage = "Same Name, please put a new one..." });
+
+                }
                 {
                     return View("Success");
                 }

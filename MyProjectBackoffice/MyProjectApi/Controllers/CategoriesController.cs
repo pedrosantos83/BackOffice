@@ -129,7 +129,7 @@ namespace MyProjectAPI.Controllers
 
                 var cat = await _context.Categories.FindAsync(id);
 
-                //depart.Id = editDepartment.Id;
+                //cat.Id = cat.Id;
                 cat.Name = editCategory.Name;
 
                 await _context.SaveChangesAsync();

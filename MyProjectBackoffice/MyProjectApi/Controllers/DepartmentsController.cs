@@ -46,14 +46,30 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+             //   var exists = await _context.Departments
+             //.AnyAsync(d => d.Name.ToLower() == department.Name.ToLower());
+
+             //   if (exists)
+             //       return BadRequest("Existed category");
+            
+
+
                 foreach (var comp in department.CompaniesId)
                 {
+                    var exists = await _context.Departments
+                  .AnyAsync(d => d.Name.ToLower() == department.Name.ToLower() && d.CompanyId == comp);
+                    if (exists)
+                        return BadRequest("Existed category");
+
                     var detest = new Department
                     {
                         Id = Guid.NewGuid(),
                         Name = department.Name,
                         CompanyId = comp
                     };
+
+                   
+
 
                     _context.Departments.Add(detest);
 
@@ -101,6 +117,11 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
+                var exists = await _context.Departments
+             .AnyAsync(d => d.Name.ToLower() == editDepartment.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed department");
                 var depart = await _context.Departments.FindAsync(id);
 
                 //depart.Id = editDepartment.Id;

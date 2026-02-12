@@ -89,13 +89,18 @@ namespace MyProjectMVC.Controllers
             try
             {
                 var client = _httpClientFactory.CreateClient("API");
-
+               
                 var dep = new CategoryDto
                 {
                     Id = Guid.NewGuid(),
-                    Name = dto.Name,
+                    Name = dto.Name.Trim(),
                     CompaniesId = dto.CompaniesId
                 };
+                if (dep.CompaniesId == null)
+                {
+                    return RedirectToAction("CreateCategories", "Categories", new { ErrorMessage = "Missed Company..." });
+
+                }
 
                 var json = JsonSerializer.Serialize(dep);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -159,13 +164,18 @@ namespace MyProjectMVC.Controllers
                 var cat = new CategoryDto
                 {
                     Id = dto.Id,
-                    Name = dto.Name
+                    Name = dto.Name.Trim()
                 };
 
                 var json = JsonSerializer.Serialize(cat);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"/api/Categories/{dto.Id}", content);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("EditCategories", "Categories", new { ErrorMessage = "Same Name, please put a new one..." });
+
+                }
                 {
                     return View("Success");
                 }

@@ -49,7 +49,7 @@ namespace MyProjectMVC.Controllers
                         }
         }
         //GET: Complaints/CreateDepartment()
-        public async Task<IActionResult> CreateDepartments()
+        public async Task<IActionResult> CreateDepartments(string? ErrorMessage)
         {
             try
             {
@@ -69,6 +69,7 @@ namespace MyProjectMVC.Controllers
 
                     ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
                 }
+                TempData["Error"] = ErrorMessage;
                 return View(new CreateDepartmentsDto());
             }
             catch (Exception ex)
@@ -90,9 +91,14 @@ namespace MyProjectMVC.Controllers
                 var dep = new DepartmentDto
                 {
                     Id = Guid.NewGuid(),
-                    Name = dto.Name,
+                    Name = dto.Name.Trim(),
                     CompaniesId = dto.CompanyId
                 };
+                if (dep.CompaniesId == null)
+                {
+                    return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Missed Company..." });
+
+                }
 
                 var json = JsonSerializer.Serialize(dep);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -102,7 +108,12 @@ namespace MyProjectMVC.Controllers
                 {
                     return View("Success");
                 }
-               return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Duplicated Departments..." });
+
+                }
+                return View("Error");
             }
             catch (Exception ex)
             {
@@ -116,7 +127,7 @@ namespace MyProjectMVC.Controllers
             return View();
         }
         //GET: Complaints/EditDepartments{id}
-        public async Task<IActionResult> EditDepartments(Guid id)
+        public async Task<IActionResult> EditDepartments(Guid id, string? ErrorMessage)
         {
             try
             {
@@ -130,6 +141,7 @@ namespace MyProjectMVC.Controllers
                     {
                         PropertyNameCaseInsensitive = true
                     });
+                TempData["Error"] = ErrorMessage;
 
                 return View(department);
             }
@@ -151,13 +163,18 @@ namespace MyProjectMVC.Controllers
                 var dep = new EditDepartmentsDto
                 {
                     Id = dto.Id,
-                    Name = dto.Name
+                    Name = dto.Name.Trim()
                 };
 
                 var json = JsonSerializer.Serialize(dep);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"/api/Departments/{dto.Id}", content);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Same Name, please put a new one..." });
+
+                }
                 {
                     return View("Success");
                 }
