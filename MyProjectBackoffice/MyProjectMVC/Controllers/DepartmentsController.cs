@@ -99,6 +99,13 @@ namespace MyProjectMVC.Controllers
                     return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Missed Company..." });
 
                 }
+                var nameValidation = dep.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+
+                    return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
+                }
+
 
                 var json = JsonSerializer.Serialize(dep);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -165,6 +172,13 @@ namespace MyProjectMVC.Controllers
                     Id = dto.Id,
                     Name = dto.Name.Trim()
                 };
+                var nameValidation = dep.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+
+                    return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
+                }
+
 
                 var json = JsonSerializer.Serialize(dep);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");

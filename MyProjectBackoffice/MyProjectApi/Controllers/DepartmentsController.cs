@@ -37,7 +37,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
@@ -77,7 +77,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
@@ -102,7 +102,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loadind data, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
@@ -128,7 +128,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }

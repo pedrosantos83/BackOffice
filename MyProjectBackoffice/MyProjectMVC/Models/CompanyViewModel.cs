@@ -6,8 +6,9 @@ namespace MyProjectMVC.Models
     {
         public Guid Id { get; set; }
         [Required(ErrorMessage = "Please Enter the Subject")]
-        [StringLength(50, ErrorMessage = "The subject cannot exceed 50 characters")]
-        [RegularExpression("^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$", ErrorMessage = "Invalid Format")]
+        [StringLength(50, ErrorMessage = "The Company cannot exceed 50 characters")]
+        [RegularExpression(@"^[a-zA-ZÀ-ÿ\s'-]+$",
+            ErrorMessage = "Invalid Format")]
         public string Name { get; set; } = null!;
     }
 }

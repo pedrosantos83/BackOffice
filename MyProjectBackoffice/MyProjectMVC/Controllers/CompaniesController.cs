@@ -1,14 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
+using MyProjectMVC.Models;
+using MyProjectMVC.Models.Dtos;
 using System.Net.Http;
+using System.Net.Http;
+using System.Reflection.Metadata.Ecma335;
+using System.Runtime.Intrinsics.Arm;
 using System.Text;
 using System.Text.Json;
-using MyProjectMVC.Models.Dtos;
-using System.Reflection.Metadata.Ecma335;
 using System.Threading.Tasks;
-using MyProjectMVC.Models;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Net.Http;
 
 namespace MyProjectMVC.Controllers
 {
@@ -65,6 +66,13 @@ namespace MyProjectMVC.Controllers
                     Id = Guid.NewGuid(),
                     Name = dto.Name.Trim()
                 };
+                var nameValidation = comp.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+
+                    return RedirectToAction("CreateCompanies", "Companies", new { ErrorMessage = "Invalid Format on name input" });
+                }
+
 
                 var json = JsonSerializer.Serialize(comp);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -133,6 +141,13 @@ namespace MyProjectMVC.Controllers
                     Id = dto.Id,
                     Name = dto.Name.Trim()
                 };
+                var nameValidation = comp.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+
+                    return RedirectToAction("CreateCategories", "Categories", new { ErrorMessage = "Invalid Format on name input" });
+                }
+
 
                 var json = JsonSerializer.Serialize(comp);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");

@@ -60,12 +60,12 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "Id",
         "Type": "System.Guid",
         "IsRequired": true
       },
       {
-        "Name": "editCategory",
+        "Name": "category",
         "Type": "MyProjectAPI.Models.Category",
         "IsRequired": true
       }

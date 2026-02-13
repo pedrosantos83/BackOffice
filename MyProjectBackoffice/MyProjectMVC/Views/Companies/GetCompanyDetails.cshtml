@@ -3,21 +3,35 @@
 
 @model CompaniesDetailsViewModel
 
-h2>
-    Companies
-</h2>
+<h2>Companies</h2>
 <table class="table">
     <thead>
         <tr>
             <th>Name</th>
         </tr>
     </thead>
+    <tr>
+        <td>
+            @Model.CompanyName
+        </td>
+    </tr>
     <tbody>
-        @foreach (var company in Model.CategoryName)
+    <th>Category</th>
+        @foreach (var Category in Model.CategoryName)
         {
             <tr>
                 <td>
-                    @company
+                    @Category
+                </td>
+            </tr>
+        }
+    <tbody>
+    <th>Department</th>
+        @foreach (var Department in Model.DepartmentName)
+        {
+            <tr>
+                <td>
+                    @Department
                 </td>
             </tr>
         }

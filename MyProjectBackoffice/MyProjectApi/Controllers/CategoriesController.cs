@@ -60,7 +60,7 @@ namespace MyProjectAPI.Controllers
                      .AnyAsync(d => d.Name.ToLower() == category.Name.ToLower());
 
                 if (exists)
-                    return BadRequest("Existed category");
+                    return Conflict("Existed category");
                 //criar category
                 var catego = new Category
                 {
@@ -92,7 +92,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please..." );
 
             }
         }
@@ -112,25 +112,25 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loadind data, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<Category>> EditCategories(Guid id, [FromBody] Category editCategory)
+        public async Task<ActionResult<Category>> EditCategories(Guid Id, [FromBody] Category category)
         {
             try
             {
                 var exists = await _context.Categories
-                   .AnyAsync(d => d.Name.ToLower() == editCategory.Name.ToLower());
+                   .AnyAsync(d => d.Name.ToLower() == category.Name.ToLower());
 
                 if (exists)
-                    return BadRequest("Existed category");
+                    return Conflict("Existed category");
 
-                var cat = await _context.Categories.FindAsync(id);
+                var cat = await _context.Categories.FindAsync(Id);
 
                 //cat.Id = cat.Id;
-                cat.Name = editCategory.Name;
+                cat.Name = category.Name;
 
                 await _context.SaveChangesAsync();
 
@@ -139,7 +139,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }

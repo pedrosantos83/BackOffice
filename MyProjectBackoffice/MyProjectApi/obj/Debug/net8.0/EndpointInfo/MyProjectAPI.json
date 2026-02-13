@@ -129,7 +129,7 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "Id",
             "in": "path",
             "required": true,
             "schema": {
@@ -638,6 +638,9 @@
         "additionalProperties": false
       },
       "Category": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -645,8 +648,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
+            "type": "string"
           },
           "companyCategories": {
             "type": "array",
@@ -734,13 +739,16 @@
           "name": {
             "maxLength": 50,
             "minLength": 0,
-            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
           }
         },
         "additionalProperties": false
       },
       "Company": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -748,8 +756,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
+            "type": "string"
           },
           "companyCategories": {
             "type": "array",
@@ -895,7 +905,7 @@
           "name": {
             "maxLength": 50,
             "minLength": 0,
-            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
           },
           "companiesId": {
@@ -921,7 +931,8 @@
           },
           "name": {
             "maxLength": 50,
-            "minLength": 1,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
           },
           "categoryId": {
@@ -948,7 +959,7 @@
           "name": {
             "maxLength": 50,
             "minLength": 0,
-            "pattern": "^[a-zA-ZáéíóúâêîôûãõçÁÉÍÓÚÂÊÎÔÛÃÕÇ0-9\\s.,]+$",
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
           },
           "companiesId": {
@@ -963,6 +974,9 @@
         "additionalProperties": false
       },
       "Department": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -970,8 +984,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
+            "type": "string"
           },
           "companyId": {
             "type": "string",
@@ -1023,6 +1039,9 @@
         "additionalProperties": false
       },
       "EditCompaniesDto": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -1030,8 +1049,10 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
+            "type": "string"
           }
         },
         "additionalProperties": false

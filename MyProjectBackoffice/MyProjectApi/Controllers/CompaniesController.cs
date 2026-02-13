@@ -28,7 +28,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+                return BadRequest("Error saving in database, try again later please...");
             }
         }
         [HttpPost]
@@ -40,7 +40,7 @@ namespace MyProjectAPI.Controllers
                  .AnyAsync(d => d.Name.ToLower() == company.Name.ToLower());
 
                 if (exists)
-                    return BadRequest("Existed category");
+                    return Conflict("Existed category");
                 var comp = new Company
                 {
                     Id = company.Id,
@@ -55,7 +55,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please..." );
 
             }
 
@@ -77,7 +77,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
@@ -104,7 +104,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
@@ -140,7 +140,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, please try again later..." });
+                return BadRequest("Error saving in database, try again later please...");
 
             }
         }
