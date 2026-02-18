@@ -9,9 +9,9 @@ public partial class CompanyCategory
 
     public Guid CompanyId { get; set; }
 
-    public Guid CategoryId { get; set; }
+    public Guid? CategoryId { get; set; }
 
-    public virtual Category Category { get; set; } = null!;
+    public virtual Category? Category { get; set; }
 
     public virtual Company Company { get; set; } = null!;
 

@@ -23,6 +23,8 @@ public partial class BackofficeUser
 
     public virtual Department Department { get; set; } = null!;
 
+    public virtual ICollection<LoginLog> LoginLogs { get; set; } = new List<LoginLog>();
+
     public virtual ICollection<Message> Messages { get; set; } = new List<Message>();
 
     public virtual Role Role { get; set; } = null!;

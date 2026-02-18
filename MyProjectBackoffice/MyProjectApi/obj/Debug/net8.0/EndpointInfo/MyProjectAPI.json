@@ -551,6 +551,47 @@
           }
         }
       }
+    },
+    "/api/Login": {
+      "get": {
+        "tags": [
+          "Login"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Login"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -624,6 +665,13 @@
           "department": {
             "$ref": "#/components/schemas/Department"
           },
+          "loginLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoginLog"
+            },
+            "nullable": true
+          },
           "messages": {
             "type": "array",
             "items": {
@@ -638,9 +686,6 @@
         "additionalProperties": false
       },
       "Category": {
-        "required": [
-          "name"
-        ],
         "type": "object",
         "properties": {
           "id": {
@@ -648,10 +693,8 @@
             "format": "uuid"
           },
           "name": {
-            "maxLength": 50,
-            "minLength": 0,
-            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "companyCategories": {
             "type": "array",
@@ -746,9 +789,6 @@
         "additionalProperties": false
       },
       "Company": {
-        "required": [
-          "name"
-        ],
         "type": "object",
         "properties": {
           "id": {
@@ -756,10 +796,8 @@
             "format": "uuid"
           },
           "name": {
-            "maxLength": 50,
-            "minLength": 0,
-            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "companyCategories": {
             "type": "array",
@@ -791,7 +829,8 @@
           },
           "categoryId": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "nullable": true
           },
           "category": {
             "$ref": "#/components/schemas/Category"
@@ -974,9 +1013,6 @@
         "additionalProperties": false
       },
       "Department": {
-        "required": [
-          "name"
-        ],
         "type": "object",
         "properties": {
           "id": {
@@ -984,10 +1020,8 @@
             "format": "uuid"
           },
           "name": {
-            "maxLength": 50,
-            "minLength": 0,
-            "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "companyId": {
             "type": "string",
@@ -1053,6 +1087,76 @@
             "minLength": 0,
             "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "loginLogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoginLog"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginLog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "motive": {
+            "type": "string",
+            "nullable": true
+          },
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "backOfficeUserId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "backOfficeUser": {
+            "$ref": "#/components/schemas/BackofficeUser"
+          },
+          "statusNavigation": {
+            "$ref": "#/components/schemas/LogStatus"
           }
         },
         "additionalProperties": false

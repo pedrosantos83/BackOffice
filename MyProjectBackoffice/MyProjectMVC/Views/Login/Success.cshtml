@@ -1,0 +1,16 @@
+﻿@model MyProjectMVC.Models.Dtos.LogInDto
+
+@{
+    ViewBag.Title = "Success";
+
+    <div class="alert-success">
+        <h2>Success</h2>
+
+    </div>
+    <div class="container w-100 p-5 bg-primary text-white">Input OK</div>
+    <div class="d-flex justify-content-center gap-4 p-5">
+          <a asp-controller="Departments" asp-action="CreateDepartments" class="btn btn-primary btn-lg">Create New Department</a>
+          <a asp-controller="Departments" asp-action="Index" class="btn btn-primary btn-lg">Show Department List</a>
+    </div>
+
+}

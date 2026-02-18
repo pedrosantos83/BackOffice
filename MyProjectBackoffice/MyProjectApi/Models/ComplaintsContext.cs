@@ -33,6 +33,10 @@ public partial class ComplaintsContext : DbContext
 
     public virtual DbSet<Document> Documents { get; set; }
 
+    public virtual DbSet<LogStatus> LogStatuses { get; set; }
+
+    public virtual DbSet<LoginLog> LoginLogs { get; set; }
+
     public virtual DbSet<Message> Messages { get; set; }
 
     public virtual DbSet<RelationshipBusiness> RelationshipBusinesses { get; set; }
@@ -43,9 +47,9 @@ public partial class ComplaintsContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-//    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-//#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-//        => optionsBuilder.UseSqlServer("server=PC-DEV025\\SQLEXPRESS;database=complaints;Trusted_connection=True;TrustserverCertificate=True");
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("server=PC-DEV025\\SQLEXPRESS;database=complaints;Trusted_connection=True;TrustserverCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -80,7 +84,6 @@ public partial class ComplaintsContext : DbContext
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
-            entity.Property(e => e.DepartmentId).HasColumnName("departmentId");
             entity.Property(e => e.Email)
                 .HasMaxLength(50)
                 .IsUnicode(false)
@@ -102,7 +105,7 @@ public partial class ComplaintsContext : DbContext
             entity.HasOne(d => d.Department).WithMany(p => p.BackofficeUsers)
                 .HasForeignKey(d => d.DepartmentId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_BackofficeUsers_Department");
+                .HasConstraintName("FK_backofficeUser_Department");
 
             entity.HasOne(d => d.Role).WithMany(p => p.BackofficeUsers)
                 .HasForeignKey(d => d.RoleId)
@@ -167,7 +170,6 @@ public partial class ComplaintsContext : DbContext
 
             entity.HasOne(d => d.Category).WithMany(p => p.CompanyCategories)
                 .HasForeignKey(d => d.CategoryId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_companyCategory_category");
 
             entity.HasOne(d => d.Company).WithMany(p => p.CompanyCategories)
@@ -241,7 +243,7 @@ public partial class ComplaintsContext : DbContext
 
             entity.HasOne(d => d.Company).WithMany(p => p.Departments)
                 .HasForeignKey(d => d.CompanyId)
-                .HasConstraintName("FK_Department_company");
+                .HasConstraintName("FK_Department_company1");
         });
 
         modelBuilder.Entity<Document>(entity =>
@@ -267,6 +269,48 @@ public partial class ComplaintsContext : DbContext
             entity.HasOne(d => d.Complaint).WithMany(p => p.Documents)
                 .HasForeignKey(d => d.ComplaintId)
                 .HasConstraintName("FK_documents_complaints");
+        });
+
+        modelBuilder.Entity<LogStatus>(entity =>
+        {
+            entity.ToTable("logStatus");
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .IsFixedLength()
+                .HasColumnName("name");
+        });
+
+        modelBuilder.Entity<LoginLog>(entity =>
+        {
+            entity.ToTable("loginLog");
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.BackOfficeUserId).HasColumnName("backOfficeUserId");
+            entity.Property(e => e.IsSuccess).HasColumnName("isSuccess");
+            entity.Property(e => e.Motive)
+                .HasMaxLength(255)
+                .IsFixedLength()
+                .HasColumnName("motive");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.Time)
+                .HasColumnType("datetime")
+                .HasColumnName("time");
+
+            entity.HasOne(d => d.BackOfficeUser).WithMany(p => p.LoginLogs)
+                .HasForeignKey(d => d.BackOfficeUserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_loginLog_backofficeUser1");
+
+            entity.HasOne(d => d.StatusNavigation).WithMany(p => p.LoginLogs)
+                .HasForeignKey(d => d.Status)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_loginLog_logStatus");
         });
 
         modelBuilder.Entity<Message>(entity =>
