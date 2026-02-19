@@ -9,8 +9,6 @@ public partial class LoginLog
 
     public DateTime Time { get; set; }
 
-    public Guid Status { get; set; }
-
     public string Motive { get; set; } = null!;
 
     public bool IsSuccess { get; set; }
@@ -19,5 +17,4 @@ public partial class LoginLog
 
     public virtual BackofficeUser BackOfficeUser { get; set; } = null!;
 
-    public virtual LogStatus StatusNavigation { get; set; } = null!;
 }

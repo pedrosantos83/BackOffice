@@ -10,6 +10,16 @@ builder.Services.AddHttpClient("API", client => {
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
+builder.Services.AddAuthentication("CookieAuth")
+    .AddCookie("CookieAuth", options =>
+    {
+        options.Cookie.Name = "MyProject.Auth";
+        options.LoginPath = "/Login/Index"; 
+        options.AccessDeniedPath = "/Login/Index";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(60); 
+    });
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,11 +30,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

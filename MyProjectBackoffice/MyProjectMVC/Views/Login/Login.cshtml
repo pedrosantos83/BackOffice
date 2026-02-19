@@ -1,25 +1,38 @@
 ﻿@model MyProjectMVC.Models.Dtos.LogInDto
 
-    @{
+@{
     ViewData["Title"] = "Login";
 }
-<h1>Login</h1>
-<div class ="row">
-    <div class="col-md-4">
-        <form asp-action ="Login" asp-controller="Login" method="post">
-            <div>
-                <label asp for="Email" class="control-label"></label>
-                <input asp-for ="Email" class=" = "form-control" maxlength ="32" placeholder="insert email" required/>
-                <span asp-validation-for = "Email" class="text-danger"></span>
+<div class="container w-100 p-5 bg-primary text-white">
+    <h1>Login</h1>
+@if (TempData["Error"] != null)
+{
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+}
+    <div class="container ms-0 login-container">
+        <div class="row">
+            <div class="col-md-6">
+                <form asp-action="Login" asp-controller="Login" method="post">
+                    <div>
+                        <label asp-for="Email" class="control-label"></label>
+                        <input asp-for="Email" class="form-control" maxlength="32" placeholder="insert email" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="control-label"></label>
+                        <input asp-for="Password" class="form-control" maxlength="32" placeholder="insert pasword" required />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <input type="submit" value="Submit" class="btn btn-primary btn-lg" />
+                    </div>
+                </form>
             </div>
-            <div class="mb-3">
-                <label asp-for="Password" class="control-label"></label>
-                <input asp-for="Password" class="form-control" maxlength="32" placeholder="insert pasword" required />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <input type="submit" value="Submit" class="btn btn-primary btn-lg" />
-            </div>
-        </form>
+        </div>
     </div>
-</div>
+    <div><a asp-controller="Home" asp-action="Privacy">Forgotten password</a></div>
+
+   

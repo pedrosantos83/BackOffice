@@ -3,6 +3,8 @@ using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
 using System.Text;
 using System.Text.Json;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
 
 namespace MyProjectMVC.Controllers
 {
@@ -18,6 +20,7 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/LogIn
         public IActionResult Index()
         
+        
         {
 
          return View("Login");
@@ -28,6 +31,7 @@ namespace MyProjectMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task <IActionResult> Login(LogInDto dto)
         {
+            
             try { 
             var client = _httpClientFactory.CreateClient("API");
             var login = new LogInDto
@@ -43,14 +47,30 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PostAsync("/api/Login", content);
                 if (response.IsSuccessStatusCode)
                 {
-                    return View("Success");
-                }
-                if (!response.IsSuccessStatusCode)
-                {
-                    return RedirectToAction("Login", "Login", new { ErrorMessage = "test.." });
+                    var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Email, dto.Email),
+                        new Claim(ClaimTypes.Role,"Admin")
+                    };
 
+                    var claimsIdentity = new ClaimsIdentity(claims, "CookieAuth");
+
+                    var authProperties = new AuthenticationProperties
+                    {
+                        IsPersistent = true
+                    };
+                    await HttpContext.SignInAsync("CookieAuth",
+                        new ClaimsPrincipal(claimsIdentity),
+                        authProperties);
+                    return RedirectToAction("Index", "Home");
                 }
-                return View("Error");
+                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                {
+                    TempData["Error"] = "ACCESS BLOCKED: 3 failed attempts. Try again in 15 min.";
+                }
+                TempData["Error"] = "Invalid Attempt.";
+                    return RedirectToAction("Index", "Login");
+
             }
             catch (Exception ex)
             {

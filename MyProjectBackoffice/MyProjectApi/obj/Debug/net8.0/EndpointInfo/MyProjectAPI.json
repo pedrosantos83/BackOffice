@@ -1091,27 +1091,6 @@
         },
         "additionalProperties": false
       },
-      "LogStatus": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "loginLogs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LoginLog"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "LoginDto": {
         "type": "object",
         "properties": {
@@ -1137,10 +1116,6 @@
             "type": "string",
             "format": "date-time"
           },
-          "status": {
-            "type": "string",
-            "format": "uuid"
-          },
           "motive": {
             "type": "string",
             "nullable": true
@@ -1154,9 +1129,6 @@
           },
           "backOfficeUser": {
             "$ref": "#/components/schemas/BackofficeUser"
-          },
-          "statusNavigation": {
-            "$ref": "#/components/schemas/LogStatus"
           }
         },
         "additionalProperties": false

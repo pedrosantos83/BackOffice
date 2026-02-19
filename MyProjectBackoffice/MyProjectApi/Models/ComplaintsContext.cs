@@ -33,8 +33,6 @@ public partial class ComplaintsContext : DbContext
 
     public virtual DbSet<Document> Documents { get; set; }
 
-    public virtual DbSet<LogStatus> LogStatuses { get; set; }
-
     public virtual DbSet<LoginLog> LoginLogs { get; set; }
 
     public virtual DbSet<Message> Messages { get; set; }
@@ -271,18 +269,6 @@ public partial class ComplaintsContext : DbContext
                 .HasConstraintName("FK_documents_complaints");
         });
 
-        modelBuilder.Entity<LogStatus>(entity =>
-        {
-            entity.ToTable("logStatus");
-
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("id");
-            entity.Property(e => e.Name)
-                .HasMaxLength(100)
-                .IsFixedLength()
-                .HasColumnName("name");
-        });
 
         modelBuilder.Entity<LoginLog>(entity =>
         {
@@ -297,7 +283,6 @@ public partial class ComplaintsContext : DbContext
                 .HasMaxLength(255)
                 .IsFixedLength()
                 .HasColumnName("motive");
-            entity.Property(e => e.Status).HasColumnName("status");
             entity.Property(e => e.Time)
                 .HasColumnType("datetime")
                 .HasColumnName("time");
@@ -307,11 +292,7 @@ public partial class ComplaintsContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_loginLog_backofficeUser1");
 
-            entity.HasOne(d => d.StatusNavigation).WithMany(p => p.LoginLogs)
-                .HasForeignKey(d => d.Status)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_loginLog_logStatus");
-        });
+         });
 
         modelBuilder.Entity<Message>(entity =>
         {

@@ -1,4 +1,5 @@
 wwwroot\css\site.css
+wwwroot\img\admin-icon.jpg
 wwwroot\img\logo.jpg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
