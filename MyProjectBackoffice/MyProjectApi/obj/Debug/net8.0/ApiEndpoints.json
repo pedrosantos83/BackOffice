@@ -325,6 +325,32 @@
     ]
   },
   {
+    "ContainingType": "MyProjectAPI.Controllers.EmailController",
+    "Method": "Send",
+    "RelativePath": "api/Email/send",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "to",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "subject",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "body",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "MyProjectAPI.Controllers.LoginController",
     "Method": "Index",
     "RelativePath": "api/Login",

@@ -33,6 +33,8 @@ public partial class ComplaintsContext : DbContext
 
     public virtual DbSet<Document> Documents { get; set; }
 
+    public virtual DbSet<LogStatus> LogStatuses { get; set; }
+
     public virtual DbSet<LoginLog> LoginLogs { get; set; }
 
     public virtual DbSet<Message> Messages { get; set; }
@@ -40,6 +42,8 @@ public partial class ComplaintsContext : DbContext
     public virtual DbSet<RelationshipBusiness> RelationshipBusinesses { get; set; }
 
     public virtual DbSet<Role> Roles { get; set; }
+
+    public virtual DbSet<Smtp> Smtps { get; set; }
 
     public virtual DbSet<Status> Statuses { get; set; }
 
@@ -269,6 +273,18 @@ public partial class ComplaintsContext : DbContext
                 .HasConstraintName("FK_documents_complaints");
         });
 
+        modelBuilder.Entity<LogStatus>(entity =>
+        {
+            entity.ToTable("logStatus");
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(100)
+                .IsFixedLength()
+                .HasColumnName("name");
+        });
 
         modelBuilder.Entity<LoginLog>(entity =>
         {
@@ -291,8 +307,7 @@ public partial class ComplaintsContext : DbContext
                 .HasForeignKey(d => d.BackOfficeUserId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_loginLog_backofficeUser1");
-
-         });
+        });
 
         modelBuilder.Entity<Message>(entity =>
         {
@@ -347,6 +362,18 @@ public partial class ComplaintsContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("name");
+        });
+
+        modelBuilder.Entity<Smtp>(entity =>
+        {
+            entity.ToTable("SMTP");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.LastReceiver).HasMaxLength(255);
+            entity.Property(e => e.SenderEmail).HasMaxLength(255);
+            entity.Property(e => e.SenderName).HasMaxLength(150);
+            entity.Property(e => e.Ssl).HasColumnName("SSL");
+            entity.Property(e => e.StmpServer).HasMaxLength(255);
         });
 
         modelBuilder.Entity<Status>(entity =>

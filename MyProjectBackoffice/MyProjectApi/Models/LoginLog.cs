@@ -9,12 +9,11 @@ public partial class LoginLog
 
     public DateTime Time { get; set; }
 
-    public string Motive { get; set; } = null!;
+    public string? Motive { get; set; }
 
     public bool IsSuccess { get; set; }
 
     public Guid BackOfficeUserId { get; set; }
 
     public virtual BackofficeUser BackOfficeUser { get; set; } = null!;
-
 }
