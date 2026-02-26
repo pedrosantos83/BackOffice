@@ -5,11 +5,13 @@ namespace MyProjectAPI.Models;
 
 public partial class Smtp
 {
+    internal bool EnableSsl;
+
     public Guid Id { get; set; }
 
-    public string StmpServer { get; set; } = null!;
+    public string SmtpServer { get; set; } = null!;
 
-    public int StmpPort { get; set; }
+    public int SmtpPort { get; set; }
 
     public string SenderName { get; set; } = null!;
 
@@ -17,7 +19,7 @@ public partial class Smtp
 
     public string SenderEmail { get; set; } = null!;
 
-    public bool Ssl { get; set; }
+    public bool EnableSsL { get; set; }
 
     public string LastReceiver { get; set; } = null!;
-}
+    }

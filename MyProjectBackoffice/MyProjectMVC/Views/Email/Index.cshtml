@@ -1,0 +1,145 @@
+﻿@model SmtpSettingsViewModel
+
+@{
+    ViewData["Title"] = "SMTP Configuration";
+    var showToken = TempData["ShowTokenField"] != null;
+}
+
+<h2>SMTP Configuration</h2>
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Warning"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row mt-4">
+
+    <form id="myForm" asp-action="Send" method="post">
+        <div class="col-md-6">
+
+
+            <div class="mb-3">
+                <label class="form-label">SMTP Server Name</label>
+                <input asp-for="smtpServer" class="form-control"  />
+                <span asp-validation-for="smtpServer" class="text-danger"></span> 
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">SMTP Server Port</label>
+                <input asp-for="smtpPort" class="form-control" type="number" required />
+                <span asp-validation-for="smtpPort" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">User</label>
+                <input asp-for="senderName" class="form-control" required />
+                <span asp-validation-for="senderName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input asp-for="senderPassword" class="form-control" type="password" required />
+                <span asp-validation-for="senderPassword" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Sender</label>
+                <input asp-for="senderEmail" class="form-control" />
+                <span asp-validation-for="senderEmail" class="text-danger"></span>
+            </div>
+            <div class="mb-3 form-check">
+                <input asp-for="enableSsl" class="form-check-input" type="checkbox" />
+                <label asp-for="enableSsl" class="form-check-label">
+                    Enable SSL
+                </label>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <div class="card p-3 mb-3">
+                <h5>Information</h5>
+                <p>
+                    This section allows administrators to configure the SMTP server used by the system
+                    to send emails such as password recovery and notifications.
+                </p>
+                <p>
+                    After filling the required fields, enter a valid receiver email and click
+                    <strong>Send</strong> to verify the configuration.
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Receiver (Test Email)</label>
+                <input asp-for="lastReceiver" class="form-control" type="email" required />
+                <span asp-validation-for="lastReceiver" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Send E-mail
+            </button>
+
+    </form>
+
+
+    @if (showToken)
+    {
+        <hr />
+
+        <form asp-action="Update" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Verification Token</label>
+                <input name="token" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update SMTP
+            </button>
+
+        </form>
+
+        <form asp-action="Restart" method="post" class="mt-2">
+            <button type="submit" class="btn btn-danger">
+                Restart
+            </button>
+        </form>
+    }
+
+</div>
+</div>
+
+@section Scripts {
+    <!-- Incluir validação unobtrusive -->
+    <partial name="_ValidationScriptsPartial" />
+<script>
+        $(document).ready(function () {
+        $("#myForm").submit(function (event) {
+            if (!$(this).valid()) {
+                event.preventDefault();
+                alert("Please fillout this field.");
+                return false;
+            }
+        });
+    });
+</script>
+}

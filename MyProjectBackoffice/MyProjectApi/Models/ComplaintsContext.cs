@@ -368,12 +368,24 @@ public partial class ComplaintsContext : DbContext
         {
             entity.ToTable("SMTP");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.LastReceiver).HasMaxLength(255);
-            entity.Property(e => e.SenderEmail).HasMaxLength(255);
-            entity.Property(e => e.SenderName).HasMaxLength(150);
-            entity.Property(e => e.Ssl).HasColumnName("SSL");
-            entity.Property(e => e.StmpServer).HasMaxLength(255);
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.EnableSsL).HasColumnName("enableSsL");
+            entity.Property(e => e.LastReceiver)
+                .HasMaxLength(255)
+                .HasColumnName("lastReceiver");
+            entity.Property(e => e.SenderEmail)
+                .HasMaxLength(255)
+                .HasColumnName("senderEmail");
+            entity.Property(e => e.SenderName)
+                .HasMaxLength(150)
+                .HasColumnName("senderName");
+            entity.Property(e => e.SenderPassword).HasColumnName("senderPassword");
+            entity.Property(e => e.SmtpPort).HasColumnName("smtpPort");
+            entity.Property(e => e.SmtpServer)
+                .HasMaxLength(255)
+                .HasColumnName("smtpServer");
         });
 
         modelBuilder.Entity<Status>(entity =>

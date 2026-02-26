@@ -326,6 +326,22 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.EmailController",
+    "Method": "SaveSettings",
+    "RelativePath": "api/Email/save-settings",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "MyProjectAPI.Models.Dtos.SmtpDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.EmailController",
     "Method": "Send",
     "RelativePath": "api/Email/send",
     "HttpMethod": "POST",
@@ -333,19 +349,9 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "to",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "subject",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "body",
-        "Type": "System.String",
-        "IsRequired": false
+        "Name": "dto",
+        "Type": "MyProjectAPI.Models.Dtos.SmtpDto",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

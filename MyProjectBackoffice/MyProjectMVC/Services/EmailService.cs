@@ -1,4 +1,4 @@
-﻿namespace MyProjectAPI.Models
+﻿namespace MyProjectMVC.Services
 {
     public class Class
     {

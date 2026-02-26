@@ -2,10 +2,10 @@
 {
     public class EmailSettings
     {
-        public string? SmtpServer { get; set; }
-        public int SmtpPort { get; set; }
-        public string? SenderEmail { get; set; }
-        public string? SenderName { get; set; }
-        public string? SenderPassword {  get; set; }
+        public string? smtpServer { get; set; }
+        public int smtpPort { get; set; }
+        public string? senderEmail { get; set; }
+        public string? senderName { get; set; }
+        public string? senderPassword {  get; set; }
     }
 }
