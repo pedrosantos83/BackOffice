@@ -552,7 +552,7 @@
         }
       }
     },
-    "/api/Email/send": {
+    "/api/Email/configure": {
       "post": {
         "tags": [
           "Email"
@@ -583,7 +583,7 @@
         }
       }
     },
-    "/api/Email/save-settings": {
+    "/api/Email/validate": {
       "post": {
         "tags": [
           "Email"
@@ -592,21 +592,33 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SmtpDto"
+                "type": "string"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SmtpDto"
+                "type": "string"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SmtpDto"
+                "type": "string"
               }
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Email/restart": {
+      "delete": {
+        "tags": [
+          "Email"
+        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -1301,6 +1313,14 @@
           },
           "lastReceiver": {
             "type": "string",
+            "nullable": true
+          },
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
             "nullable": true
           }
         },

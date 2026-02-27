@@ -15,31 +15,30 @@ public enum EmailStatus
 }
 public interface IEmailService
 {
-    Task <EmailStatus> SendAsync(SmtpDto dto);
+    Task <EmailStatus> SendAsync(Smtp smtp);
 }
 public class EmailService : IEmailService
 {
-    public async Task<EmailStatus> SendAsync(SmtpDto dto)
+    public async Task<EmailStatus> SendAsync(Smtp smtp)
     {
-        var token = Guid.NewGuid().ToString().Substring(0, 6);
 
-        using var client = new SmtpClient(dto.smtpServer, dto.smtpPort)
+        using var client = new SmtpClient(smtp.SmtpServer, smtp.SmtpPort)
         {
-            Credentials = new NetworkCredential(dto.senderEmail, dto.senderPassword),
-            EnableSsl = dto.enableSsl
+            Credentials = new NetworkCredential(smtp.SenderEmail, smtp.SenderPassword),
+            EnableSsl = smtp.EnableSsL
         };
 
         var mailMessage = new MailMessage
         {
-            From = new MailAddress(dto.senderEmail, dto.senderName),
+            From = new MailAddress(smtp.SenderEmail, smtp.SenderName),
             Subject = "SMTP token",
-            Body = $"<h1>The SMTP settings are valid, to continue please use:<strong>{token}</strong></h1> ",
-            IsBodyHtml = false
+            Body = $"<h1>The SMTP settings are valid, to continue please use:<strong>{smtp.Token}</strong></h1> ",
+            IsBodyHtml = true
         };
        
 
 
-        mailMessage.To.Add(dto.lastReceiver);
+        mailMessage.To.Add(smtp.LastReceiver);
 
         try
         {

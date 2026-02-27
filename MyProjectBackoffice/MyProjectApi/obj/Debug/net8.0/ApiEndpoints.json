@@ -326,8 +326,8 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.EmailController",
-    "Method": "SaveSettings",
-    "RelativePath": "api/Email/save-settings",
+    "Method": "Configure",
+    "RelativePath": "api/Email/configure",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -342,15 +342,25 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.EmailController",
-    "Method": "Send",
-    "RelativePath": "api/Email/send",
+    "Method": "Restart",
+    "RelativePath": "api/Email/restart",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.EmailController",
+    "Method": "Validate",
+    "RelativePath": "api/Email/validate",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
-        "Type": "MyProjectAPI.Models.Dtos.SmtpDto",
+        "Name": "token",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],

@@ -372,6 +372,7 @@ public partial class ComplaintsContext : DbContext
                 .ValueGeneratedNever()
                 .HasColumnName("id");
             entity.Property(e => e.EnableSsL).HasColumnName("enableSsL");
+            entity.Property(e => e.IsActive).HasColumnName("isActive");
             entity.Property(e => e.LastReceiver)
                 .HasMaxLength(255)
                 .HasColumnName("lastReceiver");
@@ -386,6 +387,10 @@ public partial class ComplaintsContext : DbContext
             entity.Property(e => e.SmtpServer)
                 .HasMaxLength(255)
                 .HasColumnName("smtpServer");
+            entity.Property(e => e.Token)
+                .HasMaxLength(10)
+                .IsFixedLength()
+                .HasColumnName("token");
         });
 
         modelBuilder.Entity<Status>(entity =>

@@ -17,7 +17,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("emailSettings"));
+builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("emailSettings"));
 builder.Services.AddTransient<IEmailService, EmailService>();
 
 var app = builder.Build();

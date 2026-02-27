@@ -5,8 +5,6 @@ namespace MyProjectAPI.Models;
 
 public partial class Smtp
 {
-    internal bool EnableSsl;
-
     public Guid Id { get; set; }
 
     public string SmtpServer { get; set; } = null!;
@@ -22,4 +20,8 @@ public partial class Smtp
     public bool EnableSsL { get; set; }
 
     public string LastReceiver { get; set; } = null!;
-    }
+
+    public string? Token { get; set; }
+
+    public bool? IsActive { get; set; }
+}

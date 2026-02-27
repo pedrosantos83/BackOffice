@@ -36,8 +36,8 @@ namespace MyProjectMVC.Controllers
             var client = _httpClientFactory.CreateClient("API");
             var login = new LogInDto
             {
-                Email = dto.Email,
-                Password = dto.Password,
+                Email = dto.Email.Trim(),
+                Password = dto.Password.Trim(),
             };
 
 

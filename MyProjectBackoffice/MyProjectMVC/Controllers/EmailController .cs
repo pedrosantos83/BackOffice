@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
+using System.ComponentModel.DataAnnotations;
+using System.Net;
 using System.Text;
 using System.Text.Json;
 
@@ -20,57 +22,93 @@ namespace MyProjectMVC.Controllers
         {
             return View();
         }
+
+
         [HttpPost]
-        public async Task<IActionResult> Send(SmtpSettingsViewModel model)
+        public async Task<IActionResult> Configure(SmtpSettingsViewModel model)
         {
+            var client = _httpClientFactory.CreateClient("API");
+            var json = JsonSerializer.Serialize(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await client.PostAsync("/api/Email/configure", content);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                TempData["Success"] = "Email sent successfully!";
+                TempData["ShowReset"] = true;
+
+            }
+            else if (response.StatusCode == HttpStatusCode.Conflict)
+            {
+                TempData["Warning"] = "The provided SMTP data already exists.";
+            }
+            else if (response.StatusCode == HttpStatusCode.BadRequest)
+            {
+                TempData["Error"] = "Failed to send email.";
+            }
+            else
+            {
+                TempData["Error"] = "Unexpected server error.";
+            }
+
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ValidateToken(string token)
+        {
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                TempData["Warning"] = "Token is required";
+                return RedirectToAction("ValidateToken");
+            }
             try
             {
-
-
-                if (!ModelState.IsValid)
-                    return View("Index", model);
-
                 var client = _httpClientFactory.CreateClient("API");
-
-                var dto = new SmtpDto
-                {
-                    smtpServer = model.smtpServer,
-                    smtpPort = model.smtpPort,
-                    enableSsl = model.enableSsl,
-                    senderName = model.senderName,
-                    senderPassword = model.senderPassword,
-                    senderEmail = model.senderEmail,
-                    lastReceiver = model.lastReceiver
-                };
-
-                var json = JsonSerializer.Serialize(dto);
+                var json = JsonSerializer.Serialize(token);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                var response = await client.PostAsync("/api/Email/send", content);
-                if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                var response = await client.PostAsync("/api/Email/validate", content);
+
+                if (response.IsSuccessStatusCode)
                 {
-                    TempData["Success"] = "Email sent successfully!";
+                    TempData["Success"] = "SMTP updated";
                 }
-                else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+                else if (response.StatusCode == HttpStatusCode.BadRequest)
                 {
-                    TempData["Warning"] = "The provided SMTP data already exists.";
+                    TempData["Warning"] = "Invalid token";
                 }
-                else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                else if (response.StatusCode == HttpStatusCode.Conflict)
                 {
-                    TempData["Error"] = "Failed to send email.";
+                    TempData["Warning"] = "Aborted: data provided already matches the database";
                 }
                 else
                 {
-                    TempData["Error"] = "Unexpected server error.";
+                    TempData["Error"] = "An error has occurred";
                 }
-
-                return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error sending email.." });
+                TempData["Error"] = "An error has occurred";
             }
+
+            return RedirectToAction("Index");
+        }
+        [HttpPost]
+        public async Task<IActionResult> Restart()
+        {
+            var client = _httpClientFactory.CreateClient("API");
+            var response = await client.DeleteAsync("/api/Email/restart/");
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Success"] = "Configuration cleared successfully.";
+            }
+            else
+            {
+                TempData["Error"] = "An error occurred while restarting.";
+            }
+            return RedirectToAction("Index");
         }
     }
 }

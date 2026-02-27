@@ -24,6 +24,12 @@ namespace MyProjectMVC.Models
         //[Required]
         [EmailAddress(ErrorMessage = "please enter a valid email format")]
         public string lastReceiver { get; set; } = null!;
+        [StringLength(6, ErrorMessage = "Token cannot exceed 6 characters")]
+        [Required(ErrorMessage = "please fill out this field")]
+        public string? Token { get; set; }
 
+        public bool? IsActive { get; set; } 
     }
+
 }
+

@@ -21,5 +21,10 @@ namespace MyProjectAPI.Models.Dtos
         //[Required]
         //[EmailAddress]
         public string lastReceiver { get; set; } = null!;
+
+        public string? Token { get; set; }
+
+        public bool? IsActive { get; set; }
     }
 }
+

@@ -2,7 +2,6 @@
 
 @{
     ViewData["Title"] = "SMTP Configuration";
-    var showToken = TempData["ShowTokenField"] != null;
 }
 
 <h2>SMTP Configuration</h2>
@@ -31,14 +30,14 @@
 
 <div class="row mt-4">
 
-    <form id="myForm" asp-action="Send" method="post">
+    <form asp-action="Configure" id="myForm" method="post">
         <div class="col-md-6">
 
 
             <div class="mb-3">
                 <label class="form-label">SMTP Server Name</label>
-                <input asp-for="smtpServer" class="form-control"  />
-                <span asp-validation-for="smtpServer" class="text-danger"></span> 
+                <input asp-for="smtpServer" class="form-control" />
+                <span asp-validation-for="smtpServer" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
@@ -60,7 +59,7 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Sender</label>
+                <label class="form-label myForm">Sender</label>
                 <input asp-for="senderEmail" class="form-control" />
                 <span asp-validation-for="senderEmail" class="text-danger"></span>
             </div>
@@ -94,30 +93,16 @@
                 <span asp-validation-for="lastReceiver" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">
-                Send E-mail
-            </button>
 
+            @if (TempData["ShowReset"] == null)
+            {
+                <button type="submit" class="btn btn-primary">
+                    Send E-mail
+                </button>
+            }
     </form>
-
-
-    @if (showToken)
+    @if (TempData["ShowReset"] != null)
     {
-        <hr />
-
-        <form asp-action="Update" method="post">
-
-            <div class="mb-3">
-                <label class="form-label">Verification Token</label>
-                <input name="token" class="form-control" required />
-            </div>
-
-            <button type="submit" class="btn btn-success">
-                Update SMTP
-            </button>
-
-        </form>
-
         <form asp-action="Restart" method="post" class="mt-2">
             <button type="submit" class="btn btn-danger">
                 Restart
@@ -125,21 +110,42 @@
         </form>
     }
 
+
+    @if (TempData["Success"] != null)
+
+    {
+        <hr />
+
+        <form asp-action="ValidateToken" id="myForm" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Verification Token</label>
+                <input name="token" class="form-control" />
+                <span asp-validation-for="senderEmail" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update SMTP
+            </button>
+
+        </form>
+    }
+
 </div>
 </div>
 
 @section Scripts {
-    <!-- Incluir validação unobtrusive -->
+
     <partial name="_ValidationScriptsPartial" />
-<script>
-        $(document).ready(function () {
-        $("#myForm").submit(function (event) {
-            if (!$(this).valid()) {
-                event.preventDefault();
-                alert("Please fillout this field.");
-                return false;
-            }
+    <script>
+            $(document).ready(function () {
+            $("#myForm").submit(function (event) {
+                if (!$(this).valid()) {
+                    event.preventDefault();
+                    alert("Please fillout this field.");
+                    return false;
+                }
+            });
         });
-    });
-</script>
+    </script>
 }
