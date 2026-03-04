@@ -176,7 +176,7 @@ namespace MyProjectMVC.Controllers
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
 
-                    return RedirectToAction("CreateDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
+                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
                 }
 
 

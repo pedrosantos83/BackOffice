@@ -15,7 +15,7 @@ public enum EmailStatus
 }
 public interface IEmailService
 {
-    Task <EmailStatus> SendAsync(Smtp smtp);
+    Task<EmailStatus> SendAsync(Smtp smtp);
 }
 public class EmailService : IEmailService
 {
@@ -35,22 +35,20 @@ public class EmailService : IEmailService
             Body = $"<h1>The SMTP settings are valid, to continue please use:<strong>{smtp.Token}</strong></h1> ",
             IsBodyHtml = true
         };
-       
-
 
         mailMessage.To.Add(smtp.LastReceiver);
 
         try
         {
-        await client.SendMailAsync(mailMessage);
-            
-        return EmailStatus.Success; 
+            await client.SendMailAsync(mailMessage);
+
+            return EmailStatus.Success;
 
         }
         catch
         {
             return EmailStatus.FailedSend;
         }
-        
+
     }
 }

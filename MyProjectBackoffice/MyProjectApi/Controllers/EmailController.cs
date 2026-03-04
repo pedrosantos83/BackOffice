@@ -27,6 +27,7 @@ namespace MyProjectAPI.Controllers
         [HttpPost("configure")]
         public async Task<IActionResult> Configure([FromBody] SmtpDto dto)
         {
+
             if (string.IsNullOrWhiteSpace(dto.smtpServer) ||
          string.IsNullOrWhiteSpace(dto.senderName) ||
          string.IsNullOrWhiteSpace(dto.senderEmail) ||
@@ -36,14 +37,40 @@ namespace MyProjectAPI.Controllers
             {
                 return BadRequest(new { message = "Missing or invalid fields" });
             }
-        
-            var current = await _context.Smtps.FirstOrDefaultAsync();
-            if (current != null &&
-                dto.smtpServer.Trim() == current.SmtpServer &&
-                dto.smtpPort == current.SmtpPort &&
-                dto.senderName.Trim() == current.SenderName)
+
+
+            //Clean not validated tokens
+            try
             {
-                return Conflict(new { message = "SMTP data already matches the current configuration" });
+
+                var activeSmtp = await _context.Smtps
+                    .Where(s => s.IsActive == false)
+                    .ToListAsync();
+
+                _context.Smtps.RemoveRange(activeSmtp);
+
+                await _context.SaveChangesAsync();
+
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new
+                {
+                    message = "An error has occurred."
+                });
+            }
+
+            var exists = await _context.Smtps.AnyAsync(s =>
+
+              s.IsActive == true &&
+              s.SmtpServer == dto.smtpServer.Trim() &&
+              s.SmtpPort == dto.smtpPort &&
+              s.SenderName == dto.senderName.Trim() &&
+              s.SenderEmail == dto.senderEmail.Trim()
+                );
+            if (exists)
+            {
+                return Conflict(new { message = "Aborted : data provided already matches the database" });
             }
 
             var user = new Smtp
@@ -64,7 +91,7 @@ namespace MyProjectAPI.Controllers
             var sent = await _emailService.SendAsync(user);
             if (sent != EmailStatus.Success)
             {
-                return StatusCode(500, "Failed to send email, configuration not saved");
+                return BadRequest(new { message = "Failed to send email" });
             }
 
             _context.Smtps.Add(user);
@@ -78,30 +105,28 @@ namespace MyProjectAPI.Controllers
         [HttpPost("validate")]
         public async Task<IActionResult> Validate([FromBody] string token)
         {
+            try
+            {
 
             var smtp = await _context.Smtps.FirstOrDefaultAsync(s => s.Token == token.Trim());
 
             if (smtp == null)
-                return NotFound();
-            if (smtp.Token != token)
                 return BadRequest(new { message = "Invalid token" });
 
-            //if (smtp.SmtpServer == model.smtpServer
-            // && smtp.SmtpPort == model.smtpPort
-            // && smtp.SenderName == model.senderName)
-            //{
-            //    return Conflict(new
-            //    {
-            //        message = "Aborted: data provided already matches the database"
-            //    });
-            //}
+            if (smtp.IsActive == true)
+                return Conflict(new { message = "Aborted: data provided already matches the database" });
+           
+                smtp.IsActive = true;
+                smtp.Token = null;
 
-            smtp.IsActive = true;
-            smtp.Token = null;
+                await _context.SaveChangesAsync();
 
-            await _context.SaveChangesAsync();
-
-            return Ok("SMTP activated successfully");
+                return Ok("SMTP activated successfully");
+            }
+            catch
+            {
+                return StatusCode(500, new { message = "An error has occurred" });
+            }
 
         }
         [HttpDelete("restart")]

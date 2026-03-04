@@ -41,3 +41,6 @@ th, td {
 .container {
     text-align: center;
 }
+.login-container {
+    background-color: #f8f9fa;
+}

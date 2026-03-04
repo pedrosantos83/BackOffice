@@ -44,3 +44,8 @@ th, td {
 .login-container {
     background-color: #f8f9fa;
 }
+.main-container {
+    border: 2px solid #ccc;
+    padding: 20px;
+    background-color: lightblue
+}

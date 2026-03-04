@@ -28,78 +28,78 @@
     </div>
 }
 
-<div class="row mt-4">
-
-    <form asp-action="Configure" id="myForm" method="post">
-        <div class="col-md-6">
-
-
-            <div class="mb-3">
-                <label class="form-label">SMTP Server Name</label>
-                <input asp-for="smtpServer" class="form-control" />
-                <span asp-validation-for="smtpServer" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">SMTP Server Port</label>
-                <input asp-for="smtpPort" class="form-control" type="number" required />
-                <span asp-validation-for="smtpPort" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">User</label>
-                <input asp-for="senderName" class="form-control" required />
-                <span asp-validation-for="senderName" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input asp-for="senderPassword" class="form-control" type="password" required />
-                <span asp-validation-for="senderPassword" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label myForm">Sender</label>
-                <input asp-for="senderEmail" class="form-control" />
-                <span asp-validation-for="senderEmail" class="text-danger"></span>
-            </div>
-            <div class="mb-3 form-check">
-                <input asp-for="enableSsl" class="form-check-input" type="checkbox" />
-                <label asp-for="enableSsl" class="form-check-label">
-                    Enable SSL
-                </label>
-            </div>
-
-        </div>
+<section class=" main-container">
+    <form asp-action="Configure" id="smtpForm" method="post">
+        <div class="row mt-4">
+            <div class="col-md-6">
 
 
-        <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">SMTP Server Name</label>
+                    <input asp-for="smtpServer" class="form-control" />
+                    <span asp-validation-for="smtpServer" class="text-danger"></span>
+                </div>
 
-            <div class="card p-3 mb-3">
-                <h5>Information</h5>
-                <p>
-                    This section allows administrators to configure the SMTP server used by the system
-                    to send emails such as password recovery and notifications.
-                </p>
-                <p>
-                    After filling the required fields, enter a valid receiver email and click
-                    <strong>Send</strong> to verify the configuration.
-                </p>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">SMTP Server Port</label>
+                    <input asp-for="smtpPort" class="form-control" type="number" required />
+                    <span asp-validation-for="smtpPort" class="text-danger"></span>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Receiver (Test Email)</label>
-                <input asp-for="lastReceiver" class="form-control" type="email" required />
-                <span asp-validation-for="lastReceiver" class="text-danger"></span>
+                <div class="mb-3">
+                    <label class="form-label">User</label>
+                    <input asp-for="senderName" class="form-control" required />
+                    <span asp-validation-for="senderName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input asp-for="senderPassword" class="form-control" type="password" required />
+                    <span asp-validation-for="senderPassword" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label myForm">Sender</label>
+                    <input asp-for="senderEmail" class="form-control" />
+                    <span asp-validation-for="senderEmail" class="text-danger"></span>
+                </div>
+                <div class="mb-3 form-check">
+                    <input asp-for="enableSsl" class="form-check-input" type="checkbox" />
+                    <label asp-for="enableSsl" class="form-check-label">
+                        Enable SSL
+                    </label>
+                </div>
+
             </div>
 
 
-            @if (TempData["ShowReset"] == null)
-            {
-                <button type="submit" class="btn btn-primary">
-                    Send E-mail
-                </button>
-            }
+            <div class="col-md-6">
+
+                <div class="card p-3 mb-3">
+                    <h5>Information</h5>
+                    <p>
+                        This section allows administrators to configure the SMTP server used by the system
+                        to send emails such as password recovery and notifications.
+                    </p>
+                    <p>
+                        After filling the required fields, enter a valid receiver email and click
+                        <strong>Send</strong> to verify the configuration.
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Receiver (Test Email)</label>
+                    <input asp-for="lastReceiver" class="form-control" type="email" required />
+                    <span asp-validation-for="lastReceiver" class="text-danger"></span>
+                </div>
+
+
+                @if (TempData["ShowReset"] == null)
+                {
+                    <button type="submit" class="btn btn-primary">
+                        Send E-mail
+                    </button>
+                }
     </form>
     @if (TempData["ShowReset"] != null)
     {
@@ -110,18 +110,17 @@
         </form>
     }
 
-
-    @if (TempData["Success"] != null)
+    @if (TempData["ShowTokenForm"] != null)
 
     {
         <hr />
 
-        <form asp-action="ValidateToken" id="myForm" method="post">
+        <form asp-action="ValidateToken" method="post">
 
             <div class="mb-3">
                 <label class="form-label">Verification Token</label>
-                <input name="token" class="form-control" />
-                <span asp-validation-for="senderEmail" class="text-danger"></span>
+                <input name="token" class="form-control" required />
+                <span asp-validation-for="Token" class="text-danger"></span>
             </div>
 
             <button type="submit" class="btn btn-success">
@@ -130,22 +129,39 @@
 
         </form>
     }
+    </div>
+    </div>
 
-</div>
-</div>
+</section>
 
 @section Scripts {
 
     <partial name="_ValidationScriptsPartial" />
     <script>
-            $(document).ready(function () {
-            $("#myForm").submit(function (event) {
-                if (!$(this).valid()) {
-                    event.preventDefault();
-                    alert("Please fillout this field.");
-                    return false;
+        $(document).ready(function () {
+            $("#smtpForm").submit(function (event) {
+
+
+                const requiredFields = [
+                    { selector: "input[name='smtpServer']", label: "SMTP server name or IP" },
+                    { selector: "input[name='smtpPort']", label: "SMTP server port" },
+                    { selector: "input[name='senderEmail']", label: "Sender" },
+                    { selector: "input[name='lastReceiver']", label: "Receiver" },
+                 ];
+
+
+                for (let field of requiredFields) {
+                    const $input = $(field.selector);
+                    if (!$input.val().trim()) {
+                        alert("Please fill out this field: " + field.label);
+                        $input.focus();
+                        event.preventDefault();
+                        return false;
+                    }
                 }
+
             });
         });
     </script>
 }
+
