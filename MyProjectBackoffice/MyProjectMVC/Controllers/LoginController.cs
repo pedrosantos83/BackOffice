@@ -5,12 +5,13 @@ using System.Text;
 using System.Text.Json;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace MyProjectMVC.Controllers
 {
     public class LoginController : Controller
     {
-           private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IHttpClientFactory _httpClientFactory;
 
         public LoginController(IHttpClientFactory httpClientFactory)
         {
@@ -19,26 +20,25 @@ namespace MyProjectMVC.Controllers
 
         //GET: Complaints/LogIn
         public IActionResult Index()
-        
-        
         {
 
-         return View("Login");
+            return View("Login");
 
         }
         //POST: Complaints/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task <IActionResult> Login(LogInDto dto)
+        public async Task<IActionResult> Login(LogInDto dto)
         {
-            
-            try { 
-            var client = _httpClientFactory.CreateClient("API");
-            var login = new LogInDto
+
+            try
             {
-                Email = dto.Email.Trim(),
-                Password = dto.Password.Trim(),
-            };
+                var client = _httpClientFactory.CreateClient("API");
+                var login = new LogInDto
+                {
+                    Email = dto.Email.Trim(),
+                    Password = dto.Password.Trim(),
+                };
 
 
                 var json = JsonSerializer.Serialize(login);
@@ -69,7 +69,7 @@ namespace MyProjectMVC.Controllers
                     TempData["Error"] = "ACCESS BLOCKED: 3 failed attempts. Try again in 15 min.";
                 }
                 TempData["Error"] = "Invalid Attempt.";
-                    return RedirectToAction("Index", "Login");
+                return RedirectToAction("Index", "Login");
 
             }
             catch (Exception ex)
@@ -78,6 +78,24 @@ namespace MyProjectMVC.Controllers
                 return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
 
             }
+        }
+
+        public IActionResult Logout()
+        {
+            TempData["Message"] = "Goodbye for Now! \nYou've successfully signed out on this device";
+
+            return View();
+     
+
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> LogoutPage()
+        {
+            await HttpContext.SignOutAsync("CookieAuth");
+
+            return RedirectToAction("Logout");
+
         }
     }
 }

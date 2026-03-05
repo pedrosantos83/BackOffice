@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MyProjectAPI.Models;
 using System.ComponentModel.DataAnnotations;
 
-namespace MyProjectAPI.Models
+namespace MyProjectAPI.Models.ViewModel
 {
     public class CategoriesViewModel
     {

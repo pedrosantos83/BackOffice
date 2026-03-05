@@ -49,3 +49,27 @@ th, td {
     padding: 20px;
     background-color: lightblue
 }
+.home-container {
+    background-image: url('../img/home_background.png');
+    background-repeat: no-repeat; 
+    background-size: cover; 
+    background-position: center;
+}
+
+.logout-container {
+    background-image: url('../img/logout.png');
+    margin: 0;
+    background-size: cover;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    background-image: url('../img/dashboard.png');
+    margin: 0;
+    background-size: cover;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}

@@ -1,6 +1,9 @@
 wwwroot\css\site.css
 wwwroot\img\admin-icon.jpg
+wwwroot\img\dashboard.png
+wwwroot\img\home_background.png
 wwwroot\img\logo.jpg
+wwwroot\img\logout.png
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map

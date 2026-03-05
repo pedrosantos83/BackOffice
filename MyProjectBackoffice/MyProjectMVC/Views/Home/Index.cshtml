@@ -2,6 +2,7 @@
     ViewData["Title"] = "Home Page";
 }
 
+<div class="dashboard-container d-flex justify-content-center align-items-center vh-100">
 <div class="text-center">
     <h1 class="display-4">Admin Dashboard</h1>
     <div class="d-grid mt-4">
@@ -16,6 +17,9 @@
     <div class="d-grid mt-4">
         <a asp-controller="Email" asp-action="Index" class="btn btn-primary btn-lg">Smtp</a>
     </div>
+    <div class="d-grid mt-4">
+        <a asp-controller="BackOfficeUsers" asp-action="GetUsers" class="btn btn-primary btn-lg">Users</a>
+    </div>
    </div>
-
+</div>
    

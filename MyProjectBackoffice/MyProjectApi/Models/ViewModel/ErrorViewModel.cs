@@ -1,4 +1,4 @@
-﻿namespace MyProjectAPI.Models
+﻿namespace MyProjectAPI.Models.ViewModel
 {
     public class ErrorViewModel
     {

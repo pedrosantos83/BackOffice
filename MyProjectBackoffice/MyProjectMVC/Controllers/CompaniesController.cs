@@ -23,13 +23,14 @@ namespace MyProjectMVC.Controllers
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
             try
             {
+                
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync("/api/Companies");
+                var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={page}&pageSize=10");
                 var json = await response.Content.ReadAsStringAsync();
 
                 var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
@@ -80,6 +81,7 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PostAsync("/api/Companies", content);
                 if (response.IsSuccessStatusCode)
                 {
+                    TempData["Message"] = "Company Created";
                     return View("Success");
                 }
                 if (!response.IsSuccessStatusCode)
@@ -159,6 +161,7 @@ namespace MyProjectMVC.Controllers
 
                 }
                 {
+                    TempData["Message"] = "Company Edited";
                     return View("Success");
                 }
             }

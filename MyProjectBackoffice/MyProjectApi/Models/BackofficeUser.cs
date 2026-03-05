@@ -19,6 +19,8 @@ public partial class BackofficeUser
 
     public string Password { get; set; } = null!;
 
+    public bool? IsActive { get; set; }
+
     public virtual ICollection<AssignedComplaint> AssignedComplaints { get; set; } = new List<AssignedComplaint>();
 
     public virtual Department Department { get; set; } = null!;

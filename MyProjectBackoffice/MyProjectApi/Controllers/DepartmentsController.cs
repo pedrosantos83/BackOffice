@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
-using MyProjectAPI.Models.Dtos;
+using MyProjectAPI.Models.ViewModel;
 using MyProjectMVC.Models.Dtos;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 

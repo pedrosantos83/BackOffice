@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos;
+using MyProjectAPI.Models.ViewModel;
+using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 
 
@@ -18,17 +21,35 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index([FromQuery] QueryStringParameters p)
         {
             try
             {
-                var test = _context.Companies.ToList();
-                return Ok(test);
+                //var test = _context.Companies.ToList();
+                //return Ok(test);
+                var query = _context.Companies.OrderBy(i => i.Name);
+
+                var totalCompanies = await query.CountAsync();
+
+                var itens = await query
+                     .Skip((p.PageNumber - 1) * p.PageSize)
+                     .Take(p.PageSize)
+                     .ToListAsync();
+
+                var response = new
+                {
+                    total = totalCompanies,
+                    lastPage = p.PageNumber,
+                    Itens = itens
+                };
+
+                return Ok(response);
+
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return BadRequest("Error access database, try again later please...");
             }
         }
         [HttpPost]

@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Admin Dashboard</h1>
+    <div class="d-grid mt-4">
+        <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Companies</a>
+    </div>
+    <div class="d-grid mt-4">
+        <a asp-controller="Departments" asp-action="Index" class="btn btn-primary btn-lg">Departments</a>
+    </div>
+    <div class="d-grid mt-4">
+        <a asp-controller="Categories" asp-action="Index" class="btn btn-primary btn-lg">Categories</a>
+    </div>
+    <div class="d-grid mt-4">
+        <a asp-controller="Email" asp-action="Index" class="btn btn-primary btn-lg">Smtp</a>
+    </div>
+    <div class="d-grid mt-4">
+        <a asp-controller="BackOfficeUsers" asp-action="GetUsers" class="btn btn-primary btn-lg">Users</a>
+    </div>
+   </div>
+
+   
