@@ -1,7 +1,9 @@
 ﻿@using MyProjectMVC.Views.Companies
+@using MyProjectMVC.Models.Dtos
 
 
-@model List<CompanyViewModel>
+@* @model List<CompanyViewModel> *@
+@model PagedResponse<CompanyViewModel>
 
 <h2>
     Companies
@@ -13,7 +15,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var company in Model)
+        @foreach (var company in Model.Items)
         {
             <tr>
                 <td>
@@ -27,9 +29,19 @@
     </tbody>
 </table>
 <div>
-    <a href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })">Anterior</a>
-    <a href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })">Próximo</a>
+    <span>Página @Model.PageNumber de @Model.TotalPages</span>
+
+    @if (Model.HasPreviousPage)
+    {
+        <a asp-action="Index" asp-route-page="@(Model.PageNumber - 1)">Anterior</a>
+    }
+
+    @if (Model.HasNextPage)
+    {
+        <a asp-action="Index" asp-route-page="@(Model.PageNumber + 1)">Próxima</a>
+    }
 </div>
+
 <div class="d-flex justify-content-center gap-4">
     <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>
     <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>

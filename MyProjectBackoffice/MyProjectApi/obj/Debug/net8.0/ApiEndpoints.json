@@ -20,6 +20,52 @@
     ]
   },
   {
+    "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
+    "Method": "CreateBackOfficeUsers",
+    "RelativePath": "api/BackOfficeUsers",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "backUser",
+        "Type": "MyProjectAPI.Models.Dtos.CreateBackOfficeUsersDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectAPI.Models.Dtos.CreateBackOfficeUsersDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
+    "Method": "GetUsersData",
+    "RelativePath": "api/BackOfficeUsers/UsersData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectAPI.Models.ViewModel.UserDataViewModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "MyProjectAPI.Controllers.CategoriesController",
     "Method": "Index",
     "RelativePath": "api/Categories",
@@ -131,22 +177,27 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "PageNumber",
+        "Name": "pageNumber",
         "Type": "System.Int32",
         "IsRequired": false
       },
       {
-        "Name": "PageSize",
+        "Name": "pageSize",
         "Type": "System.Int32",
-        "IsRequired": false
-      },
-      {
-        "Name": "SortBy",
-        "Type": "System.String",
         "IsRequired": false
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectAPI.Models.Dtos.PagedResponse\u00601[[MyProjectAPI.Models.Company, MyProjectAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.CompaniesController",

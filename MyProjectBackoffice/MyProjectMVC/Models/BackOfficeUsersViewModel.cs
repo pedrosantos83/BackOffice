@@ -13,7 +13,9 @@
         public Guid RoleId { get; set; }
 
         public Guid DepartmentId { get; set; }
+
         public string CompanyName { get; set; }
+
         public string DepartmentName { get; set; }
 
         public string RoleName { get; set; }

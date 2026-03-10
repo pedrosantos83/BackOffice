@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models.ViewModel;
 using MyProjectAPI.Models;
+using System.Formats.Asn1;
+using MyProjectAPI.Models.Dtos;
 
 
 namespace MyProjectAPI.Controllers
@@ -36,7 +38,7 @@ namespace MyProjectAPI.Controllers
                 RoleName = c.Role.Name,
                 DepartmentName = c.Department.Name,
                 CompanyName = c.Department.Company.Name
-                //.Select(cc => cc.Company.Name).ToList()
+
             }).ToList();
 
             return Ok(viewModel);
@@ -48,6 +50,59 @@ namespace MyProjectAPI.Controllers
 
             }
         }
+        [HttpGet("UsersData")]
+        public async Task<ActionResult> GetUsersData()
+        {
+
+
+            //var roles = await _context.Roles.ToListAsync();
+            //var data = await _context.Departments.Include(c => c.Company).ToListAsync();
+
+            var result = new UserDataViewModel
+            {
+                Roles = _context.Roles.Select(r => new RoleDto { Id = r.Id, Name = r.Name }).ToList(),
+                Departments = _context.Departments.Select(r => new DepartmentsDto { Id = r.Id, Name = r.Name }).ToList(),
+                Companys = _context.Companies.Select(r => new CompanyDto { Id = r.Id, Name = r.Name}).ToList()
+
+            };
+
+            return Ok(result);
+        }
+
+        [HttpPost]
+            public async Task<ActionResult<CreateBackOfficeUsersDto>> CreateBackOfficeUsers([FromBody] CreateBackOfficeUsersDto backUser)
+        {
+
+            //try
+            //{
+            //    var exists = await _context.BackofficeUsers.AnyAsync(b => b.Name.ToLower() == backUser.Name.ToLower());
+            //    if (exists)
+            //        return Conflict("Existed Name");
+
+                var backofUser = new BackofficeUser
+                {
+                    Id = backUser.Id,
+                    Name = backUser.Name,
+                    Mobilenumber = backUser.Mobilenumber,
+                    Email = backUser.Email,
+                    RoleId = backUser.RoleId,
+                    DepartmentId = backUser.DepartmentId,
+                    Password = backUser.Password,
+                    IsActive = backUser.IsActive
+
+                };
+                _context.BackofficeUsers.Add(backofUser);
+
+                await _context.SaveChangesAsync();
+
+                return Ok();
+            //    }
+            //catch ( Exception ex) 
+            //{
+            //    Console.WriteLine(ex);
+            //    return BadRequest("Error saving in database, try again later please...");
+            }
+        }
 
     }
-}
+

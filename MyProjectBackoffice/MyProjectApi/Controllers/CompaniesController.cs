@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos;
 using MyProjectAPI.Models.ViewModel;
+using MyProjectAPI.Services;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -21,29 +22,17 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public async Task<IActionResult> Index([FromQuery] QueryStringParameters p)
+        public async Task<ActionResult<PagedResponse<Company>>> Index([FromQuery]int pageNumber =1, [FromQuery] int pageSize = 10)
         {
             try
             {
-                //var test = _context.Companies.ToList();
-                //return Ok(test);
+          
+                //Alfabetical Order
                 var query = _context.Companies.OrderBy(i => i.Name);
 
-                var totalCompanies = await query.CountAsync();
-
-                var itens = await query
-                     .Skip((p.PageNumber - 1) * p.PageSize)
-                     .Take(p.PageSize)
-                     .ToListAsync();
-
-                var response = new
-                {
-                    total = totalCompanies,
-                    lastPage = p.PageNumber,
-                    Itens = itens
-                };
-
-                return Ok(response);
+                var result = await query.ToPagedListAsync(pageNumber, pageSize);
+         
+                return Ok(result);
 
             }
             catch (Exception ex)

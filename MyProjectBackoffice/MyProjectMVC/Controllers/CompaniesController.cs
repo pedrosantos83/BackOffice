@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
 using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http;
 using System.Reflection.Metadata.Ecma335;
@@ -23,17 +24,17 @@ namespace MyProjectMVC.Controllers
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(int pageNumber =1, int pageSize = 10 )
         {
             try
             {
                 
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={page}&pageSize=10");
+                var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={pageNumber}&pageSize={pageSize}");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
+                var companies = JsonSerializer.Deserialize <PagedResponse<CompanyViewModel >>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true

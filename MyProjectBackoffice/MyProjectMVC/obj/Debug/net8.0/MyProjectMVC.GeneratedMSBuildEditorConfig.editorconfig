@@ -24,6 +24,10 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5EYXNoYm9hcmRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Projects/ComplaintPS/MyProjectBackOffice/MyProjectMVC/Views/BackOfficeUsers/CreateBackOfficeUsers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFja09mZmljZVVzZXJzXENyZWF0ZUJhY2tPZmZpY2VVc2Vycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Projects/ComplaintPS/MyProjectBackOffice/MyProjectMVC/Views/BackOfficeUsers/GetUsers.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFja09mZmljZVVzZXJzXEdldFVzZXJzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 

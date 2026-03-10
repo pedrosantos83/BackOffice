@@ -10,5 +10,6 @@ namespace MyProjectMVC.Models
         [RegularExpression(@"^[a-zA-ZÀ-ÿ\s'-]+$",
             ErrorMessage = "Invalid Format")]
         public string Name { get; set; } = null!;
+
     }
 }

@@ -1,0 +1,51 @@
+﻿@model MyProjectMVC.Models.TestDto
+
+@{
+    ViewData["Title"] = "CreateBackOfficeUsers";
+}
+
+<div class="container w-100 p-5 bg-primary text-white">
+    <h1>Create BackOfficeUser</h1>
+    @*  @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div> 
+    }*@
+    <form asp-action="CreateBackOfficeUsers" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" maxlength="50"
+                   placeholder="BOFU Name"
+                   required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Mobilenumber" class="control-label"></label>
+            <input asp-for="Mobilenumber" class="form-control" maxlength="50"
+                   placeholder="Mobile"
+                   required />
+            <span asp-validation-for="Mobilenumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" maxlength="50"
+                   placeholder="Email"
+                   required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="RoleId" class="control-label"></label>
+            <select asp-for="RoleId"
+                    asp-items="ViewBag.RoleId"
+                    class="form-control"
+                    required>
+                <option value="">-- Choose Role --</option>
+            </select>
+        </div>
+        <div class="d-grid mt-4">
+            <input type="submit" value="Create" class="btn btn-dark btn-lg" />
+        </div>
+    </form>
+</div>
