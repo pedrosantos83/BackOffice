@@ -47,23 +47,29 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
+    "Method": "GetDepartmentbyCompany",
+    "RelativePath": "api/BackOfficeUsers/GetDepartmentbyCompany/{companyId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "companyId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
     "Method": "GetUsersData",
     "RelativePath": "api/BackOfficeUsers/UsersData",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "MyProjectAPI.Models.ViewModel.UserDataViewModel",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.CategoriesController",

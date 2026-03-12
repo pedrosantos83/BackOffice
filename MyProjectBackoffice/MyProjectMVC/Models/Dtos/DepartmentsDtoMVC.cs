@@ -1,6 +1,6 @@
 ﻿namespace MyProjectAPI.Models.Dtos
 {
-    public class DepartmentDto
+    public class DepartmentsDtoMVC
     {
         public Guid Id { get; set; }
 

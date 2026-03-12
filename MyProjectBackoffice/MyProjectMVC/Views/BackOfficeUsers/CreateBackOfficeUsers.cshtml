@@ -1,4 +1,4 @@
-﻿@model MyProjectMVC.Models.TestDto
+﻿@model MyProjectMVC.Models.UserCreateViewModel
 
 @{
     ViewData["Title"] = "CreateBackOfficeUsers";
@@ -35,13 +35,59 @@
                    required />
             <span asp-validation-for="Email" class="text-danger"></span>
         </div>
-        <div class="mb-3">
-            <label asp-for="RoleId" class="control-label"></label>
+
+            @* <div class="mb-3"
+            <label>
+                Select:
+            </label>
+            @Html.DropDownListFor(m => m.RoleId, new SelectList(Model.Roles, "Id", "Nome"),"--Choose Role--")
+            </div> *@
+        <div class="mb-3" >
+            <label asp-for="RoleId" id=" " class="control-label"></label>
             <select asp-for="RoleId"
-                    asp-items="ViewBag.RoleId"
+                    asp-items="@(new SelectList(Model.Roles, "Id", "Name"))"
                     class="form-control"
                     required>
                 <option value="">-- Choose Role --</option>
+            </select>
+        </div>
+        @* <div class="mb-3" id="ddlDepartments">
+            <label asp-for="DepartmentId" id="" class="control-label"></label>
+            <select asp-for="DepartmentId"
+                    asp-items="@(new SelectList(Model.Departments, "Id", "Name"))"
+                    class="form-control"
+                    required>
+                <option value="">-- Choose Department --</option>
+            </select>
+        </div> *@
+        @* <div class="form-group">
+            <label>Department</label>
+            @Html.DropDownListFor(m=>m.DepartmentId, new SelectList(Model.Departments, "Id", "Name"),
+            "Selecione a Categoria", new { @class = "form-control", id = "ddlCategorias" })
+        </div> *@
+        @* <div class="mb-3" id="divCompanys">
+            <label asp-for="CompanyId" class="control-label"></label>
+            <select asp-for="CompanyId" id="ddlCompanys"
+                    asp-items="@(new SelectList(Model.Companys, "Id", "Name"))"
+                    class="form-control"
+                    required>
+                <option value="">-- Choose Company --</option>
+            </select>
+        </div> *@
+        <div class="mb-3">
+            <label>Company</label>
+            <select id="CompanyId" name="CompanyId" class="form-control">
+                <option value="">-- Choose Company --</option>
+                @foreach (var item in Model.Companys)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Department</label>
+            <select id="DepartmentId" name="DepartmentId" class="form-control">
+                <option value="">-- Choose Department --</option>
             </select>
         </div>
         <div class="d-grid mt-4">
@@ -49,3 +95,96 @@
         </div>
     </form>
 </div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        
+    $("#CompanyId").change(function () {
+
+    var companyId = $("#CompanyId").val();
+
+    $("#DepartmentId").empty();
+    $("#DepartmentId").append("<option>-- Choose Department --</option>");
+    console.log("entrei")
+    if (companyId == "") {
+    return;
+    }
+
+    $.ajax({
+    url: "/BackOfficeUsers/GetDepartmentByCompany",
+    type: "GET",
+    dataType:"json",
+    data: { companyId: companyId },
+    success: function (data) {
+
+        // let val = {};
+        console.log("data:",data)
+
+        console.log("data:",data.id)
+        console.log("data:",data.name)
+    
+   
+    $("#DepartmentId").empty();
+    $("#DepartmentId").append("<option>-- Choose Company --</option>");
+  
+
+    $.each(data, function(key, value){
+  
+
+         
+      $('#DepartmentId').append('<option value=  "'+value.id+ '"  >'+value.name+ '--</option>');
+      
+
+    });
+    },
+    error: function () {
+    alert("Error");
+    }
+    });
+    });
+
+    });
+</script>
+
+
+
+
+
+
+
+
+@* <script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#ddlDepartments').change(function () {
+            var depId = $(this).val();
+            var $compDropdown = $('#ddlCompanys');
+            var $compDiv = $('#divCompanys');
+
+            if (depId > 0) {
+                
+                $.ajax({
+                    url: '@Url.Action("GetCompanybyDepartment", "BackOfficeUser")',
+                    type: 'GET',
+                    data: { departmentId: departmentId },
+                    success: function (data) {
+                        $compDropdown.empty(); 
+                        $compDropdown.append('<option value="">Selecione</option>');
+                        $.each(data, function (i, comp) {
+                            $compDropdown.append('<option value="' + comp.id + '">' + comp.name + '</option>');
+                        });
+                        $compDiv.show(); 
+                    }
+                });
+            } else {
+                $compDiv.hide(); 
+            }
+        });
+    });
+</script> *@

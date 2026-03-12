@@ -21,6 +21,7 @@
             public string RoleName { get; set; }
 
             public string DepartmentName { get; set; }
+
             
     }
 }

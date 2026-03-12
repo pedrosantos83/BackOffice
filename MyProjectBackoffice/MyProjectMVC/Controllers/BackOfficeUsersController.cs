@@ -58,24 +58,54 @@ namespace MyProjectMVC.Controllers
             {
                 var json = await response.Content.ReadAsStringAsync();
 
-                var roles = JsonSerializer.Deserialize<List<RoleDtoMVC>>(
+                var data = JsonSerializer.Deserialize<UserDataViewModel>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
 
-                ViewData["RoleId"] = new SelectList(roles, "Id", "Name");
+                //ViewData["RoleId"] = new SelectList(UserDataViewModel, "Id", "Name");
 
                 //ViewBag.Roles = new SelectList(roles, "Id", "Name");
-                return View(new TestDto());
+
+                var model = new UserCreateViewModel
+                {
+                    Roles = data.Roles,
+                    //Departments = data.Departments,
+                    Companys = data.Companys,
+                };
+
+                return View(model);
             }
             return View("Error");
+        }
+       
+        public async Task <IActionResult> GetDepartmentbyCompany(Guid companyId)
+        {
+            try { 
+            var client = _httpClientFactory.CreateClient("API");
+            var response = await client.GetFromJsonAsync<List<DepartmentsDtoMVC>>($"api/BackOfficeUsers/GetDepartmentbyCompany/{companyId}");
+                //var json = await response.Content.ReadAsStringAsync();
+
+                //var company = JsonSerializer.Deserialize<CompanyDtoMVC>(
+                //   json, new JsonSerializerOptions
+                //   {
+                //       PropertyNameCaseInsensitive = true
+                //   });
+                return Json(response);
+        }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+            }
         }
 
         //POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateBackOfficeUsers (CreateBackOfficeUsersDto dto)
+        public async Task<IActionResult> CreateBackOfficeUsers (UserCreateViewModel dto)
         {
            
                 var client = _httpClientFactory.CreateClient("API");
@@ -86,8 +116,8 @@ namespace MyProjectMVC.Controllers
                     Mobilenumber = dto.Mobilenumber,
                     Email = dto.Email,
                     Password = Guid.NewGuid().ToString(format: "N").Substring(0, 12),
-                    RoleName = dto.RoleName,
-                    DepartmentName = dto.DepartmentName,
+                    RoleId = dto.RoleId,
+                    DepartmentId = dto.DepartmentId,
                     IsActive = true
                 };
           
@@ -96,7 +126,11 @@ namespace MyProjectMVC.Controllers
 
             var response = await client.PostAsync("/api/BackOfficeUsers", content);
 
-            return View(response);
+            return RedirectToAction("Success");
+        }
+        public ActionResult Success()
+        {
+            return View();
         }
     }
 }

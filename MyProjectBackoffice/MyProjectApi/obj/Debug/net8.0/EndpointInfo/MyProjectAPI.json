@@ -96,24 +96,30 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserDataViewModel"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserDataViewModel"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserDataViewModel"
-                }
-              }
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/BackOfficeUsers/GetDepartmentbyCompany/{companyId}": {
+      "get": {
+        "tags": [
+          "BackOfficeUsers"
+        ],
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -1076,20 +1082,6 @@
         },
         "additionalProperties": false
       },
-      "CompanyDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "CompanyPagedResponse": {
         "type": "object",
         "properties": {
@@ -1359,25 +1351,6 @@
         },
         "additionalProperties": false
       },
-      "DepartmentsDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "companyId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "Document": {
         "type": "object",
         "properties": {
@@ -1548,20 +1521,6 @@
         },
         "additionalProperties": false
       },
-      "RoleDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "SmtpDto": {
         "type": "object",
         "properties": {
@@ -1654,33 +1613,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Complaint"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "UserDataViewModel": {
-        "type": "object",
-        "properties": {
-          "roles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RoleDto"
-            },
-            "nullable": true
-          },
-          "departments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DepartmentsDto"
-            },
-            "nullable": true
-          },
-          "companys": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CompanyDto"
             },
             "nullable": true
           }
