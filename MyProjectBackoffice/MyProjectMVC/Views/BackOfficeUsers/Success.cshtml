@@ -1,12 +1,13 @@
 ﻿
 
-    <div class="alert-success">
-        <h2>Success</h2>
+<div class="alert-success">
+    <h2>Success</h2>
 
-    </div>
-    <div class="container w-100 p-5 bg-primary text-white">User Created</div>
-    <div class="d-flex justify-content-center gap-4 p-5">
-        <a asp-controller="Categories" asp-action="CreateCategories" class="btn btn-primary btn-lg">Create New Category</a>
-        <a asp-controller="Categories" asp-action="Index" class="btn btn-primary btn-lg">Show Category List</a>
-    </div>
+</div>
+<div class="container w-100 p-5 bg-primary text-white">@TempData["Message"]</div>
+@* <div class="container w-100 p-5 bg-primary text-white">User Created</div> *@
+<div class="d-flex justify-content-center gap-4 p-5">
+    <a asp-controller="BackOfficeUsers" asp-action="CreateBackOfficeUsers" class="btn btn-primary btn-lg">Create New User</a>
+    <a asp-controller="BackOfficeUsers" asp-action="GetUsers" class="btn btn-primary btn-lg">Show Users List</a>
+</div>
 

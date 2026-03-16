@@ -4,20 +4,34 @@
     ViewData["Title"] = "CreateBackOfficeUsers";
 }
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Warning"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
 <div class="container w-100 p-5 bg-primary text-white">
     <h1>Create BackOfficeUser</h1>
-    @*  @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger" role="alert">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div> 
-    }*@
     <form asp-action="CreateBackOfficeUsers" method="post">
         <div class="mb-3">
             <label asp-for="Name" class="control-label"></label>
             <input asp-for="Name" class="form-control" maxlength="50"
-                   placeholder="BOFU Name"
+                   placeholder="Name"
                    required />
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
@@ -35,45 +49,16 @@
                    required />
             <span asp-validation-for="Email" class="text-danger"></span>
         </div>
-
-            @* <div class="mb-3"
-            <label>
-                Select:
-            </label>
-            @Html.DropDownListFor(m => m.RoleId, new SelectList(Model.Roles, "Id", "Nome"),"--Choose Role--")
-            </div> *@
-        <div class="mb-3" >
+        <div class="mb-3">
             <label asp-for="RoleId" id=" " class="control-label"></label>
             <select asp-for="RoleId"
                     asp-items="@(new SelectList(Model.Roles, "Id", "Name"))"
                     class="form-control"
                     required>
                 <option value="">-- Choose Role --</option>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
             </select>
         </div>
-        @* <div class="mb-3" id="ddlDepartments">
-            <label asp-for="DepartmentId" id="" class="control-label"></label>
-            <select asp-for="DepartmentId"
-                    asp-items="@(new SelectList(Model.Departments, "Id", "Name"))"
-                    class="form-control"
-                    required>
-                <option value="">-- Choose Department --</option>
-            </select>
-        </div> *@
-        @* <div class="form-group">
-            <label>Department</label>
-            @Html.DropDownListFor(m=>m.DepartmentId, new SelectList(Model.Departments, "Id", "Name"),
-            "Selecione a Categoria", new { @class = "form-control", id = "ddlCategorias" })
-        </div> *@
-        @* <div class="mb-3" id="divCompanys">
-            <label asp-for="CompanyId" class="control-label"></label>
-            <select asp-for="CompanyId" id="ddlCompanys"
-                    asp-items="@(new SelectList(Model.Companys, "Id", "Name"))"
-                    class="form-control"
-                    required>
-                <option value="">-- Choose Company --</option>
-            </select>
-        </div> *@
         <div class="mb-3">
             <label>Company</label>
             <select id="CompanyId" name="CompanyId" class="form-control">
@@ -104,13 +89,13 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script>
     $(document).ready(function () {
-        
+
     $("#CompanyId").change(function () {
 
     var companyId = $("#CompanyId").val();
 
     $("#DepartmentId").empty();
-    $("#DepartmentId").append("<option>-- Choose Department --</option>");
+    $("#DepartmentId").append("<option>-- Choose Company --</option>");
     console.log("entrei")
     if (companyId == "") {
     return;
@@ -123,23 +108,12 @@
     data: { companyId: companyId },
     success: function (data) {
 
-        // let val = {};
-        console.log("data:",data)
-
-        console.log("data:",data.id)
-        console.log("data:",data.name)
-    
-   
     $("#DepartmentId").empty();
-    $("#DepartmentId").append("<option>-- Choose Company --</option>");
-  
+    $("#DepartmentId").append("<option>-- Choose Department --</option>");
 
-    $.each(data, function(key, value){
-  
+        $.each(data, function(key, value){
 
-         
-      $('#DepartmentId').append('<option value=  "'+value.id+ '"  >'+value.name+ '--</option>');
-      
+      $('#DepartmentId').append('<option value=  "'+value.id+ '"  >'+value.name+ '</option>');
 
     });
     },
@@ -152,39 +126,3 @@
     });
 </script>
 
-
-
-
-
-
-
-
-@* <script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script>
-    $(document).ready(function () {
-        $('#ddlDepartments').change(function () {
-            var depId = $(this).val();
-            var $compDropdown = $('#ddlCompanys');
-            var $compDiv = $('#divCompanys');
-
-            if (depId > 0) {
-                
-                $.ajax({
-                    url: '@Url.Action("GetCompanybyDepartment", "BackOfficeUser")',
-                    type: 'GET',
-                    data: { departmentId: departmentId },
-                    success: function (data) {
-                        $compDropdown.empty(); 
-                        $compDropdown.append('<option value="">Selecione</option>');
-                        $.each(data, function (i, comp) {
-                            $compDropdown.append('<option value="' + comp.id + '">' + comp.name + '</option>');
-                        });
-                        $compDiv.show(); 
-                    }
-                });
-            } else {
-                $compDiv.hide(); 
-            }
-        });
-    });
-</script> *@

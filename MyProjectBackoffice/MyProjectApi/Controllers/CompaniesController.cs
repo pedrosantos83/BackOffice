@@ -22,17 +22,14 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public async Task<ActionResult<PagedResponse<Company>>> Index([FromQuery]int pageNumber =1, [FromQuery] int pageSize = 10)
-        {
+
+
+      public IActionResult Index() { 
+        
             try
             {
-          
-                //Alfabetical Order
-                var query = _context.Companies.OrderBy(i => i.Name);
-
-                var result = await query.ToPagedListAsync(pageNumber, pageSize);
-         
-                return Ok(result);
+                var test = _context.Companies.ToList();
+                return Ok(test);
 
             }
             catch (Exception ex)
@@ -40,7 +37,32 @@ namespace MyProjectAPI.Controllers
                 Console.WriteLine(ex);
                 return BadRequest("Error access database, try again later please...");
             }
+
         }
+
+        //Paginated GetAll()
+        //public async Task<ActionResult<PagedResponse<CompanyDto>>> Index([FromQuery]int pageNumber =1, [FromQuery] int pageSize = 10)
+        //{
+        //    try
+        //    {
+          
+        //        //Alfabetical Order
+        //        var query = _context.Companies.OrderBy(i => i.Name);
+
+        //        var result = await query.ToPagedListAsync( pageNumber, pageSize);
+
+        //        //var result = new 
+         
+        //        return Ok(result);
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine(ex);
+        //        return BadRequest("Error access database, try again later please...");
+        //    }
+        //}
+
         [HttpPost]
         public async Task<ActionResult<CreateCompaniesDto>> CreateCompany([FromBody] CreateCompaniesDto company)
         {

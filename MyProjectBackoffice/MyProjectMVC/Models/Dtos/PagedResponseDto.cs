@@ -1,6 +1,5 @@
 ﻿namespace MyProjectMVC.Models.Dtos
 {
-
     public class PagedResponse<T>
     {
         public List<T> Items { get; set; }

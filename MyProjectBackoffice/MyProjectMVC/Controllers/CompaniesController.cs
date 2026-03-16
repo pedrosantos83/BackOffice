@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.IdentityModel.Tokens;
+using MyProjectAPI.Models.Dtos;
 using MyProjectMVC.Models;
 using MyProjectMVC.Models.Dtos;
 using System.Collections.Generic;
@@ -24,17 +25,18 @@ namespace MyProjectMVC.Controllers
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IActionResult> Index(int pageNumber =1, int pageSize = 10 )
+
+        //GetAll
+        public async Task<IActionResult> Index()
         {
             try
             {
-                
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={pageNumber}&pageSize={pageSize}");
+                var response = await client.GetAsync("/api/Companies");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var companies = JsonSerializer.Deserialize <PagedResponse<CompanyViewModel >>(
+                var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
@@ -49,6 +51,32 @@ namespace MyProjectMVC.Controllers
 
             }
         }
+        //public async Task<IActionResult> Index(int pageNumber =1, int pageSize = 10 )
+        //{
+        //    try
+        //    {
+                
+        //        var client = _httpClientFactory.CreateClient("API");
+
+        //        var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={pageNumber}&pageSize={pageSize}");
+        //        var json = await response.Content.ReadAsStringAsync();
+
+        //        var companies = JsonSerializer.Deserialize<PagedResponse<CompanyViewModel>>(
+        //            json, new JsonSerializerOptions
+        //            {
+        //                PropertyNameCaseInsensitive = true
+        //            });
+
+
+        //        return View(companies);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine(ex);
+        //        return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+
+        //    }
+        //}
         //GET: Complaints/CreateCompanies()
         public IActionResult CreateCompanies(string? ErrorMessage)
         {

@@ -2,8 +2,8 @@
 @using MyProjectMVC.Models.Dtos
 
 
-@* @model List<CompanyViewModel> *@
-@model PagedResponse<CompanyViewModel>
+@model List<CompanyViewModel>
+@* @model PagedResponse<CompanyViewModel> *@
 
 <h2>
     Companies
@@ -15,7 +15,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var company in Model.Items)
+        @foreach (var company in Model)
         {
             <tr>
                 <td>
@@ -28,19 +28,20 @@
         }
     </tbody>
 </table>
+@*
 <div>
-    <span>Página @Model.PageNumber de @Model.TotalPages</span>
+     <span>Página @Model.PageNumber de @Model.TotalPages</span>
 
     @if (Model.HasPreviousPage)
     {
-        <a asp-action="Index" asp-route-page="@(Model.PageNumber - 1)">Anterior</a>
+        <a asp-action="Index" asp-route-PageNumber="@(Model.PageNumber - 1)">Anterior</a>
     }
 
     @if (Model.HasNextPage)
     {
-        <a asp-action="Index" asp-route-page="@(Model.PageNumber + 1)">Próxima</a>
+        <a asp-action="Index" asp-route-PageNumber="@(Model.PageNumber + 1)">Próxima</a>
     }
-</div>
+</div>  *@
 
 <div class="d-flex justify-content-center gap-4">
     <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>

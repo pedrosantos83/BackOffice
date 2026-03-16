@@ -59,3 +59,6 @@ wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
 wwwroot\img\admin-icon.jpg
+wwwroot\img\dashboard.png
+wwwroot\img\home_background.png
+wwwroot\img\logout.png

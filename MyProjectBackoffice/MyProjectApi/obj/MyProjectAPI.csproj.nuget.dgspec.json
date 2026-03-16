@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj": {}
+    "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectApi\\MyProjectAPI.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj": {
+    "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectApi\\MyProjectAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
+        "projectUniqueName": "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectApi\\MyProjectAPI.csproj",
         "projectName": "MyProjectAPI",
-        "projectPath": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\MyProjectAPI.csproj",
+        "projectPath": "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectApi\\MyProjectAPI.csproj",
         "packagesPath": "C:\\Users\\psantos\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectApi\\obj\\",
+        "outputPath": "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

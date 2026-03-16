@@ -62,9 +62,7 @@ namespace MyProjectAPI.Controllers
                         CompanyId = comp
                     };
 
-                   
-
-
+    
                     _context.Departments.Add(detest);
 
                 }

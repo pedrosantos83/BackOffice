@@ -1,4 +1,6 @@
-﻿namespace MyProjectMVC.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MyProjectMVC.Models
 {
     public class BackOfficeUsersViewModel
     {
@@ -7,7 +9,7 @@
         public string Name { get; set; } = null!;
 
         public string Mobilenumber { get; set; } = null!;
-
+        
         public string Email { get; set; } = null!;
 
         public Guid RoleId { get; set; }

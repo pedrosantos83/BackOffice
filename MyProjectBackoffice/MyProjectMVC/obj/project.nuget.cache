@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "61TF1aH82E8=",
+  "dgSpecHash": "S7JHOgjJPO4=",
   "success": true,
-  "projectFilePath": "D:\\Projects\\ComplaintPS\\MyProjectBackoffice\\MyProjectMVC\\MyProjectMVC.csproj",
+  "projectFilePath": "D:\\Projects\\ComplaintPS\\MyProjectBackOffice\\MyProjectMVC\\MyProjectMVC.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\psantos\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\psantos\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

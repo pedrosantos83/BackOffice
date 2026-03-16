@@ -59,7 +59,7 @@ namespace MyProjectAPI.Controllers
                     message = "An error has occurred."
                 });
             }
-
+            //if Exists
             var exists = await _context.Smtps.AnyAsync(s =>
 
               s.IsActive == true &&

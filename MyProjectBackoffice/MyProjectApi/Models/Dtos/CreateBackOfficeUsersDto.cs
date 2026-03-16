@@ -14,11 +14,12 @@
 
         public Guid DepartmentId { get; set; }
 
+        public Guid? CompanyId { get; set; }
+
         public string Password { get; set; } = null!;
 
         public bool? IsActive { get; set; }
 
-        //public string Role { get; set; }
 
     }
 }
