@@ -51,7 +51,7 @@ namespace MyProjectMVC.Controllers
             return RedirectToAction("CreateBackOfficeUsers");
         }
 
-        //GET 
+        //GET: BackOfficeUsers/Create
         public async Task<IActionResult> CreateBackOfficeUsers()
         {
             try
@@ -85,6 +85,7 @@ namespace MyProjectMVC.Controllers
             return RedirectToAction("CreateBackOfficeUsers");
         }
 
+        //GET: BackOfficeUsers/GetDepartmentByCompany
         public async Task<IActionResult> GetDepartmentbyCompany(Guid companyId)
         {
             try
@@ -101,7 +102,7 @@ namespace MyProjectMVC.Controllers
             return RedirectToAction("CreateBackOfficeUsers");
         }
 
-        //POST
+        //POST: BackOfficeUsers/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateBackOfficeUsers(UserCreateViewModel dto)
@@ -152,6 +153,78 @@ namespace MyProjectMVC.Controllers
         {
             return View();
         }
+        //GET: BackOfficeUsers/{Id}
+        public async Task<IActionResult> EditBackOfficeUser(Guid id)
+        {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
+
+                var response = await client.GetAsync($"/api/BackOfficeUsers/{id}");
+                var json = await response.Content.ReadAsStringAsync();
+
+                var backofficeuser = JsonSerializer.Deserialize<EditBackOfficeUserDto>(
+                    json, new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+                //TempData["Error"] = ErrorMessage;
+
+                return View(backofficeuser);
+
+            }
+            catch (Exception ex)
+            {
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+            }
+
+        }
+
+        //POST: BackOfficeUsers/{Id}
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> EditBackOfficeUser(EditBackOfficeUserDto dto)
+        {
+            try
+            {
+                var client = _httpClientFactory.CreateClient("API");
+
+                var bofu = new EditBackOfficeUserDto
+                {
+                    Id = dto.Id,
+                    Name = dto.Name.Trim()
+                };
+                var nameValidation = bofu.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+
+                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
+                }
+
+
+                var json = JsonSerializer.Serialize(bofu);
+                var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await client.PutAsync($"/api/BackOfficeUsers/{dto.Id}", content);
+                if (!response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Same Name, please put a new one..." });
+
+                }
+                {
+                    return View("Success");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+
+            }
+        }
+
+
     }
 }
 

@@ -47,6 +47,63 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
+    "Method": "GetBackOfficeUserId",
+    "RelativePath": "api/BackOfficeUsers/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectAPI.Models.Dtos.EditBackOfficeUserDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
+    "Method": "EditBackOfficeUser",
+    "RelativePath": "api/BackOfficeUsers/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "backofficeUser",
+        "Type": "MyProjectAPI.Models.ViewModel.BackOfficeUsersViewModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MyProjectAPI.Models.ViewModel.BackOfficeUsersViewModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
     "Method": "GetDepartmentbyCompany",
     "RelativePath": "api/BackOfficeUsers/GetDepartmentbyCompany/{companyId}",
     "HttpMethod": "GET",

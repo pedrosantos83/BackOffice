@@ -37,7 +37,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return StatusCode(500, "Internal server error");
 
             }
         }
@@ -75,7 +75,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return StatusCode(500, "Internal server error");
 
             }
         }
@@ -100,7 +100,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return StatusCode(500, "Internal server error");
 
             }
         }
@@ -126,7 +126,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return StatusCode(500, "Internal server error");
 
             }
         }

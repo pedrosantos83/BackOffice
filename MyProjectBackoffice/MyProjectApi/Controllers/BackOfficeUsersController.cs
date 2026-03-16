@@ -5,6 +5,7 @@ using MyProjectAPI.Models.ViewModel;
 using MyProjectAPI.Models;
 using System.Formats.Asn1;
 using MyProjectAPI.Models.Dtos;
+using Microsoft.Identity.Client;
 
 
 namespace MyProjectAPI.Controllers
@@ -25,7 +26,7 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
-                var data =  _context.BackofficeUsers
+                var data = _context.BackofficeUsers
                     .Include(c => c.Role)
                     .Include(c => c.Department)
                         .ThenInclude(cc => cc.Company)
@@ -48,7 +49,7 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                return StatusCode(500, "Internal server error");
 
             }
         }
@@ -69,21 +70,29 @@ namespace MyProjectAPI.Controllers
         [HttpGet("GetDepartmentbyCompany/{companyId}")]
         public async Task<IActionResult> GetDepartmentbyCompany(Guid companyId)
         {
-            var companies = await _context.Departments
-            .Where(cc => cc.CompanyId == companyId)
-            .Select(cc => new DepartmentsDto
+            try
             {
-                Id = cc.Id,
-                Name = cc.Name,
-                CompanyId = cc.CompanyId
 
-            })
-            .OrderBy(c => c.Name)
-            .ToListAsync();
 
-            return Ok(companies);
+                var companies = await _context.Departments
+                .Where(cc => cc.CompanyId == companyId)
+                .Select(cc => new DepartmentsDto
+                {
+                    Id = cc.Id,
+                    Name = cc.Name,
+                    CompanyId = cc.CompanyId
+
+                })
+                .OrderBy(c => c.Name)
+                .ToListAsync();
+
+                return Ok(companies);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error");
+            }
         }
-
         [HttpPost]
         public async Task<ActionResult<CreateBackOfficeUsersDto>> CreateBackOfficeUsers([FromBody] CreateBackOfficeUsersDto backUser)
         {
@@ -107,14 +116,14 @@ namespace MyProjectAPI.Controllers
 
                 if (role == null)
                     return BadRequest("Invalid Role");
-                    
-                    
-                 if(role.Name == "Admin"|| role.Name == "Analist")
+
+
+                if (role.Name == "Admin" || role.Name == "Analist")
                 {
                     var departmentInternal = await _context.Departments.FirstAsync(d => d.Name == "Internal");
-                        
+
                     backUser.DepartmentId = departmentInternal.Id;
-                  
+
                 }
 
                 var backofUser = new BackofficeUser
@@ -138,11 +147,63 @@ namespace MyProjectAPI.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return BadRequest("Error saving in database, try again later please...");
+                return StatusCode(500, "Internal server error");
             }
 
         }
-    }
 
+        [HttpGet("{id}")]
+        public async Task<ActionResult<EditBackOfficeUserDto>> GetBackOfficeUserId(Guid id)
+        {
+            try
+            {
+                var backOfficeUserId = await _context.BackofficeUsers.FindAsync(id);
+                if (backOfficeUserId == null)
+                {
+                    return NotFound();
+                }
+                return Ok(backOfficeUserId);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return StatusCode(500, "Internal server error");
+            }
+        }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<BackOfficeUsersViewModel>> EditBackOfficeUser(Guid id, [FromBody] BackOfficeUsersViewModel backofficeUser)
+        {
+            try
+            {
+                var exists = await _context.BackofficeUsers.AnyAsync(b => b.Name.ToLower() == backofficeUser.Name.ToLower());
+
+                if (exists)
+                    return BadRequest("Existed category");
+
+                var backofUser = await _context.BackofficeUsers.FindAsync(id);
+                {
+                    //backofUser.Id = backofficeUser.Id;
+                    backofUser.Name = backofficeUser.Name;
+                    backofUser.Mobilenumber = backofficeUser.Mobilenumber;
+                    backofUser.Email = backofficeUser.Email;
+                    //backofUser.RoleId = backofficeUser.RoleId,
+                    //backofUser.DepartmentId = backofficeUser.DepartmentId,
+                    //backofUser.Password = backofficeUser.Password,
+                    //backofUser.IsActive = backofficeUser.IsActive
+
+                };
+                _context.BackofficeUsers.Add(backofUser);
+
+                await _context.SaveChangesAsync();
+
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return StatusCode(500, "Internal server error");
+            }
+        }
+    }
 }
 
