@@ -69,7 +69,7 @@ namespace MyProjectMVC.Controllers
 
                 }
                 TempData["Error"] = ErrorMessage;
-                return View(new CreateCategoriesDto());
+                return View("Categories", new CreateCategoriesDto());
             }
             catch (Exception ex)
             {
@@ -113,6 +113,7 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PostAsync("/api/Categories", content);
                 if (response.IsSuccessStatusCode)
                 {
+                    TempData["Message"] = "Category Created";
                     return View("Success");
                 }
                 if (!response.IsSuccessStatusCode)
@@ -143,13 +144,14 @@ namespace MyProjectMVC.Controllers
                 var response = await client.GetAsync($"/api/Categories/{id}");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var cat = JsonSerializer.Deserialize<CategoryDto>(
+                var cat = JsonSerializer.Deserialize<CreateCategoriesDto>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
+                TempData["Edit"] = true;
                 TempData["Error"] = ErrorMessage;
-                return View(cat);
+                return View("Categories", cat);
             }
             catch (Exception ex)
             {
@@ -174,11 +176,9 @@ namespace MyProjectMVC.Controllers
                 var nameValidation = cat.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
-
+                    TempData["Edit"] = true;
                     return RedirectToAction("EditCategories", "Categories", new { ErrorMessage = "Invalid Format on name input" });
                 }
-
-
 
                 var json = JsonSerializer.Serialize(cat);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -186,10 +186,12 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PutAsync($"/api/Categories/{dto.Id}", content);
                 if (!response.IsSuccessStatusCode)
                 {
+                    TempData["Edit"] = true;
                     return RedirectToAction("EditCategories", "Categories", new { ErrorMessage = "Same Name, please put a new one..." });
 
                 }
                 {
+                    TempData["Message"] = "Category Edited";
                     return View("Success");
                 }
             }

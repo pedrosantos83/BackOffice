@@ -69,7 +69,7 @@ namespace MyProjectMVC.Controllers
                     ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
                 }
                 TempData["Error"] = ErrorMessage;
-                return View(new CreateDepartmentsDto());
+                return View("Departments",new CreateDepartmentsDto());
             }
             catch 
             {
@@ -91,7 +91,7 @@ namespace MyProjectMVC.Controllers
                 {
                     Id = Guid.NewGuid(),
                     Name = dto.Name.Trim(),
-                    CompaniesId = dto.CompanyId
+                    CompaniesId = dto.CompaniesId
                 };
                 if (dep.CompaniesId == null)
                 {
@@ -112,6 +112,8 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PostAsync("/api/Departments", content);
                 if (response.IsSuccessStatusCode)
                 {
+                    TempData["Message"] = "Department Created";
+
                     return View("Success");
                 }
                 if (!response.IsSuccessStatusCode)
@@ -142,14 +144,16 @@ namespace MyProjectMVC.Controllers
                 var response = await client.GetAsync($"/api/Departments/{id}");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var department = JsonSerializer.Deserialize<DepartmentDto>(
+                var department = JsonSerializer.Deserialize<CreateDepartmentsDto>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
+
+                TempData["Edit"] = true;
                 TempData["Error"] = ErrorMessage;
 
-                return View(department);
+                return View("Departments", department);
             }
             catch (Exception ex)
             {
@@ -174,7 +178,7 @@ namespace MyProjectMVC.Controllers
                 var nameValidation = dep.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
-
+                    TempData["Edit"] = true;
                     return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
                 }
 
@@ -185,10 +189,13 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PutAsync($"/api/Departments/{dto.Id}", content);
                 if (!response.IsSuccessStatusCode)
                 {
+                    TempData["Edit"] = true;
                     return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Same Name, please put a new one..." });
 
                 }
                 {
+                    TempData["Message"] = "Department Edited";
+
                     return View("Success");
                 }
             }

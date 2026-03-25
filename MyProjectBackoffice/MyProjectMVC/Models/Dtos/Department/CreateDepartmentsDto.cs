@@ -11,6 +11,6 @@ namespace MyProjectMVC.Models.Dtos.Department
         [RegularExpression(@"^[a-zA-ZÀ-ÿ\s'-]+$",
              ErrorMessage = "Invalid Format")]
         public string Name { get; set; } = null!;
-        public List<Guid>? CompanyId { get; set; }
+        public List<Guid>? CompaniesId { get; set; }
     }
 }

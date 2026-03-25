@@ -1,0 +1,57 @@
+﻿@using MyProjectMVC.Models.Dtos.Department
+@model CreateDepartmentsDto
+
+@* @{
+    ViewData["Title"] = "CreateDepartments";
+} *@
+<div class="container w-100 p-5 bg-primary text-white">
+    @if (TempData["Edit"] == null)
+    {
+        <h1>Create Department</h1>
+    }
+    else
+    {
+        <h1>Edit Department</h1>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Edit"] == null)
+    {
+        <form asp-action="CreateDepartments" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" maxlength="50"
+                       placeholder="Department Name"
+                       required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label>Add Companies</label>
+                @Html.ListBoxFor(m => m.CompaniesId, (MultiSelectList)ViewBag.Companies, new { @class = "form-control" })
+            </div>
+            <div class="d-grid mt-4">
+                <input type="submit" value="Create" class="btn btn-dark btn-lg" />
+            </div>
+        </form>
+    }
+    else
+    {
+        <form asp-action="EditDepartments" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" maxlength="50"
+                       placeholder="Department Name"
+                       required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="d-grid mt-4">
+                <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
+            </div>
+        </form>
+    }
+</div>

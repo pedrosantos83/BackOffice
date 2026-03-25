@@ -1,15 +1,14 @@
-﻿@using MyProjectMVC.Views.Companies
-
-
-@model List<CategoryViewModel>
+﻿@model List<CategoryViewModel>
 
 <h2>
     Categories
 </h2>
-<table class="table">
+<table class="table" border="1" style="width: 100%;">
     <thead>
         <tr>
-            <th>Name</th>
+            <th style="text-align: center;">Name</th>
+            <th style ="text-align: center;">Company</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -18,11 +17,11 @@
             @foreach (var company in category.CompanyName)
             {
                 <tr>
-                    <td>
-                        <b> @category.Name</b>
+                    <td style="text-align: center;">
+                        @category.Name
                     </td>
-                    <td>@company</td>
-                    <td>@Html.ActionLink("Edit", "EditCategories", new { id = category.Id }, new { @class = "btn btn-primary" })</td>
+                    <td style="text-align: center;">@company</td>
+                    <td style="text-align: center;">@Html.ActionLink("Edit", "EditCategories", new { id = category.Id }, new { @class = "btn btn-primary" })</td>
                 </tr>
             }
         }

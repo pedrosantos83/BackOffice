@@ -418,7 +418,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Department",
+        "Type": "MyProjectAPI.Models.Dtos.Department.DepartmentsDto",
         "MediaTypes": [
           "text/plain",
           "application/json",

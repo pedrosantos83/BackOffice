@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos.Category;
+using System.Runtime.CompilerServices;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 
@@ -19,14 +20,39 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public IActionResult Index()
+        //public IActionResult Index()
+        //{
+        //    try
+        //    {
+        //        var data = _context.Categories
+        //            .Include(c => c.CompanyCategories)
+        //                .ThenInclude(cc => cc.Company)
+        //            .ToList();
+
+        //        var viewModel = data.Select(c => new GetCategories { 
+        //            Id=c.Id,
+        //            Name = c.Name,
+        //            CompanyName = c.CompanyCategories
+        //            .Select(c=>c.Company.Name).ToList()
+        //            }).ToList();
+
+        //        return Ok(viewModel);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine(ex);
+        //        return StatusCode(500, "Internal server error");
+
+        //    }
+        //}
+        public async Task <ActionResult<PagedResult<GetCategories>>> Index([FromQuery] PaginationParams parameters)
         {
             try
             {
-                var data = _context.Categories
+                var data = await _context.Categories.OrderBy(i => i.Name)
                     .Include(c => c.CompanyCategories)
                         .ThenInclude(cc => cc.Company)
-                    .ToList();
+                    .ToListAsync();
 
                 var viewModel = data.Select(c => new GetCategories { 
                     Id=c.Id,

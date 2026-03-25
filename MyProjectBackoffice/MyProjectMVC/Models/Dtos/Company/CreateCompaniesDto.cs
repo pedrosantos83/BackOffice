@@ -13,7 +13,7 @@ namespace MyProjectMVC.Models.Dtos.Company
             ErrorMessage = "Invalid Format")]
         public string Name { get; set; } = string.Empty;
 
-        public Guid? CategoryId { get; set; }
+        //public Guid? CategoryId { get; set; }
 
     }
 }

@@ -1,0 +1,47 @@
+﻿@{
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<div class="alert-success">
+    <h2>Success</h2>
+
+</div>
+<div class="container w-100 p-5 bg-primary text-white">
+     @TempData["Message"]</div>
+@if (controllerName == "Companies")
+{
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-controller="Companies" asp-action="CreateCompanies" class="btn btn-primary btn-lg">Create New Company</a>
+        <a asp-controller="Companies" asp-action="Index" class="btn btn-primary btn-lg">Show Company List</a>
+    </div>
+}
+else if (controllerName == "BackOfficeUsers")
+{
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-controller="BackOfficeUsers" asp-action="CreateBackOfficeUsers" class="btn btn-primary btn-lg">Create New User</a>
+        <a asp-controller="BackOfficeUsers" asp-action="GetUsers" class="btn btn-primary btn-lg">Show Users List</a>
+    </div>
+}
+else if (controllerName == "Departments")
+{
+
+
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-controller="Departments" asp-action="CreateDepartments" class="btn btn-primary btn-lg">Create New Department</a>
+        <a asp-controller="Departments" asp-action="Index" class="btn btn-primary btn-lg">Show Department List</a>
+    </div>
+}
+else if (controllerName == "Categories")
+{
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-controller="Categories" asp-action="CreateCategories" class="btn btn-primary btn-lg">Create New Category</a>
+        <a asp-controller="Categories" asp-action="Index" class="btn btn-primary btn-lg">Show Category List</a>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-center gap-4 p-5">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Home</a>
+
+    </div>
+}

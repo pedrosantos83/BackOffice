@@ -12,6 +12,7 @@
             <td>RoleName</td>
             <td>DepartmentName</td>
             <td>CompanyName</td>
+            <td></td>
         </tr>
 
     </thead>
@@ -19,27 +20,27 @@
         @foreach (var backofficeUser in Model)
         {
             <tr>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.Name
                 </td>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.Mobilenumber
                 </td>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.Email
                 </td>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.RoleName
                 </td>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.DepartmentName
                 </td>
-                <td>
+                <td style="text-align: center;">
                     @backofficeUser.CompanyName
                 </td>
                 @* <td>@Html.ActionLink("Detail", "GetCompanyDetails", new { id = company.Id }, new { @class = "btn btn-primary" })</td>*@
 
-                <td>@Html.ActionLink("Edit", "EditBackOfficeUsers", new { id = backofficeUser.Id }, new { @class = "btn btn-primary" })</td> 
+                <td style="text-align: center;">@Html.ActionLink("Edit", "EditBackOfficeUsers", new { id = backofficeUser.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
     </tbody>

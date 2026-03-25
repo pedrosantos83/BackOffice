@@ -1,4 +1,4 @@
-﻿@using MyProjectMVC.Views.Companies
+﻿
 @using MyProjectMVC.Models.Dtos.Company
 
 
@@ -10,19 +10,21 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Name</th>
+            <th style="text-align: center;">Name</th>
+            <th></th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
         @foreach (var company in Model.Items)
         {
             <tr>
-                <td>
+                <td style="text-align: center;">
                     @company.CompanyName
                 </td>
-                <td>@Html.ActionLink("Detail", "GetCompanyDetails", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
+                <td style="text-align: center;">@Html.ActionLink("Detail", "GetCompanyDetails", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
 
-                <td>@Html.ActionLink("Edit", "EditCompanies", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
+                <td style="text-align: center;">@Html.ActionLink("Edit", "EditCompanies", new { id = company.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
     </tbody>

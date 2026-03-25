@@ -1,11 +1,16 @@
 ﻿@using MyProjectMVC.Models.Dtos.Category
 @model CreateCategoriesDto
 
-@{
-    ViewData["Title"] = "CreateCategories";
-}
 <div class="container w-100 p-5 bg-primary text-white">
-    <h1>Create Category</h1>
+    @if (TempData["Edit"] == null)
+{ 
+        <h1>Create Category</h1>
+    }
+    else
+    {
+        <h1>Edit Category</h1>
+    }
+
     @if (TempData["Error"] != null)
     {
         <div class="alert alert-danger" role="alert">
@@ -13,6 +18,8 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
+    @if (TempData["Edit"] == null)
+    {
     <form asp-action="CreateCategories" method="post">
         <div class="mb-3">
             <label asp-for="Name" class="control-label"></label>
@@ -28,5 +35,23 @@
         <div class="d-grid mt-4">
             <input type="submit" value="Create" class="btn btn-dark btn-lg"/>
         </div>
-    </form>
+        </form>
+    }
+    else
+    {
+        <form asp-action="EditCategories" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" maxlength="50"
+                       placeholder="Category Name"
+                       required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+
+            </div>
+            <div class="d-grid mt-4">
+                <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
+            </div>
+        </form>
+    }
+
 </div>

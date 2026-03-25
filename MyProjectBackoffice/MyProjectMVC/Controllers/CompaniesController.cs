@@ -47,8 +47,9 @@ namespace MyProjectMVC.Controllers
         //GET: Complaints/CreateCompanies()
         public IActionResult CreateCompanies(string? ErrorMessage)
         {
+
             TempData["Error"] = ErrorMessage;
-            return View(new CreateCompaniesDto());
+            return View("Companies",new CreateCompaniesDto());
         }
         //POST: Companies/Create  
         [HttpPost]
@@ -77,6 +78,7 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PostAsync("/api/Companies", content);
                 if (response.IsSuccessStatusCode)
                 {
+                    //TempData["ViewSuccess"] = "Companies";
                     TempData["Message"] = "Company Created";
                     return View("Success");
                 }
@@ -109,13 +111,14 @@ namespace MyProjectMVC.Controllers
                 var response = await client.GetAsync($"/api/Companies/{id}");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var company = JsonSerializer.Deserialize<CompaniesDto>(
+                var company = JsonSerializer.Deserialize<CreateCompaniesDto>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
+                TempData["Edit"] = true;
                 TempData["Error"] = ErrorMessage;
-                return View(company);
+                return View("Companies", company);
             }
             catch (Exception ex)
             {
@@ -142,8 +145,8 @@ namespace MyProjectMVC.Controllers
                 var nameValidation = comp.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
-
-                    return RedirectToAction("CreateCategories", "Categories", new { ErrorMessage = "Invalid Format on name input" });
+                    TempData["Edit"] = true;
+                    return RedirectToAction("EditCompanies", "Companies", new { ErrorMessage = "Invalid Format on name input" });
                 }
 
 
@@ -153,10 +156,12 @@ namespace MyProjectMVC.Controllers
                 var response = await client.PutAsync($"/api/Companies/{dto.Id}", content);
                 if (!response.IsSuccessStatusCode)
                 {
+                    TempData["Edit"] = true;
                     return RedirectToAction("EditCompanies", "Companies", new { ErrorMessage = "Same Name, please put a new one..." });
 
                 }
                 {
+                    //TempData["ViewSuccess"] = "Companies";
                     TempData["Message"] = "Company Edited";
                     return View("Success");
                 }

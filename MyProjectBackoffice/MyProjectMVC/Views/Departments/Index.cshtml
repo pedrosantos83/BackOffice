@@ -9,21 +9,24 @@
 <table class="table">
     <thead>
         <tr>
-            <th>Name</th>
+            <th style="text-align: center;">Name</th>
+            <th style="text-align: center;">Company</th>
+            <th></th>
+            
         </tr>
     </thead>
     <tbody>
         @foreach (var departments in Model)
         {
             <tr>
-                <td>
+                <td style="text-align: center;">
                     @departments.Name
                 </td>
 
-                <td>
+                <td style="text-align: center;">
                     @departments.CompanyName
                 </td>
-                <td>@Html.ActionLink("Edit", "EditDepartments", new { id = departments.Id }, new { @class = "btn btn-primary" })</td>
+                <td style="text-align: center;">@Html.ActionLink("Edit", "EditDepartments", new { id = departments.Id }, new { @class = "btn btn-primary" })</td>
             </tr>
         }
     </tbody>

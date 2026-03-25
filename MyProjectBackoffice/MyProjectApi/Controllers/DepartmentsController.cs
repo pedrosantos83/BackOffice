@@ -83,7 +83,7 @@ namespace MyProjectAPI.Controllers
             return await _context.Companies.ToListAsync();
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult<Department>> GetDepartmentId(Guid id)
+        public async Task<ActionResult<DepartmentsDto>> GetDepartmentId(Guid id)
         {
             try
             {
