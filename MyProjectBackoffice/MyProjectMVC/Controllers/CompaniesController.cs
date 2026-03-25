@@ -1,17 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.IdentityModel.Tokens;
-using MyProjectAPI.Models.Dtos;
 using MyProjectMVC.Models;
-using MyProjectMVC.Models.Dtos;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Net.Http;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.Intrinsics.Arm;
+using MyProjectMVC.Models.Dtos.Company;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace MyProjectMVC.Controllers
 {
@@ -26,21 +17,23 @@ namespace MyProjectMVC.Controllers
             _httpClientFactory = httpClientFactory;
         }
 
-        //GetAll
-        public async Task<IActionResult> Index()
+
+        public async Task<IActionResult> Index(int page = 1)
         {
             try
             {
+
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync("/api/Companies");
+                var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={page}&pageSize=10");
                 var json = await response.Content.ReadAsStringAsync();
 
-                var companies = JsonSerializer.Deserialize<List<CompanyViewModel>>(
+                var companies = JsonSerializer.Deserialize<PagedResult<CompanyDtoMVC>>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
+
 
                 return View(companies);
             }
@@ -51,32 +44,6 @@ namespace MyProjectMVC.Controllers
 
             }
         }
-        //public async Task<IActionResult> Index(int pageNumber =1, int pageSize = 10 )
-        //{
-        //    try
-        //    {
-                
-        //        var client = _httpClientFactory.CreateClient("API");
-
-        //        var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={pageNumber}&pageSize={pageSize}");
-        //        var json = await response.Content.ReadAsStringAsync();
-
-        //        var companies = JsonSerializer.Deserialize<PagedResponse<CompanyViewModel>>(
-        //            json, new JsonSerializerOptions
-        //            {
-        //                PropertyNameCaseInsensitive = true
-        //            });
-
-
-        //        return View(companies);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine(ex);
-        //        return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
-
-        //    }
-        //}
         //GET: Complaints/CreateCompanies()
         public IActionResult CreateCompanies(string? ErrorMessage)
         {

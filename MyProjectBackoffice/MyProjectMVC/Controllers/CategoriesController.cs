@@ -1,10 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MyProjectMVC.Models;
-using MyProjectMVC.Models.Dtos;
-using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Net.Http;
+using MyProjectMVC.Models.Dtos.Category;
+using MyProjectMVC.Models.Dtos.Company;
 using System.Text;
 using System.Text.Json;
 
@@ -70,7 +68,7 @@ namespace MyProjectMVC.Controllers
                     ViewBag.Companies = new MultiSelectList(companies, "Id", "Name");
 
                 }
-                    TempData["Error"] = ErrorMessage ;
+                TempData["Error"] = ErrorMessage;
                 return View(new CreateCategoriesDto());
             }
             catch (Exception ex)
@@ -89,7 +87,7 @@ namespace MyProjectMVC.Controllers
             try
             {
                 var client = _httpClientFactory.CreateClient("API");
-               
+
                 var dep = new CategoryDto
                 {
                     Id = Guid.NewGuid(),
@@ -136,7 +134,7 @@ namespace MyProjectMVC.Controllers
             return View();
         }
         //GET: Complaints/EditCategories{id}
-        public async Task<IActionResult> EditCategories(Guid id,string? ErrorMessage)
+        public async Task<IActionResult> EditCategories(Guid id, string? ErrorMessage)
         {
             try
             {
@@ -176,8 +174,8 @@ namespace MyProjectMVC.Controllers
                 var nameValidation = cat.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
-                   
-                    return RedirectToAction("EditCategories", "Categories",new { ErrorMessage = "Invalid Format on name input" });
+
+                    return RedirectToAction("EditCategories", "Categories", new { ErrorMessage = "Invalid Format on name input" });
                 }
 
 

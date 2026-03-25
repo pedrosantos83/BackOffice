@@ -1,14 +1,10 @@
-﻿using Azure;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using MyProjectAPI.Models.Dtos;
+﻿using Microsoft.AspNetCore.Mvc;
 using MyProjectMVC.Models;
-using MyProjectMVC.Models.Dtos;
+using MyProjectMVC.Models.Dtos.BackOfficeUser;
+using MyProjectMVC.Models.Dtos.Department;
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 
 
@@ -41,7 +37,7 @@ namespace MyProjectMVC.Controllers
 
                     return View(backOfficeUsers);
                 }
-                TempData["Error"] = "An error has occurred";
+                //TempData["Error"] = "An error has occurred";
             }
             catch
             {
@@ -51,7 +47,7 @@ namespace MyProjectMVC.Controllers
             return RedirectToAction("CreateBackOfficeUsers");
         }
 
-        //GET: BackOfficeUsers/Create
+        //GET: BackOfficeUsers/CreateBackOfficeUsers
         public async Task<IActionResult> CreateBackOfficeUsers()
         {
             try
@@ -121,6 +117,25 @@ namespace MyProjectMVC.Controllers
                     DepartmentId = dto.DepartmentId,
                     IsActive = true
                 };
+                var nameValidation = bofu.Name;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
+                {
+                    TempData["Error"] = "Invalid Format on name input";
+                    return RedirectToAction("CreateBackOfficeUsers", "BackOfficeUsers");
+                }
+                var numberValidation = dto.Mobilenumber;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(numberValidation, @"^[0-9]{9,14}$"))
+                {
+                    TempData["Error"] = "Invalid Format on mobile number input";
+                    return RedirectToAction("CreateBackOfficeUsers", "BackOfficeUsers");
+                }
+
+                var passwordValidation = bofu.Password;
+                if (passwordValidation.Length < 12)
+                {
+                    TempData["Error"] = "Invalid Password Format ";
+                    return RedirectToAction("CreatetBackOfficeUsers", "BackOfficeUsers");
+                }
 
                 var json = JsonSerializer.Serialize(bofu);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -139,22 +154,22 @@ namespace MyProjectMVC.Controllers
                 {
                     TempData["Warning"] = "Missing or invalid fields.";
                 }
-                TempData["Error"] = "An error has occurred";
+
             }
 
             catch (Exception ex)
             {
                 TempData["Error"] = "An error has occurred";
             }
-
-            return RedirectToAction("CreateBackOfficeUsers", new { ErrorMessage = "Error saving in database, try again later please..." });
+            TempData["Error"] = "Error saving in database, try again later please...";
+            return RedirectToAction("CreateBackOfficeUsers");
         }
         public ActionResult Success()
         {
             return View();
         }
         //GET: BackOfficeUsers/{Id}
-        public async Task<IActionResult> EditBackOfficeUser(Guid id)
+        public async Task<IActionResult> EditBackOfficeUsers(Guid id)
         {
             try
             {
@@ -162,6 +177,7 @@ namespace MyProjectMVC.Controllers
 
                 var response = await client.GetAsync($"/api/BackOfficeUsers/{id}");
                 var json = await response.Content.ReadAsStringAsync();
+
 
                 var backofficeuser = JsonSerializer.Deserialize<EditBackOfficeUserDto>(
                     json, new JsonSerializerOptions
@@ -175,55 +191,81 @@ namespace MyProjectMVC.Controllers
             }
             catch (Exception ex)
             {
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
+                TempData["Error"] = "Error saving in database, try again later please...";
+                return RedirectToAction("EditBackOfficeUsers");
             }
-
         }
 
         //POST: BackOfficeUsers/{Id}
         [HttpPost]
         [ValidateAntiForgeryToken]
 
-        public async Task<IActionResult> EditBackOfficeUser(EditBackOfficeUserDto dto)
+        public async Task<IActionResult> EditBackOfficeUsers(UserCreateViewModel dto)
         {
             try
+
             {
                 var client = _httpClientFactory.CreateClient("API");
 
-                var bofu = new EditBackOfficeUserDto
+                var bofu = new CreateBackOfficeUsersDto
                 {
                     Id = dto.Id,
-                    Name = dto.Name.Trim()
+                    Name = dto.Name.Trim(),
+                    Mobilenumber = dto.Mobilenumber.Trim(),
+                    Email = dto.Email.Trim(),
+                    Password = dto.Password,
+                    IsActive = dto.IsActive,
+                    RoleId = dto.RoleId,
+                    //RoleName=dto.RoleName,
+                    DepartmentId = dto.DepartmentId,
+
                 };
                 var nameValidation = bofu.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
-
-                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Invalid Format on name input" });
+                    TempData["Error"] = "Invalid Format on name input";
+                    return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
                 }
-
+                var numberValidation = bofu.Mobilenumber;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(numberValidation, @"^[0-9]{9,14}$"))
+                {
+                    TempData["Error"] = "Invalid Format on mobile number input";
+                    return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
+                }
+                var passwordValidation = bofu.Password;
+                if (passwordValidation.Length < 12)
+                {
+                    TempData["Error"] = "Invalid Password Format ";
+                    return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
+                }
 
                 var json = JsonSerializer.Serialize(bofu);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                 var response = await client.PutAsync($"/api/BackOfficeUsers/{dto.Id}", content);
-                if (!response.IsSuccessStatusCode)
+                if (response.IsSuccessStatusCode)
                 {
-                    return RedirectToAction("EditDepartments", "Departments", new { ErrorMessage = "Same Name, please put a new one..." });
-
+                    TempData["Message"] = "User Edited!";
+                    return RedirectToAction("Success");
                 }
+                else if (response.StatusCode == HttpStatusCode.Conflict)
                 {
-                    return View("Success");
+                    TempData["Warning"] = "Aborted : data provided already matches the database";
                 }
+                else if (response.StatusCode == HttpStatusCode.BadRequest)
+                {
+                    TempData["Warning"] = "Missing or invalid fields.";
+                }
+                return RedirectToAction("EditBackOfficeUsers");
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine(ex);
-                return RedirectToAction("Error", "Home", new { ErrorMessage = "Error saving in database, try again later please..." });
+                TempData["Error"] = "An error has occurred";
 
             }
+            TempData["Error"] = "Error saving in database, try again later please...";
+            return RedirectToAction("EditBackOfficeUsers");
         }
-
 
     }
 }

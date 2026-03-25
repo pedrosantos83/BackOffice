@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MyProjectAPI.Models.ViewModel;
 using MyProjectAPI.Models;
-using System.Formats.Asn1;
 using MyProjectAPI.Models.Dtos;
-using Microsoft.Identity.Client;
+using MyProjectAPI.Models.Dtos.BackOfficeUser;
+using MyProjectAPI.Models.Dtos.Department;
+using MyProjectAPI.Models.Dtos.Company;
+using System.Data;
 
 
 namespace MyProjectAPI.Controllers
@@ -26,13 +26,13 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
-                var data = _context.BackofficeUsers
+                var data = await _context.BackofficeUsers
                     .Include(c => c.Role)
                     .Include(c => c.Department)
                         .ThenInclude(cc => cc.Company)
-                    .ToList();
+                    .ToListAsync();
 
-                var viewModel = data.Select(c => new BackOfficeUsersViewModel
+                var viewModel = data.Select(c => new GetBackOfficeUsers
                 {
                     Id = c.Id,
                     Name = c.Name,
@@ -57,14 +57,14 @@ namespace MyProjectAPI.Controllers
         public async Task<ActionResult> GetUsersData()
         {
 
+            var data = await _context.Departments.Where(s => s.CompanyId != null).Distinct().ToListAsync();
 
-            var result = new UserDataViewModel
+            var result = new GetUserData
             {
                 Roles = _context.Roles.Select(r => new RoleDto { Id = r.Id, Name = r.Name }).OrderBy(p => p.Name).ToList(),
-                Companys = _context.Companies.Select(r => new CompanyDto { Id = r.Id, Name = r.Name }).ToList()
+                Companys = _context.Companies.Where(c => c.Departments.Any()).Select(c => new CompanyDto { Id = c.Id, CompanyName = c.Name }).ToList()
 
             };
-
             return Ok(result);
         }
         [HttpGet("GetDepartmentbyCompany/{companyId}")]
@@ -153,16 +153,46 @@ namespace MyProjectAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<EditBackOfficeUserDto>> GetBackOfficeUserId(Guid id)
+        public async Task<ActionResult<GetBackOfficeUsers>> GetBackOfficeUserId(Guid id)
         {
             try
             {
-                var backOfficeUserId = await _context.BackofficeUsers.FindAsync(id);
-                if (backOfficeUserId == null)
+                var backOfficeUser = await _context.BackofficeUsers
+                 .Include(c => c.Role)
+                 .Include(c => c.Department)
+                     .ThenInclude(cc => cc.Company)
+                 .FirstOrDefaultAsync(b => b.Id == id);
+                 
+
+
+                if (backOfficeUser == null)
                 {
                     return NotFound();
                 }
-                return Ok(backOfficeUserId);
+
+                var viewModel = new GetBackOfficeUsers
+                {
+                    //Id = backOfficeUser.Id,
+                    Name = backOfficeUser.Name,
+                    Mobilenumber = backOfficeUser.Mobilenumber,
+                    Email = backOfficeUser.Email,
+
+                    Password = backOfficeUser.Password,
+                    IsActive = backOfficeUser.IsActive,
+                    RoleId = backOfficeUser.RoleId,
+                    //RoleName = backOfficeUser.Role.Name,
+
+                    DepartmentId = backOfficeUser.Department.Id,
+                    //DepartmentName = backOfficeUser.Department.Name,
+                    CompanyId = backOfficeUser.Department.CompanyId,
+                    //CompanyName = backOfficeUser.Department.Company.Name,
+                    Roles = await _context.Roles.Select(r => new RoleDto { Id = r.Id, Name = r.Name }).OrderBy(p => p.Name).ToListAsync(),
+                    Departments = await _context.Departments.Select(r => new DepartmentsDto { Id = r.Id, Name = r.Name, CompanyId = r.CompanyId }).OrderBy(p => p.Name).ToListAsync(),
+                    Companys = await _context.Companies.Where(c => c.Departments.Any()).Select(c => new CompanyDto { Id = c.Id, CompanyName = c.Name }).ToListAsync()
+
+                };
+
+                return Ok(viewModel);
             }
             catch (Exception ex)
             {
@@ -171,28 +201,47 @@ namespace MyProjectAPI.Controllers
             }
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<BackOfficeUsersViewModel>> EditBackOfficeUser(Guid id, [FromBody] BackOfficeUsersViewModel backofficeUser)
+        public async Task<ActionResult<EditBackOfficeUserDto>> EditBackOfficeUsers(Guid id, [FromBody] EditBackOfficeUserDto backofficeUser)
         {
+            if (string.IsNullOrWhiteSpace(backofficeUser.Name) ||
+             string.IsNullOrWhiteSpace(backofficeUser.Email) ||
+             string.IsNullOrWhiteSpace(backofficeUser.Mobilenumber))
+            {
+                return BadRequest(new { message = "Missing or invalid fields" });
+            }
             try
             {
-                var exists = await _context.BackofficeUsers.AnyAsync(b => b.Name.ToLower() == backofficeUser.Name.ToLower());
 
-                if (exists)
-                    return BadRequest("Existed category");
+                var role = await _context.Roles
+                      .FirstOrDefaultAsync(r => r.Id == backofficeUser.RoleId);
+
+
+                if (role == null)
+                    return BadRequest("Invalid Role");
+
+
+                if (role.Name == "Admin" || role.Name == "Analist")
+                {
+                    var departmentInternal = await _context.Departments.FirstAsync(d => d.Name == "Internal");
+
+                    backofficeUser.DepartmentId = departmentInternal.Id;
+
+                }
+
 
                 var backofUser = await _context.BackofficeUsers.FindAsync(id);
                 {
-                    //backofUser.Id = backofficeUser.Id;
+                    backofUser.Id = backofficeUser.Id;
                     backofUser.Name = backofficeUser.Name;
                     backofUser.Mobilenumber = backofficeUser.Mobilenumber;
                     backofUser.Email = backofficeUser.Email;
-                    //backofUser.RoleId = backofficeUser.RoleId,
-                    //backofUser.DepartmentId = backofficeUser.DepartmentId,
-                    //backofUser.Password = backofficeUser.Password,
-                    //backofUser.IsActive = backofficeUser.IsActive
+                    backofUser.RoleId = backofficeUser.RoleId;
+                    backofUser.DepartmentId = backofficeUser.DepartmentId;
+                    backofUser.Password = backofficeUser.Password;
+                    backofUser.IsActive = backofficeUser.IsActive;
 
-                };
-                _context.BackofficeUsers.Add(backofUser);
+                }
+                ;
 
                 await _context.SaveChangesAsync();
 

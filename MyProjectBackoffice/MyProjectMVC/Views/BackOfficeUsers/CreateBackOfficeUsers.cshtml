@@ -27,13 +27,7 @@
 
 <div class="container w-100 p-5 bg-primary text-white">
     <h1>Create BackOfficeUser</h1>
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger" role="alert">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+
     <form asp-action="CreateBackOfficeUsers" method="post">
         <div class="mb-3">
             <label asp-for="Name" class="control-label"></label>
@@ -46,6 +40,8 @@
             <label asp-for="Mobilenumber" class="control-label"></label>
             <input asp-for="Mobilenumber" class="form-control" maxlength="50"
                    placeholder="Mobile"
+                   maxlength="14"
+                   placeholder="Ex: 912345678"
                    required />
             <span asp-validation-for="Mobilenumber" class="text-danger"></span>
         </div>
@@ -72,7 +68,7 @@
                 <option value="">-- Choose Company --</option>
                 @foreach (var item in Model.Companys)
                 {
-                    <option value="@item.Id">@item.Name</option>
+                    <option value="@item.Id">@item.CompanyName</option>
                 }
             </select>
         </div>

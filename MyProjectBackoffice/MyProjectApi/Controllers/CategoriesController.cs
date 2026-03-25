@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
-using MyProjectAPI.Models.Dtos;
-using MyProjectAPI.Models.ViewModel;
+using MyProjectAPI.Models.Dtos.Category;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 
@@ -29,7 +28,7 @@ namespace MyProjectAPI.Controllers
                         .ThenInclude(cc => cc.Company)
                     .ToList();
 
-                var viewModel = data.Select(c => new CategoriesViewModel { 
+                var viewModel = data.Select(c => new GetCategories { 
                     Id=c.Id,
                     Name = c.Name,
                     CompanyName = c.CompanyCategories

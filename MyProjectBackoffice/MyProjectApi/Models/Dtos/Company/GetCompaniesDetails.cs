@@ -1,0 +1,13 @@
+﻿namespace MyProjectAPI.Models.Dtos.Company
+{
+    public class GetCompaniesDetails
+    {
+        public Guid CompanyID { get; set; }
+        public string CompanyName { get; set; } = null!;
+        public Guid? DepartmentId { get; set; }
+        public List <string> DepartmentName { get; set; } = null!;
+        public Guid? CategoryId { get; set; }
+        public List <string> CategoryName { get; set; } = null!;
+
+    }
+}

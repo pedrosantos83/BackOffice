@@ -146,17 +146,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
+                  "$ref": "#/components/schemas/GetBackOfficeUsers"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
+                  "$ref": "#/components/schemas/GetBackOfficeUsers"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
+                  "$ref": "#/components/schemas/GetBackOfficeUsers"
                 }
               }
             }
@@ -182,17 +182,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                "$ref": "#/components/schemas/EditBackOfficeUserDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                "$ref": "#/components/schemas/EditBackOfficeUserDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                "$ref": "#/components/schemas/EditBackOfficeUserDto"
               }
             }
           }
@@ -203,17 +203,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BackOfficeUsersViewModel"
+                  "$ref": "#/components/schemas/EditBackOfficeUserDto"
                 }
               }
             }
@@ -402,9 +402,52 @@
         "tags": [
           "Companies"
         ],
+        "parameters": [
+          {
+            "name": "PageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "_PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDtoPagedResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDtoPagedResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDtoPagedResult"
+                }
+              }
+            }
           }
         }
       },
@@ -574,17 +617,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/CompaniesDetailsViewModel"
+                  "$ref": "#/components/schemas/GetCompaniesDetails"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CompaniesDetailsViewModel"
+                  "$ref": "#/components/schemas/GetCompaniesDetails"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CompaniesDetailsViewModel"
+                  "$ref": "#/components/schemas/GetCompaniesDetails"
                 }
               }
             }
@@ -914,40 +957,6 @@
         },
         "additionalProperties": false
       },
-      "BackOfficeUsersViewModel": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string",
-            "nullable": true
-          },
-          "mobilenumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "companyName": {
-            "type": "string",
-            "nullable": true
-          },
-          "departmentName": {
-            "type": "string",
-            "nullable": true
-          },
-          "roleName": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "BackofficeUser": {
         "type": "object",
         "properties": {
@@ -1059,44 +1068,6 @@
         },
         "additionalProperties": false
       },
-      "CompaniesDetailsViewModel": {
-        "type": "object",
-        "properties": {
-          "companyID": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "companyName": {
-            "type": "string",
-            "nullable": true
-          },
-          "departmentId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "departmentName": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          },
-          "categoryId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "categoryName": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "CompaniesDto": {
         "required": [
           "name"
@@ -1172,6 +1143,50 @@
               "$ref": "#/components/schemas/Complaint"
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompanyDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompanyDtoPagedResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyDto"
+            },
+            "nullable": true
+          },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -1285,11 +1300,6 @@
           "departmentId": {
             "type": "string",
             "format": "uuid"
-          },
-          "companyId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
           },
           "password": {
             "type": "string",
@@ -1412,6 +1422,25 @@
         },
         "additionalProperties": false
       },
+      "DepartmentsDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Document": {
         "type": "object",
         "properties": {
@@ -1462,6 +1491,14 @@
             "type": "string",
             "nullable": true
           },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
           "roleId": {
             "type": "string",
             "format": "uuid"
@@ -1469,23 +1506,6 @@
           "departmentId": {
             "type": "string",
             "format": "uuid"
-          },
-          "companyId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "roleName": {
-            "type": "string",
-            "nullable": true
-          },
-          "departmentName": {
-            "type": "string",
-            "nullable": true
-          },
-          "companyName": {
-            "type": "string",
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -1505,6 +1525,120 @@
             "minLength": 0,
             "pattern": "^[a-zA-ZÀ-ÿ\\s'-]+$",
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetBackOfficeUsers": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "mobilenumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "departmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "roleName": {
+            "type": "string",
+            "nullable": true
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleDto"
+            },
+            "nullable": true
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepartmentsDto"
+            },
+            "nullable": true
+          },
+          "companys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetCompaniesDetails": {
+        "type": "object",
+        "properties": {
+          "companyID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "departmentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "departmentName": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "categoryName": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -1624,6 +1758,20 @@
             "items": {
               "$ref": "#/components/schemas/BackofficeUser"
             },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RoleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
             "nullable": true
           }
         },

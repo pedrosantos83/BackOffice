@@ -1,10 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
-using MyProjectAPI.Models.ViewModel;
-using MyProjectMVC.Models.Dtos;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using MyProjectAPI.Models.Dtos.Department;
 
 namespace MyProjectAPI.Controllers
 {
@@ -24,7 +21,7 @@ namespace MyProjectAPI.Controllers
             {
                 var data = _context.Departments
                    .Include(c => c.Company)
-                   .Select(c => new DepartmentsViewModel
+                   .Select(c => new GetDepartments
                    {
                        Id = c.Id,
                        Name = c.Name,
@@ -46,7 +43,7 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
-        
+
 
                 foreach (var comp in department.CompaniesId)
                 {
@@ -62,7 +59,7 @@ namespace MyProjectAPI.Controllers
                         CompanyId = comp
                     };
 
-    
+
                     _context.Departments.Add(detest);
 
                 }

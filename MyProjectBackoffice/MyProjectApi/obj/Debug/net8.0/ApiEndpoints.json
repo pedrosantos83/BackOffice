@@ -29,13 +29,13 @@
     "Parameters": [
       {
         "Name": "backUser",
-        "Type": "MyProjectAPI.Models.Dtos.CreateBackOfficeUsersDto",
+        "Type": "MyProjectAPI.Models.Dtos.BackOfficeUser.CreateBackOfficeUsersDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Dtos.CreateBackOfficeUsersDto",
+        "Type": "MyProjectAPI.Models.Dtos.BackOfficeUser.CreateBackOfficeUsersDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -61,7 +61,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Dtos.EditBackOfficeUserDto",
+        "Type": "MyProjectAPI.Models.Dtos.BackOfficeUser.GetBackOfficeUsers",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -73,7 +73,7 @@
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.BackOfficeUsersController",
-    "Method": "EditBackOfficeUser",
+    "Method": "EditBackOfficeUsers",
     "RelativePath": "api/BackOfficeUsers/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -86,13 +86,13 @@
       },
       {
         "Name": "backofficeUser",
-        "Type": "MyProjectAPI.Models.ViewModel.BackOfficeUsersViewModel",
+        "Type": "MyProjectAPI.Models.Dtos.BackOfficeUser.EditBackOfficeUserDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.ViewModel.BackOfficeUsersViewModel",
+        "Type": "MyProjectAPI.Models.Dtos.BackOfficeUser.EditBackOfficeUserDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -148,7 +148,7 @@
     "Parameters": [
       {
         "Name": "category",
-        "Type": "MyProjectAPI.Models.Dtos.CreateCategoriesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Category.CreateCategoriesDto",
         "IsRequired": true
       }
     ],
@@ -238,8 +238,34 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
+    "Parameters": [
+      {
+        "Name": "PageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "_PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "PageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "PagedResult\u00601[[MyProjectAPI.Models.Dtos.Company.CompanyDto, MyProjectAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "MyProjectAPI.Controllers.CompaniesController",
@@ -251,13 +277,13 @@
     "Parameters": [
       {
         "Name": "company",
-        "Type": "MyProjectAPI.Models.Dtos.CreateCompaniesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Company.CreateCompaniesDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Dtos.CreateCompaniesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Company.CreateCompaniesDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -283,7 +309,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Dtos.CompaniesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Company.CompaniesDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -308,13 +334,13 @@
       },
       {
         "Name": "editcompany",
-        "Type": "MyProjectAPI.Models.Dtos.EditCompaniesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Company.EditCompaniesDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.Dtos.CompaniesDto",
+        "Type": "MyProjectAPI.Models.Dtos.Company.CompaniesDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -340,7 +366,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MyProjectAPI.Models.ViewModel.CompaniesDetailsViewModel",
+        "Type": "MyProjectAPI.Models.Dtos.Company.GetCompaniesDetails",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -370,7 +396,7 @@
     "Parameters": [
       {
         "Name": "department",
-        "Type": "MyProjectMVC.Models.Dtos.CreateDepartmentsDto",
+        "Type": "MyProjectAPI.Models.Dtos.Department.CreateDepartmentsDto",
         "IsRequired": true
       }
     ],

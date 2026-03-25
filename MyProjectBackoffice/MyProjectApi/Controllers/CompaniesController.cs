@@ -1,12 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
-using MyProjectAPI.Models.Dtos;
-using MyProjectAPI.Models.ViewModel;
+using MyProjectAPI.Models.Dtos.Company;
 using MyProjectAPI.Services;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 
 
@@ -23,45 +19,27 @@ namespace MyProjectAPI.Controllers
         }
         [HttpGet]
 
-
-      public IActionResult Index() { 
-        
+        //Paginated GetAll()
+        public async Task<ActionResult<PagedResult<CompanyDto>>> Index([FromQuery] PaginationParams parameters)
+        {
             try
             {
-                var test = _context.Companies.ToList();
-                return Ok(test);
+
+                //Alfabetical Order
+                var query = _context.Companies.OrderBy(i => i.Name);
+
+                var result = await query.Select(p => new CompanyDto { Id = p.Id, CompanyName = p.Name }).ToPagedListAsync(parameters);
+
+
+                return Ok(result);
 
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, "Internal server error");
+                return BadRequest("Error access database, try again later please...");
             }
-
         }
-
-        //Paginated GetAll()
-        //public async Task<ActionResult<PagedResponse<CompanyDto>>> Index([FromQuery]int pageNumber =1, [FromQuery] int pageSize = 10)
-        //{
-        //    try
-        //    {
-          
-        //        //Alfabetical Order
-        //        var query = _context.Companies.OrderBy(i => i.Name);
-
-        //        var result = await query.ToPagedListAsync( pageNumber, pageSize);
-
-        //        //var result = new 
-         
-        //        return Ok(result);
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine(ex);
-        //        return BadRequest("Error access database, try again later please...");
-        //    }
-        //}
 
         [HttpPost]
         public async Task<ActionResult<CreateCompaniesDto>> CreateCompany([FromBody] CreateCompaniesDto company)
@@ -141,7 +119,7 @@ namespace MyProjectAPI.Controllers
             }
         }
         [HttpGet("{id}/details")]
-        public async Task<ActionResult<CompaniesDetailsViewModel>> GetCompanyDetails(Guid id)
+        public async Task<ActionResult<GetCompaniesDetails>> GetCompanyDetails(Guid id)
         {
             try
             {
@@ -150,7 +128,7 @@ namespace MyProjectAPI.Controllers
                         .ThenInclude(cc => cc.Category)
                     .Include(c => c.Departments)
                    .Where(c => c.Id == id)
-                   .Select(c => new CompaniesDetailsViewModel
+                   .Select(c => new GetCompaniesDetails
                    {
                        CompanyID = c.Id,
                        CompanyName = c.Name,

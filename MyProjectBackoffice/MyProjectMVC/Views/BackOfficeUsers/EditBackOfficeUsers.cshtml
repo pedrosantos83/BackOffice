@@ -1,0 +1,180 @@
+﻿
+@model MyProjectMVC.Models.Dtos.BackOfficeUser.EditBackOfficeUserDto
+
+@* @Html.Raw(Json.Serialize(Model)) *@
+
+@{
+    ViewData["Title"] = "EditBackOfficeUsers";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Warning"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="container w-100 p-5 bg-primary text-white">
+    <h1>Edit BackOffice User</h1>
+
+
+    <form asp-action="EditBackOfficeUsers" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" maxlength="50"
+                   placeholder="BackOfficeUser Name"
+                   required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Mobilenumber" class="control-label"></label>
+            <input asp-for="Mobilenumber" class="form-control" maxlength="50"
+                   placeholder="Mobile"
+                   maxlength="14"
+                   placeholder="Ex: 912345678"
+                   required />
+            <span asp-validation-for="Mobilenumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" maxlength="50"
+                   placeholder="Email"
+                   required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="RoleId" id=" " class="control-label"></label>
+            <select asp-for="RoleId"
+                    asp-items="@(new SelectList(Model.Roles, "Id", "Name", Model.RoleId))"
+                    class="form-control"
+                    required> 
+                <option value="">-- Choose Role --</option>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+            </select>
+        </div>
+        @* <div class="mb-3">
+            <label asp-for="DepartmentId" id=" " class="control-label"></label>
+            <select asp-for="DepartmentId"
+                    asp-items="@(new SelectList(Model.Departments, "Id", "Name", Model.DepartmentId))"
+                    class="form-control"
+                    required> 
+                <option value="">-- Choose Department --</option>
+                <span asp-validation-for="DepartmentId" class="text-danger"></span>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CompanyId" id=" " class="control-label"></label>
+            <select asp-for="CompanyId"
+                    asp-items="@(new SelectList(Model.Companys, "Id", "CompanyName", Model.CompanyId))"
+                    class="form-control"
+                    required> 
+                <option value="">-- Choose Company --</option>
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </select> *@
+            <div class="mb-3">
+                <label>Company</label>
+                <select id="CompanyId" name="CompanyId" class="form-control">
+                    <option value="">-- Choose Company --</option>
+                    @foreach (var item in Model.Companys)
+                    {
+                        <option value="@item.Id">@item.CompanyName</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label>Department</label>
+                <select id="DepartmentId" name="DepartmentId" class="form-control">
+                    <option value="">-- Choose Department --</option>
+                </select>
+            @* </div> *@
+            @Html.HiddenFor(m => m.IsActive)
+            @Html.HiddenFor(m => m.Password)
+        </div>
+        <div class="d-grid mt-4">
+            <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+    $("#CompanyId").change(function () {
+
+    var companyId = $("#CompanyId").val();
+
+    $("#DepartmentId").empty();
+    $("#DepartmentId").append("<option>-- Choose Company --</option>");
+    console.log("entrei")
+    if (companyId == "") {
+    return;
+    }
+
+    $.ajax({
+    url: "/BackOfficeUsers/GetDepartmentByCompany",
+    type: "GET",
+    dataType:"json",
+    data: { companyId: companyId },
+    success: function (data) {
+
+    $("#DepartmentId").empty();
+    $("#DepartmentId").append("<option>-- Choose Department --</option>");
+
+        $.each(data, function(key, value){
+
+      $('#DepartmentId').append('<option value=  "'+value.id+ '"  >'+value.name+ '</option>');
+
+    });
+    },
+    error: function () {
+    alert("Error");
+    }
+    });
+    });
+
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

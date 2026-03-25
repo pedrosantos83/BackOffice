@@ -1,4 +1,6 @@
 ﻿using MyProjectAPI.Models.Dtos;
+using MyProjectMVC.Models.Dtos.Company;
+using MyProjectMVC.Models.Dtos.Department;
 
 namespace MyProjectMVC.Models
 {

@@ -1,9 +1,8 @@
-﻿using Azure;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MyProjectAPI.Models;
-using MyProjectMVC.Models;
-using MyProjectMVC.Models.Dtos;
+using MyProjectMVC.Models.Dtos.Company;
+using MyProjectMVC.Models.Dtos.Department;
 using System.Text;
 using System.Text.Json;
 
@@ -42,11 +41,11 @@ namespace MyProjectMVC.Controllers
                 }
                 return View("Error");
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine(ex);
+
                 return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
-                        }
+            }
         }
         //GET: Complaints/CreateDepartment()
         public async Task<IActionResult> CreateDepartments(string? ErrorMessage)
@@ -72,9 +71,9 @@ namespace MyProjectMVC.Controllers
                 TempData["Error"] = ErrorMessage;
                 return View(new CreateDepartmentsDto());
             }
-            catch (Exception ex)
+            catch 
             {
-                Console.WriteLine(ex);
+               
                 return RedirectToAction("Error", "Home", new { ErrorMessage = "Error loading data, try again later please..." });
 
             }
