@@ -1,39 +1,42 @@
-﻿
-@model MyProjectMVC.Models.Dtos.BackOfficeUser.EditBackOfficeUserDto
+﻿@model MyProjectMVC.Models.UserCreateViewModel
 
 @* @Html.Raw(Json.Serialize(Model)) *@
 
-@{
-    ViewData["Title"] = "EditBackOfficeUsers";
-}
-
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Success"]
-    </div>
-}
-
-
-@if (TempData["Warning"] != null)
-{
-    <div class="alert alert-warning">
-        @TempData["Warning"]
-    </div>
-}
-
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
-    </div>
-}
-
 <div class="container w-100 p-5 bg-primary text-white">
-    <h1>Edit BackOffice User</h1>
+
+    @if (TempData["Edit"] == null)
+    {
+        <h1>Create BackOffice User</h1>
+    }
+    else
+    {
+        <h1>Edit BackOffice User</h1>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
 
 
-    <form asp-action="EditBackOfficeUsers" method="post">
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["Warning"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-controller="BackOfficeUsers" asp-action="@(Model.Id == Guid.Empty ? "CreateBackOfficeUsers" : "EditBackOfficeUsers")" method="post">
+
         <div class="mb-3">
             <label asp-for="Name" class="control-label"></label>
             <input asp-for="Name" class="form-control" maxlength="50"
@@ -63,51 +66,32 @@
             <select asp-for="RoleId"
                     asp-items="@(new SelectList(Model.Roles, "Id", "Name", Model.RoleId))"
                     class="form-control"
-                    required> 
+                    required>
                 <option value="">-- Choose Role --</option>
                 <span asp-validation-for="RoleId" class="text-danger"></span>
             </select>
         </div>
-        @* <div class="mb-3">
-            <label asp-for="DepartmentId" id=" " class="control-label"></label>
-            <select asp-for="DepartmentId"
-                    asp-items="@(new SelectList(Model.Departments, "Id", "Name", Model.DepartmentId))"
-                    class="form-control"
-                    required> 
-                <option value="">-- Choose Department --</option>
-                <span asp-validation-for="DepartmentId" class="text-danger"></span>
+        <div class="mb-3">
+            <label>Company</label>
+            <select id="CompanyId" name="CompanyId" class="form-control">
+                <option value="">-- Choose Company --</option>
+                @foreach (var item in Model.Companys)
+                {
+                    <option value="@item.Id">@item.CompanyName</option>
+                }
             </select>
         </div>
         <div class="mb-3">
-            <label asp-for="CompanyId" id=" " class="control-label"></label>
-            <select asp-for="CompanyId"
-                    asp-items="@(new SelectList(Model.Companys, "Id", "CompanyName", Model.CompanyId))"
-                    class="form-control"
-                    required> 
-                <option value="">-- Choose Company --</option>
-                <span asp-validation-for="CompanyId" class="text-danger"></span>
-            </select> *@
-            <div class="mb-3">
-                <label>Company</label>
-                <select id="CompanyId" name="CompanyId" class="form-control">
-                    <option value="">-- Choose Company --</option>
-                    @foreach (var item in Model.Companys)
-                    {
-                        <option value="@item.Id">@item.CompanyName</option>
-                    }
-                </select>
-            </div>
-            <div class="mb-3">
-                <label>Department</label>
-                <select id="DepartmentId" name="DepartmentId" class="form-control">
-                    <option value="">-- Choose Department --</option>
-                </select>
-            @* </div> *@
+            <label>Department</label>
+            <select id="DepartmentId" name="DepartmentId" class="form-control">
+                <option value="">-- Choose Department --</option>
+            </select>
+            @Html.HiddenFor(m => m.Id)
             @Html.HiddenFor(m => m.IsActive)
             @Html.HiddenFor(m => m.Password)
         </div>
         <div class="d-grid mt-4">
-            <input type="submit" value="Edit" class="btn btn-dark btn-lg " />
+            <button type="submit" class="btn btn-dark btn-lg">@(Model.Id == Guid.Empty ? "Create" : "Edit")</button>
         </div>
     </form>
 </div>
@@ -156,25 +140,4 @@
 
     });
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

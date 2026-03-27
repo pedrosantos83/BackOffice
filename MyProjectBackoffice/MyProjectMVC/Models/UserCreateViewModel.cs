@@ -43,7 +43,6 @@ namespace MyProjectMVC.Models
 
         public List<CompanyDtoMVC>? Companys { get; set; }
 
-
     }
 }
 

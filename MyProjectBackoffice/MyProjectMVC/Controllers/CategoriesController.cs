@@ -18,18 +18,18 @@ namespace MyProjectMVC.Controllers
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
             try
             {
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync("/api/Categories");
+                var response = await client.GetAsync($"/api/Categories?pageNumber={page}&pageSize=10");
                 if (response.IsSuccessStatusCode)
                 {
                     var json = await response.Content.ReadAsStringAsync();
 
-                    var categories = JsonSerializer.Deserialize<List<CategoryViewModel>>(
+                    var categories = JsonSerializer.Deserialize<PagedResult<CategoryViewModel>>(
                         json, new JsonSerializerOptions
                         {
                             PropertyNameCaseInsensitive = true

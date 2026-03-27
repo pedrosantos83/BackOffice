@@ -1,10 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos.Category;
-using System.Runtime.CompilerServices;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using MyProjectAPI.Services;
 
 
 namespace MyProjectAPI.Controllers
@@ -29,12 +27,13 @@ namespace MyProjectAPI.Controllers
         //                .ThenInclude(cc => cc.Company)
         //            .ToList();
 
-        //        var viewModel = data.Select(c => new GetCategories { 
-        //            Id=c.Id,
+        //        var viewModel = data.Select(c => new GetCategories
+        //        {
+        //            Id = c.Id,
         //            Name = c.Name,
         //            CompanyName = c.CompanyCategories
-        //            .Select(c=>c.Company.Name).ToList()
-        //            }).ToList();
+        //            .Select(c => c.Company.Name).ToList()
+        //        }).ToList();
 
         //        return Ok(viewModel);
         //    }
@@ -45,23 +44,24 @@ namespace MyProjectAPI.Controllers
 
         //    }
         //}
-        public async Task <ActionResult<PagedResult<GetCategories>>> Index([FromQuery] PaginationParams parameters)
+        public async Task<ActionResult<PagedResult<GetCategories>>> Index([FromQuery] PaginationParams parameters)
         {
             try
             {
-                var data = await _context.Categories.OrderBy(i => i.Name)
+
+                var data = await _context.Categories
                     .Include(c => c.CompanyCategories)
                         .ThenInclude(cc => cc.Company)
-                    .ToListAsync();
+                     .Select(c => new GetCategories
+                     {
+                         Id = c.Id,
+                         Name = c.Name,
+                         CompanyName = c.CompanyCategories
+                    .Select(c => c.Company.Name).ToList()
+                     }).ToPagedListAsync(parameters);
 
-                var viewModel = data.Select(c => new GetCategories { 
-                    Id=c.Id,
-                    Name = c.Name,
-                    CompanyName = c.CompanyCategories
-                    .Select(c=>c.Company.Name).ToList()
-                    }).ToList();
 
-                return Ok(viewModel);
+              return Ok(data);
             }
             catch (Exception ex)
             {
@@ -81,7 +81,7 @@ namespace MyProjectAPI.Controllers
         {
             try
             {
-                
+
                 var exists = await _context.Categories
                      .AnyAsync(d => d.Name.ToLower() == category.Name.ToLower());
 
@@ -90,10 +90,10 @@ namespace MyProjectAPI.Controllers
                 //criar category
                 var catego = new Category
                 {
-                        Id = category.Id,
-                        Name = category.Name
+                    Id = category.Id,
+                    Name = category.Name
                 };
-                
+
 
                 _context.Categories.Add(catego);
 

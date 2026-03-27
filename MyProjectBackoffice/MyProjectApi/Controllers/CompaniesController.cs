@@ -18,7 +18,6 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-
         //Paginated GetAll()
         public async Task<ActionResult<PagedResult<CompanyDto>>> Index([FromQuery] PaginationParams parameters)
         {

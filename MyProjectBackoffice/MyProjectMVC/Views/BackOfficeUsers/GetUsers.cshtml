@@ -1,4 +1,4 @@
-﻿@model List<BackOfficeUsersViewModel>
+﻿@model PagedResult<BackOfficeUsersViewModel>
 
 <h2>
     Backoffice Users
@@ -17,7 +17,7 @@
 
     </thead>
     <tbody>
-        @foreach (var backofficeUser in Model)
+        @foreach (var backofficeUser in Model.Items)
         {
             <tr>
                 <td style="text-align: center;">
@@ -45,6 +45,19 @@
         }
     </tbody>
 </table>
+<div>
+    @if (Model.PageNumber > 1)
+    {
+        <a href="@Url.Action("GetUsers", new { page = Model.PageNumber - 1 })">Previous</a>
+    }
+
+    <span>Page @Model.PageNumber de @Model.TotalPages</span>
+
+    @if (Model.PageNumber < Model.TotalPages)
+    {
+        <a href="@Url.Action("GetUsers", new { page = Model.PageNumber + 1 })">Next</a>
+    }
+</div>
 <div class="d-flex justify-content-center gap-4">
     <a asp-controller="BackOfficeUsers" asp-action="CreateBackOfficeUsers" class="btn btn-primary btn-lg">Create New User</a>
     <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">Return List Menu</a>

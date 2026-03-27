@@ -33,14 +33,14 @@
 <div>
     @if (Model.PageNumber > 1)
     {
-        <a href="@Url.Action("Index", new { page = Model.PageNumber - 1 })">Anterior</a>
+        <a href="@Url.Action("Index", new { page = Model.PageNumber - 1 })">Previous</a>
     }
 
-    <span>Página @Model.PageNumber de @Model.TotalPages</span>
+    <span>Page @Model.PageNumber de @Model.TotalPages</span>
 
     @if (Model.PageNumber < Model.TotalPages)
     {
-        <a href="@Url.Action("Index", new { page = Model.PageNumber + 1 })">Próxima</a>
+        <a href="@Url.Action("Index", new { page = Model.PageNumber + 1 })">Next</a>
     }
 </div>
 <div class="d-flex justify-content-center gap-4">

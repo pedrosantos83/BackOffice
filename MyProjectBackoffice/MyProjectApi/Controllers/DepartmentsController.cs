@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos.Department;
+using MyProjectAPI.Services;
 
 namespace MyProjectAPI.Controllers
 {
@@ -15,21 +16,22 @@ namespace MyProjectAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public IActionResult Index()
+        public async Task <ActionResult<PagedResult<GetDepartments>>> Index([FromQuery] PaginationParams parameters)
         {
             try
             {
-                var data = _context.Departments
+                var result = await _context.Departments
                    .Include(c => c.Company)
+                   .OrderBy(i => i.Name)
                    .Select(c => new GetDepartments
                    {
                        Id = c.Id,
                        Name = c.Name,
                        CompanyName = c.Company.Name
                    })
-                   .ToList();
+                   .ToPagedListAsync(parameters);
 
-                return Ok(data);
+                return Ok(result);
             }
             catch (Exception ex)
             {

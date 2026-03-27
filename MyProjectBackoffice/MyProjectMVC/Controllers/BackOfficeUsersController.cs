@@ -18,18 +18,18 @@ namespace MyProjectMVC.Controllers
         {
             _httpClientFactory = httpClientFactory;
         }
-        public async Task<IActionResult> GetUsers()
+        public async Task<IActionResult> GetUsers(int page =1)
         {
             try
             {
                 var client = _httpClientFactory.CreateClient("API");
 
-                var response = await client.GetAsync("/api/BackOfficeUsers");
+                var response = await client.GetAsync($"/api/BackOfficeUsers?pageNumber={page}&PageSize=10");
                 if (response.IsSuccessStatusCode)
                 {
                     var json = await response.Content.ReadAsStringAsync();
 
-                    var backOfficeUsers = JsonSerializer.Deserialize<List<BackOfficeUsersViewModel>>(
+                    var backOfficeUsers = JsonSerializer.Deserialize<PagedResult<BackOfficeUsersViewModel>>(
                         json, new JsonSerializerOptions
                         {
                             PropertyNameCaseInsensitive = true
@@ -70,7 +70,7 @@ namespace MyProjectMVC.Controllers
                         Companys = data.Companys,
                     };
 
-                    return View(model);
+                    return View("BackOfficeUsers", model);
                 }
                 TempData["Error"] = "An error has occurred";
             }
@@ -157,7 +157,7 @@ namespace MyProjectMVC.Controllers
 
             }
 
-            catch (Exception ex)
+            catch 
             {
                 TempData["Error"] = "An error has occurred";
             }
@@ -179,18 +179,19 @@ namespace MyProjectMVC.Controllers
                 var json = await response.Content.ReadAsStringAsync();
 
 
-                var backofficeuser = JsonSerializer.Deserialize<EditBackOfficeUserDto>(
+                var backofficeuser = JsonSerializer.Deserialize<UserCreateViewModel>(
                     json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
                 //TempData["Error"] = ErrorMessage;
-
-                return View(backofficeuser);
+                TempData["Edit"] = true;
+                return View("BackOfficeUsers", backofficeuser);
 
             }
-            catch (Exception ex)
+            catch 
             {
+                TempData["Edit"] = true;
                 TempData["Error"] = "Error saving in database, try again later please...";
                 return RedirectToAction("EditBackOfficeUsers");
             }
@@ -223,18 +224,21 @@ namespace MyProjectMVC.Controllers
                 var nameValidation = bofu.Name;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(nameValidation, @"^[a-zA-ZÀ-ÿ\s'-]+$"))
                 {
+                    TempData["Edit"] = true;
                     TempData["Error"] = "Invalid Format on name input";
                     return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
                 }
                 var numberValidation = bofu.Mobilenumber;
                 if (!System.Text.RegularExpressions.Regex.IsMatch(numberValidation, @"^[0-9]{9,14}$"))
                 {
+                    TempData["Edit"] = true;
                     TempData["Error"] = "Invalid Format on mobile number input";
                     return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
                 }
                 var passwordValidation = bofu.Password;
                 if (passwordValidation.Length < 12)
                 {
+                    TempData["Edit"] = true;
                     TempData["Error"] = "Invalid Password Format ";
                     return RedirectToAction("EditBackOfficeUsers", "BackOfficeUsers");
                 }
@@ -250,19 +254,23 @@ namespace MyProjectMVC.Controllers
                 }
                 else if (response.StatusCode == HttpStatusCode.Conflict)
                 {
+                    TempData["Edit"] = true;
                     TempData["Warning"] = "Aborted : data provided already matches the database";
                 }
                 else if (response.StatusCode == HttpStatusCode.BadRequest)
                 {
+                    TempData["Edit"] = true;
                     TempData["Warning"] = "Missing or invalid fields.";
                 }
                 return RedirectToAction("EditBackOfficeUsers");
             }
             catch
             {
+                TempData["Edit"] = true;
                 TempData["Error"] = "An error has occurred";
 
             }
+            TempData["Edit"] = true;
             TempData["Error"] = "Error saving in database, try again later please...";
             return RedirectToAction("EditBackOfficeUsers");
         }

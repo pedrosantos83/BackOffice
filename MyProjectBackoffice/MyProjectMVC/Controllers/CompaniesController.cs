@@ -26,16 +26,19 @@ namespace MyProjectMVC.Controllers
                 var client = _httpClientFactory.CreateClient("API");
 
                 var response = await client.GetAsync(requestUri: $"/api/Companies?pageNumber={page}&pageSize=10");
-                var json = await response.Content.ReadAsStringAsync();
+                if (response.IsSuccessStatusCode)
+                {
+                    var json = await response.Content.ReadAsStringAsync();
 
-                var companies = JsonSerializer.Deserialize<PagedResult<CompanyDtoMVC>>(
-                    json, new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+                    var companies = JsonSerializer.Deserialize<PagedResult<CompanyDtoMVC>>(
+                        json, new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        });
 
-
-                return View(companies);
+                    return View(companies);
+                }
+                return View("Error");
             }
             catch (Exception ex)
             {

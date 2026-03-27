@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using MyProjectAPI.Models;
 using MyProjectAPI.Models.Dtos;
 using MyProjectAPI.Models.Dtos.BackOfficeUser;
-using MyProjectAPI.Models.Dtos.Department;
 using MyProjectAPI.Models.Dtos.Company;
+using MyProjectAPI.Models.Dtos.Department;
+using MyProjectAPI.Services;
 using System.Data;
 
 
@@ -22,7 +23,7 @@ namespace MyProjectAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<BackofficeUser>>> GetUsers()
+        public async Task<ActionResult<PagedResult<BackofficeUser>>> GetUsers([FromQuery] PaginationParams parameters)
         {
             try
             {
@@ -30,21 +31,19 @@ namespace MyProjectAPI.Controllers
                     .Include(c => c.Role)
                     .Include(c => c.Department)
                         .ThenInclude(cc => cc.Company)
-                    .ToListAsync();
+                    .OrderBy(p => p.Name)
+                    .Select(c => new GetBackOfficeUsers
+                    {
+                        Id = c.Id,
+                        Name = c.Name,
+                        Mobilenumber = c.Mobilenumber,
+                        Email = c.Email,
+                        RoleName = c.Role.Name,
+                        DepartmentName = c.Department.Name,
+                        CompanyName = c.Department.Company.Name
+                    }).ToPagedListAsync(parameters);
 
-                var viewModel = data.Select(c => new GetBackOfficeUsers
-                {
-                    Id = c.Id,
-                    Name = c.Name,
-                    Mobilenumber = c.Mobilenumber,
-                    Email = c.Email,
-                    RoleName = c.Role.Name,
-                    DepartmentName = c.Department.Name,
-                    CompanyName = c.Department.Company.Name
-
-                }).ToList();
-
-                return Ok(viewModel);
+                return Ok(data);
             }
             catch (Exception ex)
             {
@@ -88,7 +87,7 @@ namespace MyProjectAPI.Controllers
 
                 return Ok(companies);
             }
-            catch (Exception ex)
+            catch
             {
                 return StatusCode(500, "Internal server error");
             }
@@ -162,7 +161,7 @@ namespace MyProjectAPI.Controllers
                  .Include(c => c.Department)
                      .ThenInclude(cc => cc.Company)
                  .FirstOrDefaultAsync(b => b.Id == id);
-                 
+
 
 
                 if (backOfficeUser == null)
@@ -172,7 +171,7 @@ namespace MyProjectAPI.Controllers
 
                 var viewModel = new GetBackOfficeUsers
                 {
-                    //Id = backOfficeUser.Id,
+                    Id = backOfficeUser.Id,
                     Name = backOfficeUser.Name,
                     Mobilenumber = backOfficeUser.Mobilenumber,
                     Email = backOfficeUser.Email,
